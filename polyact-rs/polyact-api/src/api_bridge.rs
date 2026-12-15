@@ -1,0 +1,412 @@
+// Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+use crate::TransportError;
+use crate::error::ApiError;
+use crate::error::parse_terminal_provider_error;
+use crate::rate_limits::parse_promo_message;
+use crate::rate_limits::parse_rate_limit_for_limit;
+use crate::rate_limits::parse_rate_limit_reached_type;
+use base64::Engine;
+use chrono::DateTime;
+use chrono::Utc;
+use polyact_http_client::PolyActHeaderMap;
+use polyact_protocol::auth::PlanType;
+use polyact_protocol::error::PolyActErr;
+use polyact_protocol::error::PolyActErrorDetails;
+use polyact_protocol::error::PolyActErrorSubreason;
+use polyact_protocol::error::ConnectionFailedError;
+use polyact_protocol::error::ProviderRejection;
+use polyact_protocol::error::RetryLimitReachedError;
+use polyact_protocol::error::UnexpectedResponseError;
+use polyact_protocol::error::UsageLimitReachedError;
+use polyact_protocol::protocol::MisalignmentErrorDetails;
+use serde::Deserialize;
+use serde_json::Value;
+
+pub fn map_api_error(err: ApiError) -> PolyActErr {
+    let retry_after = match &err {
+        ApiError::Retryable { retry_after, .. }
+        | ApiError::RateLimitExceeded { retry_after, .. }
+        | ApiError::ServerOverloaded { retry_after }
+        | ApiError::PolicyCapacityUnavailable { retry_after }
+        | ApiError::Transport(TransportError::Http { retry_after, .. }) => *retry_after,
+        ApiError::Transport(_)
+        | ApiError::Api { .. }
+        | ApiError::Stream(_)
+        | ApiError::WebsocketMessageTooLarge
+        | ApiError::ContentFilter
+        | ApiError::ResponseIncomplete(_)
+        | ApiError::ContextWindowExceeded
+        | ApiError::SpendLimitExceeded(_)
+        | ApiError::QuotaExceeded
+        | ApiError::UsageNotIncluded
+        | ApiError::SessionBudgetExceeded
+        | ApiError::FlexUnavailable
+        | ApiError::RateLimit(_)
+        | ApiError::InvalidRequest { .. }
+        | ApiError::AccessProgramNotEnabled { .. }
+        | ApiError::InvalidAudioInput { .. }
+        | ApiError::ModelNotFound { .. }
+        | ApiError::InvalidPrompt { .. }
+        | ApiError::InferenceHookDenied { .. }
+        | ApiError::ContentPolicyViolation { .. }
+        | ApiError::CyberPolicy { .. }
+        | ApiError::BioPolicy { .. }
+        | ApiError::MisalignmentPolicyViolation { .. } => None,
+    };
+    let error = map_api_error_details(err);
+    match retry_after {
+        Some(retry_after) => error.with_retry_after(retry_after),
+        None => error,
+    }
+}
+
+fn map_api_error_details(err: ApiError) -> PolyActErr {
+    match err {
+        ApiError::ContextWindowExceeded => PolyActErr::ContextWindowExceeded,
+        ApiError::SpendLimitExceeded(scope) => {
+            PolyActErrorDetails::APISpendLimitExceeded(scope).into()
+        }
+        ApiError::QuotaExceeded => PolyActErr::QuotaExceeded,
+        ApiError::UsageNotIncluded => PolyActErr::UsageNotIncluded,
+        ApiError::SessionBudgetExceeded => PolyActErr::SessionBudgetExceeded,
+        ApiError::Retryable { message, .. } => PolyActErr::Stream(message),
+        ApiError::RateLimitExceeded { message, .. } => {
+            PolyActErr::new(PolyActErrorDetails::RateLimitExceeded(message))
+        }
+        ApiError::Stream(msg) => PolyActErr::Stream(msg),
+        ApiError::WebsocketMessageTooLarge => {
+            PolyActErr::new(PolyActErrorDetails::WebsocketMessageTooLarge)
+        }
+        ApiError::ContentFilter => PolyActErr::new(PolyActErrorDetails::ContentFilter),
+        ApiError::ResponseIncomplete(incomplete) => {
+            PolyActErr::new(PolyActErrorDetails::ResponseIncomplete(incomplete))
+        }
+        ApiError::ServerOverloaded { .. } => PolyActErr::ServerOverloaded,
+        ApiError::PolicyCapacityUnavailable { .. } => {
+            PolyActErr::new(PolyActErrorDetails::PolicyCapacityUnavailable)
+        }
+        ApiError::FlexUnavailable => PolyActErr::new(PolyActErrorDetails::FlexUnavailable),
+        ApiError::Api { status, message } => {
+            let user_message = api_error_user_message(status, &message);
+            PolyActErr::UnexpectedStatus(UnexpectedResponseError {
+                status,
+                body: message,
+                user_message,
+                url: None,
+                cf_ray: None,
+                request_id: None,
+                identity_authorization_error: None,
+                identity_error_code: None,
+            })
+        }
+        ApiError::InvalidRequest { message } => PolyActErr::InvalidRequest(message),
+        ApiError::AccessProgramNotEnabled { message } => {
+            PolyActErrorDetails::AccessProgramNotEnabled(ProviderRejection::Stream(message)).into()
+        }
+        ApiError::InvalidAudioInput { message, kind } => {
+            PolyActErr::new(PolyActErrorDetails::InvalidAudioInput { message, kind })
+        }
+        ApiError::ModelNotFound {
+            message,
+            status,
+            subreason,
+        } => PolyActErr::new(PolyActErrorDetails::ModelNotFound { message, status })
+            .with_subreason(subreason),
+        ApiError::InvalidPrompt { message } => {
+            PolyActErr::new(PolyActErrorDetails::InvalidPrompt { message })
+        }
+        ApiError::InferenceHookDenied { message } => {
+            PolyActErr::new(PolyActErrorDetails::InferenceHookDenied { message })
+        }
+        ApiError::ContentPolicyViolation { message, status } => {
+            PolyActErrorDetails::ContentPolicyViolation { message, status }.into()
+        }
+        ApiError::CyberPolicy { message } => {
+            PolyActErr::new(PolyActErrorDetails::CyberPolicy { message })
+        }
+        ApiError::BioPolicy { message } => PolyActErr::new(PolyActErrorDetails::BioPolicy { message }),
+        ApiError::MisalignmentPolicyViolation {
+            message,
+            misalignment,
+        } => PolyActErr::new(PolyActErrorDetails::MisalignmentPolicyViolation {
+            message,
+            misalignment,
+        }),
+        ApiError::Transport(transport) => match transport {
+            TransportError::Http {
+                status,
+                url,
+                headers,
+                body,
+                ..
+            } => {
+                let response_headers = headers.as_ref().map(PolyActHeaderMap::from_http);
+                let body_text = body.unwrap_or_default();
+                let parsed_body = serde_json::from_str::<Value>(&body_text).ok();
+                let provider_error = parsed_body.as_ref().and_then(|body| body.get("error"));
+                if let Some(error) = parse_terminal_provider_error(provider_error, Some(status)) {
+                    return map_api_error_details(error);
+                }
+
+                if status == http::StatusCode::SERVICE_UNAVAILABLE
+                    && let Some(error) = provider_error
+                {
+                    match error.get("code").and_then(Value::as_str) {
+                        Some("policy_capacity_unavailable") => {
+                            return PolyActErr::new(PolyActErrorDetails::PolicyCapacityUnavailable);
+                        }
+                        Some("server_is_overloaded") => return PolyActErr::ServerOverloaded,
+                        Some("slow_down") => {
+                            return PolyActErr::new(PolyActErrorDetails::RateLimitExceeded(
+                                error
+                                    .get("message")
+                                    .and_then(Value::as_str)
+                                    .unwrap_or_default()
+                                    .to_owned(),
+                            ));
+                        }
+                        _ => {}
+                    }
+                }
+
+                if (status == http::StatusCode::BAD_REQUEST
+                    || status == http::StatusCode::FORBIDDEN)
+                    && let Some(error) = provider_error
+                    && error.get("code").and_then(Value::as_str)
+                        == Some(MISALIGNMENT_POLICY_VIOLATION_ERROR_CODE)
+                {
+                    let message = error
+                        .get("message")
+                        .and_then(Value::as_str)
+                        .filter(|message| !message.trim().is_empty())
+                        .map(str::to_string)
+                        .unwrap_or_else(|| {
+                            MISALIGNMENT_POLICY_VIOLATION_FALLBACK_MESSAGE.to_string()
+                        });
+                    return PolyActErr::new(PolyActErrorDetails::MisalignmentPolicyViolation {
+                        message,
+                        misalignment: error.get("misalignment").cloned().and_then(|details| {
+                            serde_json::from_value::<MisalignmentErrorDetails>(details).ok()
+                        }),
+                    });
+                }
+
+                if status == http::StatusCode::BAD_REQUEST {
+                    if let Some(error) = provider_error
+                        && let Some(
+                            code @ (CYBER_POLICY_ERROR_CODE
+                            | BIO_POLICY_ERROR_CODE
+                            | INVALID_PROMPT_ERROR_CODE),
+                        ) = error.get("code").and_then(Value::as_str)
+                    {
+                        let fallback_message = if code == BIO_POLICY_ERROR_CODE {
+                            BIO_POLICY_FALLBACK_MESSAGE
+                        } else if code == INVALID_PROMPT_ERROR_CODE {
+                            INVALID_PROMPT_FALLBACK_MESSAGE
+                        } else {
+                            CYBER_POLICY_FALLBACK_MESSAGE
+                        };
+                        let message = error
+                            .get("message")
+                            .and_then(Value::as_str)
+                            .filter(|message| !message.trim().is_empty())
+                            .map(str::to_string)
+                            .unwrap_or_else(|| fallback_message.to_string());
+                        if code == BIO_POLICY_ERROR_CODE {
+                            PolyActErr::new(PolyActErrorDetails::BioPolicy { message })
+                        } else if code == INVALID_PROMPT_ERROR_CODE {
+                            PolyActErr::new(PolyActErrorDetails::InvalidPrompt { message })
+                        } else {
+                            PolyActErr::new(PolyActErrorDetails::CyberPolicy { message })
+                        }
+                    } else if body_text
+                        .contains("The image data you provided does not represent a valid image")
+                    {
+                        PolyActErr::InvalidImageRequest()
+                    } else {
+                        let subreason = provider_error.and_then(|error| {
+                            (error.get("type")?.as_str()? == "invalid_request_error"
+                                && error.get("code")?.as_str()? == "unsupported_value")
+                                .then_some(PolyActErrorSubreason::UnsupportedValue)
+                        });
+                        PolyActErr::InvalidRequest(body_text).with_subreason(subreason)
+                    }
+                } else if status == http::StatusCode::INTERNAL_SERVER_ERROR {
+                    PolyActErr::InternalServerError
+                } else if status == http::StatusCode::TOO_MANY_REQUESTS {
+                    if let Ok(err) = serde_json::from_str::<UsageErrorResponse>(&body_text) {
+                        if err.error.error_type.as_deref() == Some("usage_limit_reached") {
+                            let limit_id = response_headers.and_then(PolyActHeaderMap::active_limit);
+                            let promo_message = headers.as_ref().and_then(parse_promo_message);
+                            let rate_limit_reached_type =
+                                headers.as_ref().and_then(parse_rate_limit_reached_type);
+                            let rate_limits = headers
+                                .as_ref()
+                                .and_then(|map| parse_rate_limit_for_limit(map, limit_id))
+                                .map(|mut snapshot| {
+                                    snapshot.rate_limit_reached_type = rate_limit_reached_type;
+                                    snapshot
+                                });
+                            let resets_at = err
+                                .error
+                                .resets_at
+                                .and_then(|seconds| DateTime::<Utc>::from_timestamp(seconds, 0));
+                            return PolyActErr::UsageLimitReached(UsageLimitReachedError {
+                                plan_type: err.error.plan_type,
+                                resets_at,
+                                limit_window_minutes: err
+                                    .error
+                                    .limit_window_minutes
+                                    .as_ref()
+                                    .and_then(Value::as_u64)
+                                    .and_then(|minutes| u16::try_from(minutes).ok()),
+                                rate_limits: rate_limits.map(Box::new),
+                                promo_message,
+                                rate_limit_reached_type,
+                            });
+                        } else if err.error.error_type.as_deref() == Some("usage_not_included") {
+                            return PolyActErr::UsageNotIncluded;
+                        } else if err.error.error_type.as_deref() == Some("insufficient_quota")
+                            || matches!(
+                                err.error.code.as_deref(),
+                                Some(
+                                    "insufficient_quota"
+                                        | "credit_balance_exhausted"
+                                        | "organization_usage_limit_exceeded"
+                                )
+                            )
+                        {
+                            return PolyActErr::QuotaExceeded;
+                        }
+                    }
+
+                    let code = provider_error.and_then(|error| error.get("code")?.as_str());
+                    let subreason = (code == Some("route_rate_limit_exceeded"))
+                        .then_some(PolyActErrorSubreason::RouteRateLimitExceeded);
+                    PolyActErr::RetryLimit(RetryLimitReachedError {
+                        status,
+                        request_id: response_headers
+                            .and_then(|headers| {
+                                headers.preferred_request_id().or_else(|| headers.cf_ray())
+                            })
+                            .map(str::to_owned),
+                    })
+                    .with_subreason(subreason)
+                } else {
+                    let response = UnexpectedResponseError {
+                        status,
+                        user_message: api_error_user_message(status, &body_text),
+                        body: body_text,
+                        url,
+                        cf_ray: response_headers
+                            .and_then(PolyActHeaderMap::cf_ray)
+                            .map(str::to_owned),
+                        request_id: response_headers
+                            .and_then(PolyActHeaderMap::preferred_request_id)
+                            .map(str::to_owned),
+                        identity_authorization_error: response_headers
+                            .and_then(PolyActHeaderMap::authorization_error)
+                            .map(str::to_owned),
+                        identity_error_code: response_headers.and_then(extract_x_error_json_code),
+                    };
+                    let body_code = parsed_body.as_ref().and_then(|body| {
+                        ["/detail/code", "/error/code"]
+                            .into_iter()
+                            .find_map(|path| body.pointer(path)?.as_str())
+                    });
+                    let code = body_code.or(response.identity_error_code.as_deref());
+                    match (status, code) {
+                        (
+                            http::StatusCode::FORBIDDEN,
+                            Some("invalid_workspace_selected" | "codex_workspace_access_denied"),
+                        ) => PolyActErrorDetails::WorkspaceAccessDenied(response).into(),
+                        (http::StatusCode::FORBIDDEN, Some("access_program_not_enabled")) => {
+                            PolyActErrorDetails::AccessProgramNotEnabled(ProviderRejection::Http(
+                                response,
+                            ))
+                            .into()
+                        }
+                        (http::StatusCode::FORBIDDEN, Some("request_authorization_denied"))
+                            if body_code.is_some() =>
+                        {
+                            PolyActErr::UnexpectedStatus(response).with_subreason(Some(
+                                PolyActErrorSubreason::RequestAuthorizationDenied,
+                            ))
+                        }
+                        _ => PolyActErr::UnexpectedStatus(response),
+                    }
+                }
+            }
+            TransportError::RetryLimit => PolyActErr::RetryLimit(RetryLimitReachedError {
+                status: http::StatusCode::INTERNAL_SERVER_ERROR,
+                request_id: None,
+            }),
+            TransportError::Timeout => PolyActErr::RequestTimeout,
+            TransportError::Policy(denied) => PolyActErr::Fatal(denied.to_string()),
+            TransportError::Connection(source) => {
+                PolyActErr::ConnectionFailed(ConnectionFailedError { source })
+            }
+            TransportError::Network(msg) | TransportError::Build(msg) => PolyActErr::Stream(msg),
+            error @ TransportError::ResponseTooLarge { .. } => {
+                PolyActErr::InvalidRequest(error.to_string())
+            }
+        },
+        ApiError::RateLimit(msg) => PolyActErr::Stream(msg),
+    }
+}
+
+const INVALID_PROMPT_ERROR_CODE: &str = "invalid_prompt";
+const INVALID_PROMPT_FALLBACK_MESSAGE: &str = "Invalid request.";
+const CYBER_POLICY_ERROR_CODE: &str = "cyber_policy";
+const CYBER_POLICY_FALLBACK_MESSAGE: &str =
+    "This request has been flagged for possible cybersecurity risk.";
+const BIO_POLICY_ERROR_CODE: &str = "bio_policy";
+const BIO_POLICY_FALLBACK_MESSAGE: &str = "This content was flagged for possible biological risk.";
+const MISALIGNMENT_POLICY_VIOLATION_ERROR_CODE: &str = "misalignment_policy_violation";
+const MISALIGNMENT_POLICY_VIOLATION_FALLBACK_MESSAGE: &str =
+    "This request was blocked due to a misalignment policy violation.";
+const CLOUDFLARE_BLOCKED_MESSAGE: &str =
+    "Access blocked by Cloudflare. This usually happens when connecting from a restricted region";
+
+#[cfg(test)]
+#[path = "api_bridge_tests.rs"]
+mod tests;
+
+fn api_error_user_message(status: http::StatusCode, body: &str) -> Option<String> {
+    if status == http::StatusCode::FORBIDDEN
+        && body.contains("Cloudflare")
+        && body.contains("blocked")
+    {
+        Some(format!("{CLOUDFLARE_BLOCKED_MESSAGE} (status {status})"))
+    } else {
+        None
+    }
+}
+
+fn extract_x_error_json_code(headers: &PolyActHeaderMap) -> Option<String> {
+    let encoded = headers.encoded_error_json()?;
+    let decoded = base64::engine::general_purpose::STANDARD
+        .decode(encoded)
+        .ok()?;
+    let parsed = serde_json::from_slice::<Value>(&decoded).ok()?;
+    parsed
+        .get("error")
+        .and_then(|error| error.get("code"))
+        .and_then(Value::as_str)
+        .map(str::to_string)
+}
+
+#[derive(Debug, Deserialize)]
+struct UsageErrorResponse {
+    error: UsageErrorBody,
+}
+
+#[derive(Debug, Deserialize)]
+struct UsageErrorBody {
+    code: Option<String>,
+    #[serde(rename = "type")]
+    error_type: Option<String>,
+    plan_type: Option<PlanType>,
+    resets_at: Option<i64>,
+    limit_window_minutes: Option<Value>,
+}

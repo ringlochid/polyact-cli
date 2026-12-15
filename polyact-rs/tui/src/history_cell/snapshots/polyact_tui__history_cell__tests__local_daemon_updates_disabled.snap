@@ -1,0 +1,6 @@
+---
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+source: tui/src/history_cell/tests.rs
+expression: "render_lines(&cell.transcript_lines(100)).join(\"\\n\")"
+---
+⚠ A background PolyAct service is running v0.152.1, older than your PolyAct CLI v0.153.0.

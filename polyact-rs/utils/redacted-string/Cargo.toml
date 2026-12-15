@@ -1,0 +1,17 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+[package]
+name = "polyact-utils-redacted-string"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+schemars = { workspace = true }
+serde = { workspace = true, features = ["derive"] }
+
+[lib]
+test = false
+doctest = false

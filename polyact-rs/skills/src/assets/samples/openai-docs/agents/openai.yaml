@@ -1,0 +1,7 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+interface:
+  display_name: "OpenAI Docs"
+  short_description: "PolyAct and ChatGPT Work Q&A, plus first-time API setup"
+  icon_small: "./assets/openai-small.svg"
+  icon_large: "./assets/openai.png"
+  default_prompt: "Use $openai-docs to explain a PolyAct or ChatGPT Work feature, help with my first OpenAI API integration, or migrate a request to my chosen model."

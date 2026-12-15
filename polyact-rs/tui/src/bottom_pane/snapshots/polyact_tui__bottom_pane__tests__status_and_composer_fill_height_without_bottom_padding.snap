@@ -1,0 +1,11 @@
+---
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+source: tui/src/bottom_pane/mod.rs
+expression: "render_snapshot(&pane, area)"
+---
+• Working (0s • esc to interr…
+                              
+                              
+› Ask PolyAct to do anything    
+                              
+           100% context left

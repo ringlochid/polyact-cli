@@ -1,0 +1,8 @@
+---
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+source: tui/src/app/startup_warnings_tests.rs
+expression: text
+---
+⚠ Some PolyAct SQLite files on NFS have permissions other than 0600. Migration
+  preserves these permissions and requires your confirmation. Before running
+  `polyact migrate-nfs-db`, stop PolyAct on every host that uses these databases.

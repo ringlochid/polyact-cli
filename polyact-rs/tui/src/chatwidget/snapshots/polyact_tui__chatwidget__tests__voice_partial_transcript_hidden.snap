@@ -1,0 +1,15 @@
+---
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+source: tui/src/chatwidget/tests/status_and_layout.rs
+expression: normalized_backend_snapshot(terminal.backend())
+---
+"                                                            "
+"• Agent answer arriving                                     "
+"                                                            "
+"                                                            "
+" voice ● listening                  f9 mute     /voice stop "
+"                                                            "
+"› Ask PolyAct to do anything                                  "
+"                                                            "
+"  GPT-5.6-Sol default · /tmp/project                        "
+"  ? for shortcuts                                           "

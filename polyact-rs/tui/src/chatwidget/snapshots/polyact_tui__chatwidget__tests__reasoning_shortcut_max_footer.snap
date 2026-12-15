@@ -1,0 +1,11 @@
+---
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+source: tui/src/chatwidget/tests/popups_and_settings.rs
+expression: snapshot
+---
+"                                                                                "
+"                                                                                "
+"› Ask PolyAct to do anything                                                      "
+"                                                                                "
+"  GPT-5.5 max                                                                   "
+"  ? for shortcuts                                                               "

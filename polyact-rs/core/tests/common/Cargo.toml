@@ -1,0 +1,67 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+[package]
+name = "core_test_support"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+path = "lib.rs"
+doctest = false
+
+[lints]
+workspace = true
+
+[dependencies]
+polyact-agent-message-board-host = { workspace = true }
+anyhow = { workspace = true }
+assert_cmd = { workspace = true }
+base64 = { workspace = true }
+polyact-agent-graph-store = { workspace = true }
+polyact-analytics = { workspace = true }
+polyact-arg0 = { workspace = true }
+polyact-attachment-store = { workspace = true }
+polyact-config = { workspace = true }
+polyact-core = { workspace = true }
+polyact-extension-api = { workspace = true }
+polyact-exec-server = { workspace = true }
+polyact-guardian-context = { workspace = true }
+polyact-guardian-v2 = { workspace = true }
+polyact-home = { workspace = true }
+polyact-features = { workspace = true }
+polyact-hooks = { workspace = true }
+polyact-login = { workspace = true }
+polyact-model-provider-info = { workspace = true }
+polyact-models-manager = { workspace = true }
+polyact-network-proxy = { workspace = true }
+polyact-protocol = { workspace = true }
+polyact-thread-store = { workspace = true }
+polyact-utils-absolute-path = { workspace = true }
+polyact-utils-cached-str = { workspace = true }
+polyact-utils-cargo-bin = { workspace = true }
+polyact-utils-path-uri = { workspace = true }
+polyact-utils-rustls-provider = { workspace = true }
+ctor = { workspace = true }
+futures = { workspace = true }
+notify = { workspace = true }
+opentelemetry = { workspace = true }
+opentelemetry_sdk = { workspace = true }
+rcgen = { workspace = true }
+regex-lite = { workspace = true }
+serde_json = { workspace = true }
+tempfile = { workspace = true }
+tokio = { workspace = true, features = ["net", "test-util", "time"] }
+tokio-rustls = { workspace = true }
+tokio-tungstenite = { workspace = true }
+toml = { workspace = true }
+tracing = { workspace = true }
+tracing-opentelemetry = { workspace = true }
+tracing-subscriber = { workspace = true }
+walkdir = { workspace = true }
+wiremock = { workspace = true }
+shlex = { workspace = true }
+zstd = { workspace = true }
+
+[dev-dependencies]
+polyact-http-client = { workspace = true }
+pretty_assertions = { workspace = true }

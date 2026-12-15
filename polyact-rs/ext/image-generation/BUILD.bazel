@@ -1,0 +1,11 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+load("//:defs.bzl", "polyact_rust_crate")
+
+polyact_rust_crate(
+    name = "image-generation",
+    compile_data = [
+        "imagegen_description.md",
+        "imagegen_gif_description.md",
+    ],
+    crate_name = "polyact_image_generation_extension",
+)

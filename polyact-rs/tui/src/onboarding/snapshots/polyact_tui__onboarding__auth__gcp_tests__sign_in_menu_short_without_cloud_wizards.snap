@@ -1,0 +1,12 @@
+---
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+source: tui/src/onboarding/gcp_tests.rs
+expression: terminal.backend().to_string()
+---
+  PolyAct is an independent coding assistant.
+  Choose how to sign in.
+
+> 1. Sign in with ChatGPT
+  2. Sign in with Device Code
+  3. Sign in another way
+  Press enter to continue

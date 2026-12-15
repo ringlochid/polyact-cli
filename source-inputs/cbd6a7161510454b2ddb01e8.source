@@ -1,0 +1,13 @@
+Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+Build input: polyact-rs/message-board-mcp/plugin/.mcp.json
+Encoding: utf-8
+
+{
+  "mcpServers": {
+    "polyact_message_board": {
+      "url": "http://127.0.0.1:7777/mcp",
+      "bearer_token_env_var": "POLYACT_MESSAGE_BOARD_TOKEN",
+      "required": true
+    }
+  }
+}

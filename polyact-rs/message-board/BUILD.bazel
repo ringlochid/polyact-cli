@@ -1,0 +1,16 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+load("//:defs.bzl", "polyact_rust_crate")
+
+exports_files(
+    ["tests/common/mod.rs"],
+    visibility = [
+        "//polyact-rs/app-server:__pkg__",
+        "//polyact-rs/core:__pkg__",
+        "//polyact-rs/ext/guardian-v3:__pkg__",
+    ],
+)
+
+polyact_rust_crate(
+    name = "message-board",
+    crate_name = "polyact_message_board",
+)

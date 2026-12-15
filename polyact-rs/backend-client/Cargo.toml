@@ -1,0 +1,40 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+[package]
+name = "polyact-backend-client"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+path = "src/lib.rs"
+doctest = false
+
+[lints]
+workspace = true
+
+[dependencies]
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+http = { workspace = true }
+url = { workspace = true }
+polyact-backend-openapi-models = { path = "../polyact-backend-openapi-models" }
+polyact-api = { workspace = true }
+polyact-features = { workspace = true }
+polyact-http-client = { workspace = true }
+polyact-utils-absolute-path = { workspace = true }
+polyact-login = { workspace = true }
+polyact-model-provider = { workspace = true }
+polyact-runtime-agent-instance = { workspace = true }
+polyact-protocol = { workspace = true }
+polyact-response-debug-context = { workspace = true }
+tokio = { workspace = true, features = ["time"] }
+uuid = { workspace = true, features = ["v4"] }
+
+[dev-dependencies]
+base64 = { workspace = true }
+pretty_assertions = "1"
+tempfile = { workspace = true }
+tokio = { workspace = true, features = ["macros", "rt"] }
+wiremock = { workspace = true }

@@ -1,0 +1,30 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+[package]
+edition.workspace = true
+license.workspace = true
+name = "polyact-git-attribution"
+version.workspace = true
+
+[lib]
+name = "polyact_git_attribution"
+path = "src/lib.rs"
+doctest = false
+
+[lints]
+workspace = true
+
+[dependencies]
+polyact-backend-client = { workspace = true }
+polyact-extension-api = { workspace = true }
+polyact-features = { workspace = true }
+polyact-http-client = { workspace = true }
+polyact-login = { workspace = true }
+polyact-model-provider = { workspace = true }
+polyact-runtime-agent-instance = { workspace = true }
+serde_json = { workspace = true }
+tokio = { workspace = true, features = ["rt", "time"] }
+tokio-util = { workspace = true, features = ["rt"] }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["macros", "rt"] }
+wiremock = { workspace = true }

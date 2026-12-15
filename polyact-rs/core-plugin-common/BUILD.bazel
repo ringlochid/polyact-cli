@@ -1,0 +1,16 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+load("//:defs.bzl", "polyact_rust_crate")
+
+polyact_rust_crate(
+    name = "core-plugin-common",
+    compile_data = glob(
+        include = ["**"],
+        allow_empty = True,
+        exclude = [
+            "**/* *",
+            "BUILD.bazel",
+            "Cargo.toml",
+        ],
+    ),
+    crate_name = "polyact_core_plugin_common",
+)

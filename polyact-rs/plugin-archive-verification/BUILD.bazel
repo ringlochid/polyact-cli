@@ -1,0 +1,24 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+load("//:defs.bzl", "polyact_rust_crate")
+
+exports_files(
+    ["testdata/plugin_archive_signing_v1.json"],
+    visibility = ["//polyact-rs/core-plugins:__pkg__"],
+)
+
+polyact_rust_crate(
+    name = "plugin-archive-verification",
+    compile_data = ["testdata/plugin_archive_signing_v1.json"],
+    crate_name = "polyact_plugin_archive_verification",
+    extra_binaries = [
+        "//polyact-rs/app-server:polyact-app-server",
+        "//polyact-rs/app-server:exec-server",
+        "//polyact-rs/bwrap:bwrap",
+        "//polyact-rs/cli:polyact",
+        "//polyact-rs/code-mode-host:polyact-code-mode-host",
+    ],
+    integration_compile_data_extra = ["testdata/plugin_archive_signing_v1.json"],
+    integration_test_timeout = "long",
+    run_tests_with_wine_exec = True,
+    test_tags = ["no-sandbox"],
+)

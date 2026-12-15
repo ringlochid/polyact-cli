@@ -1,0 +1,35 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+[package]
+edition.workspace = true
+license.workspace = true
+name = "polyact-workload-identity"
+version.workspace = true
+
+[lib]
+doctest = false
+name = "polyact_workload_identity"
+path = "src/lib.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+base64 = { workspace = true }
+polyact-http-client = { workspace = true }
+prost = "0.14.3"
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+spiffe = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true, features = ["fs", "io-util", "sync", "time"] }
+tonic = { workspace = true }
+tonic-prost = { workspace = true }
+url = { workspace = true }
+
+[dev-dependencies]
+hyper = { workspace = true }
+hyper-util = { workspace = true }
+pretty_assertions = { workspace = true }
+tempfile = { workspace = true }
+tokio = { workspace = true, features = ["macros", "rt-multi-thread", "test-util"] }
+wiremock = { workspace = true }

@@ -1,0 +1,16 @@
+---
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+source: tui/src/bottom_pane/list_selection_view.rs
+assertion_line: 1989
+expression: "render_lines_with_width(&view, 40)"
+---
+  Select Approval Mode                  
+                                        
+                                        
+› 1. Read Only (current)  PolyAct can read
+                          files         
+                                        
+  Note: Use /setup-default-sandbox to   
+  allow network access.                 
+  Press enter to confirm or esc to go   
+  back

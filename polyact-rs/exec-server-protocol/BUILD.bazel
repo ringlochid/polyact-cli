@@ -1,0 +1,7 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+load("//:defs.bzl", "polyact_rust_crate")
+
+polyact_rust_crate(
+    name = "exec-server-protocol",
+    crate_name = "polyact_exec_server_protocol",
+)

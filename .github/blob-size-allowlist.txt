@@ -1,0 +1,16 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+# Paths are matched exactly, relative to the repository root.
+# Keep this list short and limited to intentional large checked-in assets.
+
+.github/polyact-cli-splash.png
+MODULE.bazel.lock
+polyact-rs/app-server-protocol/schema/json/polyact_app_server_protocol.schemas.json
+polyact-rs/app-server-protocol/schema/json/polyact_app_server_protocol.v2.schemas.json
+polyact-rs/models-manager/models.json
+polyact-rs/tui/tests/fixtures/oss-story.jsonl
+polyact-rs/tui_app_server/tests/fixtures/oss-story.jsonl
+polyact-rs/tui/src/app.rs
+polyact-rs/tui/tools/ui_tree/vendor/unifont/unifont-16.0.04.hex.gz
+polyact-rs/tui/tools/ui_tree/vendor/unifont/unifont-16.0.04.woff2
+polyact-rs/tui/tools/ui_tree/vendor/unifont/unifont_upper-16.0.04.hex.gz
+polyact-rs/tui/tools/ui_tree/vendor/unifont/unifont_upper-16.0.04.woff2

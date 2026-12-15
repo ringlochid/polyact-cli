@@ -1,0 +1,28 @@
+---
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+source: tui/src/chatwidget/tests/status_and_layout.rs
+expression: "format!(\"before reveal:\\n{hidden}\\nrunning:\\n{running}\\ncompleted:\\n{}\",\nhook_status_frame(&chat, 80),)"
+---
+before reveal:
+"                                                                                "
+"                                                                                "
+"› Ask PolyAct to do anything                                                      "
+"                                                                                "
+"  GPT-5.6-Sol default · /tmp/project                                            "
+"  ? for shortcuts                                                               "
+running:
+"                                                                                "
+"• Saving session summary                                                        "
+"                                                                                "
+"                                                                                "
+"› Ask PolyAct to do anything                                                      "
+"                                                                                "
+"  GPT-5.6-Sol default · /tmp/project                                            "
+"  ? for shortcuts                                                               "
+completed:
+"                                                                                "
+"                                                                                "
+"› Ask PolyAct to do anything                                                      "
+"                                                                                "
+"  GPT-5.6-Sol default · /tmp/project                                            "
+"  ? for shortcuts                                                               "

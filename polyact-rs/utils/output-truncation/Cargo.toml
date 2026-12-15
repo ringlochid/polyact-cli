@@ -1,0 +1,20 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+[package]
+edition.workspace = true
+license.workspace = true
+name = "polyact-utils-output-truncation"
+version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+polyact-protocol = { workspace = true }
+polyact-utils-string = { workspace = true }
+serde_json = { workspace = true }
+
+[dev-dependencies]
+pretty_assertions = { workspace = true }
+
+[lib]
+doctest = false

@@ -1,0 +1,15 @@
+---
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+source: tui/src/chatwidget/tests/permissions.rs
+expression: popup
+---
+  Couldn't set up your sandbox with Administrator permissions
+
+  Your organization requires the default sandbox before PolyAct can continue.
+  Learn more <https://developers.openai.com/codex/windows>
+
+
+› 1. Try setting up admin sandbox again
+  2. Quit
+
+  enter select · setup required

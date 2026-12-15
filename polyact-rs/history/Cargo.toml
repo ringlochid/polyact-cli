@@ -1,0 +1,28 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+[package]
+edition.workspace = true
+license.workspace = true
+name = "polyact-history"
+version.workspace = true
+
+[lib]
+doctest = false
+name = "polyact_history"
+path = "src/lib.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+polyact-protocol = { workspace = true }
+polyact-thread-context-ids = { workspace = true }
+polyact-utils-absolute-path = { workspace = true }
+polyact-utils-model-facing-id = { workspace = true }
+schemars = { workspace = true }
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+
+[dev-dependencies]
+polyact-thread-context-ids-test-support = { workspace = true }
+anyhow = { workspace = true }
+pretty_assertions = { workspace = true }

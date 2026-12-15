@@ -1,0 +1,17 @@
+---
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+source: tui/src/daemon_startup_tests.rs
+expression: text
+---
+⚠ Running without the shared background server: --strict-config requires
+  embedded mode.
+⚠ Running without the shared background server: a Windows-mounted WSL POLYACT_HOME
+  (DrvFS/9p) requires embedded mode.
+⚠ Running without the shared background server: a command-line configuration
+  override (-c, --enable, or --disable) requires embedded mode.
+⚠ Running without the shared background server: custom provider or gateway sign-
+  in requires embedded mode.
+⚠ Running without the shared background server: --oss with POLYACT_OSS_BASE_URL or
+  POLYACT_OSS_PORT requires embedded mode.
+⚠ Running without the shared background server: --oss with a custom provider
+  requires embedded mode.

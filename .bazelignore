@@ -1,0 +1,5 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+# Without this, Bazel will consider BUILD.bazel files in
+# .git/sl/origbackups (which can be populated by Sapling SCM).
+.git
+polyact-rs/target

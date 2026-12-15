@@ -1,0 +1,14 @@
+---
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+source: cli/src/main.rs
+assertion_line: 3324
+expression: "errors.join(\"\\n\")"
+---
+polyact --worktree login: `--worktree` supports new interactive sessions, `polyact fork`, `polyact exec`, and `polyact exec fork`
+polyact fork --worktree: `polyact fork --worktree` requires an explicit session ID
+polyact fork --worktree --last: `polyact fork --worktree` requires an explicit session ID
+polyact exec resume --worktree session: `--worktree` cannot resume an existing session; use `polyact exec fork --worktree`
+polyact exec review --worktree: `--worktree` is not supported for code review
+polyact resume --worktree session: `--worktree` supports new interactive sessions, `polyact fork`, `polyact exec`, and `polyact exec fork`
+polyact archive session --worktree: `--worktree` supports new interactive sessions, `polyact fork`, `polyact exec`, and `polyact exec fork`
+polyact queue --thread session --message hi --worktree: `--worktree` supports new interactive sessions, `polyact fork`, `polyact exec`, and `polyact exec fork`

@@ -1,0 +1,6 @@
+---
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+source: tui/src/chatwidget/tests/questions_tests.rs
+expression: "render_bottom_popup(&chat, 80).lines().next().unwrap()"
+---
+› Ask PolyAct to do anything

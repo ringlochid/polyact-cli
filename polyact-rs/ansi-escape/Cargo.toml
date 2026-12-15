@@ -1,0 +1,23 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+[package]
+name = "polyact-ansi-escape"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "polyact_ansi_escape"
+path = "src/lib.rs"
+doctest = false
+
+[lints]
+workspace = true
+
+[dependencies]
+ansi-to-tui = { workspace = true }
+ratatui = { workspace = true }
+tracing = { workspace = true, features = ["log"] }
+
+[dev-dependencies]
+pretty_assertions = { workspace = true }
+tracing-subscriber = { workspace = true }

@@ -1,0 +1,15 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+load("//:defs.bzl", "polyact_rust_crate")
+load("//bazel/rules:runtime_package.bzl", "release_binary")
+
+polyact_rust_crate(
+    name = "windows-sandbox-service",
+    binary_test_target_compatible_with = ["@platforms//os:windows"],
+    compile_data = ["src/registered_runtime/removal.ps1"],
+    crate_name = "polyact_windows_sandbox_service",
+)
+
+release_binary(
+    binary = ":polyact-windows-sandbox-service",
+    target_compatible_with = ["@platforms//os:windows"],
+)

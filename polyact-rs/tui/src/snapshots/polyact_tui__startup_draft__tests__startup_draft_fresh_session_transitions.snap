@@ -1,0 +1,66 @@
+---
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+source: tui/src/startup_draft_tests.rs
+expression: "snapshots.join(\"\\n---\\n\")"
+---
+resume lookup fallback:
+before:
+
+  >_ PolyAct (v<VERSION>)
+     loading
+  Resuming session…
+
+› draft while loading
+
+after:
+
+  >_ PolyAct (v<VERSION>)
+     loading
+
+
+› draft while loading
+
+---
+fork lookup fallback:
+before:
+
+  >_ PolyAct (v<VERSION>)
+     loading
+  Forking session…
+
+› draft while loading
+
+after:
+
+  >_ PolyAct (v<VERSION>)
+     loading
+
+
+› draft while loading
+
+---
+resume picker cancellation:
+before:
+hidden while picker owns input
+after:
+
+  >_ PolyAct (v<VERSION>)
+     loading
+
+
+› Ask PolyAct to do anything
+
+  ? for shortcuts
+---
+fork picker cancellation:
+before:
+hidden while picker owns input
+after:
+
+  >_ PolyAct (v<VERSION>)
+     loading
+
+
+› Ask PolyAct to do anything
+
+  ? for shortcuts

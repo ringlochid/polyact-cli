@@ -1,0 +1,13 @@
+---
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+source: tui/src/chatwidget/tests/status_and_layout.rs
+expression: popup
+---
+  Usage limit reached
+  Request a limit increase from your owner to continue using polyact. Request increase?
+
+
+  1. Yes (y)
+› 2. No (default) (n)
+
+  enter select · esc back

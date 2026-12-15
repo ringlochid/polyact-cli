@@ -1,0 +1,98 @@
+// Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+//! Account-bound Daybreak intent for native helpers and live goals.
+
+pub(crate) mod goal;
+pub(crate) mod turn;
+
+use crate::session::session::Session;
+use crate::session::turn_context::TurnContext;
+use polyact_login::AuthOwner;
+use polyact_protocol::openai_models::SavedDaybreakChoice;
+use polyact_thread_store::PendingDaybreakPreference;
+use polyact_thread_store::ThreadStoreError;
+
+/// Enrollment is local to a fresh root or a native child admitted at spawn.
+#[derive(Debug, PartialEq, Eq)]
+pub(crate) enum Enrollment {
+    Root,
+    NativeHelper,
+}
+
+/// Request that a speculative root opt out of the propagation experiment.
+pub(crate) struct PreventRootEnrollment;
+
+/// The saved choice and the account under which the choice was observed.
+#[derive(Clone, Debug)]
+pub(crate) struct SavedIntent {
+    pub(crate) choice: Result<SavedDaybreakChoice, String>,
+    pub(crate) owner: AuthOwner,
+}
+
+pub(crate) fn eligible_owner(session: &Session) -> Option<AuthOwner> {
+    let manager = &session.services.auth_manager;
+    let credential = manager
+        .auth_cached()
+        .filter(polyact_login::PolyActAuth::is_chatgpt_auth)?;
+    manager.auth_owner_for(&credential)
+}
+
+pub(crate) async fn spawning_intent(
+    parent: &Session,
+    turn: &TurnContext,
+    enrollment: &Enrollment,
+    spawn_owner: Option<&AuthOwner>,
+) -> Option<SavedIntent> {
+    let owner = spawn_owner?;
+    if turn.config.model_provider_id != polyact_model_provider_info::OPENAI_PROVIDER_ID
+        || !polyact_model_provider::provider_uses_first_party_auth_path(turn.provider.info())
+    {
+        return None;
+    }
+    if *enrollment == Enrollment::NativeHelper {
+        // A nested spawn inherits the choice recorded for the sending turn, including
+        // when a concrete override is forwarded independently in the spawn options.
+        return turn
+            .extension_data
+            .get::<SavedIntent>()
+            .map(|intent| intent.as_ref().clone());
+    }
+    let choice = match saved_choice(parent).await {
+        Ok(Some(enabled)) => Ok(SavedDaybreakChoice::from(Some(enabled))),
+        Ok(None) => return None,
+        Err(error) => Err(error),
+    };
+    Some(SavedIntent {
+        choice,
+        owner: owner.clone(),
+    })
+}
+
+pub(crate) async fn saved_choice(session: &Session) -> Result<Option<bool>, String> {
+    let thread_id = session.thread_id();
+    let read_error =
+        |error| format!("Could not read the Daybreak preference for thread {thread_id}: {error}");
+    let pending =
+        PendingDaybreakPreference::read(session.services.thread_store.as_ref(), thread_id)
+            .await
+            .map_err(read_error)?;
+    let Some(live) = session.live_thread() else {
+        return Ok(None);
+    };
+    let stored = match live
+        .read_thread(
+            /*include_archived*/ false, /*include_history*/ false,
+        )
+        .await
+    {
+        Ok(thread) => thread.daybreak_enabled,
+        // The live handle already selects the thread for a typed not-found response.
+        Err(error)
+            if matches!(error, ThreadStoreError::ThreadNotFound { .. })
+                || error.is_missing_for_read(thread_id) =>
+        {
+            None
+        }
+        Err(error) => return Err(read_error(error)),
+    };
+    Ok(pending.resolve(stored))
+}

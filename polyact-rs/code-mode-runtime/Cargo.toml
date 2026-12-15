@@ -1,0 +1,37 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+[package]
+edition.workspace = true
+license.workspace = true
+name = "polyact-code-mode-runtime"
+version.workspace = true
+
+[lib]
+doctest = false
+name = "polyact_code_mode_runtime"
+path = "src/lib.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+base64 = { workspace = true }
+polyact-code-mode-protocol = { workspace = true }
+polyact-plugin-host = { workspace = true }
+polyact-protocol = { workspace = true }
+polyact-utils-audio = { workspace = true }
+polyact-utils-output-truncation = { workspace = true }
+polyact-utils-string = { workspace = true }
+deno_core_icudata = { workspace = true }
+futures = { workspace = true, features = ["executor", "std"] }
+opentelemetry = { workspace = true }
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true, features = ["raw_value"] }
+serde_with = { workspace = true, features = ["macros"] }
+tokio = { workspace = true, features = ["macros", "rt", "sync", "time"] }
+tokio-util = { workspace = true, features = ["codec", "compat", "rt"] }
+tracing = { workspace = true }
+v8 = { workspace = true, features = ["v8_enable_sandbox"] }
+
+[dev-dependencies]
+pretty_assertions = { workspace = true }
+tokio = { workspace = true, features = ["test-util"] }

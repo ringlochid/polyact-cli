@@ -1,0 +1,22 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+[package]
+name = "polyact-utils-oss"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+polyact-http-client = { workspace = true }
+polyact-lmstudio = { workspace = true }
+polyact-model-provider-info = { workspace = true }
+polyact-ollama = { workspace = true }
+
+[dev-dependencies]
+pretty_assertions = { workspace = true }
+tokio = { workspace = true, features = ["macros", "rt"] }
+
+[lib]
+doctest = false

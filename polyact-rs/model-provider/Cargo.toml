@@ -1,0 +1,53 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+[package]
+edition.workspace = true
+license.workspace = true
+name = "polyact-model-provider"
+version.workspace = true
+
+[lib]
+doctest = false
+name = "polyact_model_provider"
+path = "src/lib.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+anyhow = { workspace = true }
+polyact-utils-process = { workspace = true }
+chrono = { workspace = true }
+polyact-api = { workspace = true }
+polyact-agent-identity = { workspace = true }
+polyact-aws-auth = { workspace = true }
+polyact-http-client = { workspace = true }
+polyact-feedback = { workspace = true }
+polyact-features = { workspace = true }
+polyact-login = { workspace = true }
+polyact-runtime-agent-instance = { workspace = true }
+polyact-keyring-store = { workspace = true }
+polyact-model-provider-info = { workspace = true }
+polyact-models-manager = { workspace = true }
+polyact-otel = { workspace = true }
+polyact-protocol = { workspace = true }
+polyact-response-debug-context = { workspace = true }
+polyact-secrets = { workspace = true }
+http = { workspace = true }
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+tokio = { workspace = true, features = ["io-util", "process", "sync", "time"] }
+tracing = { workspace = true, features = ["log"] }
+url = { workspace = true }
+
+[dev-dependencies]
+base64 = { workspace = true }
+polyact-utils-cargo-bin = { workspace = true }
+polyact-utils-redacted-string = { workspace = true }
+polyact-utils-rustls-provider = { workspace = true }
+pretty_assertions = { workspace = true }
+rcgen = { workspace = true }
+rustls = { workspace = true }
+tempfile = { workspace = true }
+tokio = { workspace = true, features = ["macros", "rt"] }
+wiremock = { workspace = true }

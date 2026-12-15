@@ -1,0 +1,43 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+[package]
+name = "polyact-git-utils"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+readme = "README.md"
+
+[lints]
+workspace = true
+
+[dependencies]
+polyact-utils-process = { workspace = true }
+anyhow = { workspace = true }
+chrono = { workspace = true }
+polyact-file-system = { workspace = true }
+polyact-protocol = { workspace = true }
+polyact-utils-absolute-path = { workspace = true }
+polyact-utils-path-uri = { workspace = true }
+polyact-utils-pty = { workspace = true }
+futures = { workspace = true, features = ["alloc"] }
+gix = { workspace = true }
+once_cell = { workspace = true }
+regex = "1"
+schemars = { workspace = true }
+serde = { workspace = true, features = ["derive"] }
+similar = { workspace = true }
+tempfile = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true, features = ["macros", "process", "rt", "sync", "time"] }
+ts-rs = { workspace = true, features = [
+    "uuid-impl",
+    "serde-json-impl",
+    "no-serde-warnings",
+] }
+walkdir = { workspace = true }
+
+[dev-dependencies]
+polyact-utils-cargo-bin = { workspace = true }
+pretty_assertions = { workspace = true }
+
+[lib]
+doctest = false

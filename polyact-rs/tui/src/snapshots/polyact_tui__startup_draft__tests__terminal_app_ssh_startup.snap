@@ -1,0 +1,32 @@
+---
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+source: tui/src/startup_draft_tests.rs
+expression: "frames.join(\"\\n---\\n\").replace(crate::version::POLYACT_CLI_VERSION, \"<VERSION>\")"
+---
+terminal_app_over_ssh=false, owned=true
+
+  >_ PolyAct (v<VERSION>)
+     loading
+
+
+
+
+
+
+
+
+
+
+› Ask PolyAct to do anything
+
+  ? for shortcuts
+---
+terminal_app_over_ssh=true, owned=false
+
+  >_ PolyAct (v<VERSION>)
+     loading
+
+
+› Ask PolyAct to do anything
+
+  ? for shortcuts

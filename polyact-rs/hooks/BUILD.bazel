@@ -1,0 +1,16 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+load("//:defs.bzl", "polyact_rust_crate")
+
+SCHEMA_FIXTURES = glob(
+    ["schema/generated/*.json"],
+    allow_empty = False,
+)
+
+polyact_rust_crate(
+    name = "hooks",
+    compile_data = SCHEMA_FIXTURES,
+    crate_name = "polyact_hooks",
+    integration_compile_data_extra = SCHEMA_FIXTURES,
+    linux_python_tests = ["hooks-unit-tests"],
+    test_data_extra = SCHEMA_FIXTURES,
+)

@@ -1,0 +1,155 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+[package]
+name = "polyact-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+build = "build.rs"
+default-run = "polyact"
+
+[[bin]]
+name = "polyact"
+path = "src/main.rs"
+
+[[bin]]
+name = "logs_client"
+path = "src/bin/logs_client.rs"
+
+[[test]]
+name = "app_server_daemon_package"
+path = "tests/app_server_daemon/package.rs"
+
+[lib]
+name = "polyact_cli"
+path = "src/lib.rs"
+doctest = false
+
+[lints]
+workspace = true
+
+[dependencies]
+base64 = { workspace = true }
+polyact-utils-process = { workspace = true }
+anyhow = { workspace = true }
+chrono = { workspace = true }
+clap = { workspace = true, features = ["derive", "env"] }
+clap_complete = { workspace = true }
+polyact-app-server = { workspace = true }
+polyact-app-server-daemon = { workspace = true }
+polyact-app-server-protocol = { workspace = true }
+polyact-app-server-test-client = { workspace = true }
+polyact-arg0 = { workspace = true }
+polyact-build-info = { workspace = true }
+polyact-api = { workspace = true }
+polyact-cloud-config = { workspace = true }
+polyact-utils-cli = { workspace = true }
+polyact-config = { workspace = true }
+polyact-core = { workspace = true }
+polyact-core-plugins = { workspace = true }
+polyact-history = { workspace = true }
+polyact-home = { workspace = true }
+polyact-http-client = { workspace = true }
+polyact-exec = { workspace = true }
+polyact-exec-server = { workspace = true }
+polyact-exec-server-cli = { workspace = true }
+polyact-execpolicy = { workspace = true }
+polyact-extension-api = { workspace = true }
+polyact-features = { workspace = true }
+polyact-multi-env-copy-file = { workspace = true }
+polyact-git-attribution = { workspace = true }
+polyact-git-utils = { workspace = true }
+polyact-install-context = { workspace = true }
+polyact-login = { workspace = true }
+polyact-memories-write = { workspace = true }
+polyact-mcp = { workspace = true }
+polyact-model-provider = { workspace = true }
+polyact-models-manager = { workspace = true }
+polyact-plugin = { workspace = true }
+polyact-protocol = { workspace = true }
+polyact-responses-api-proxy = { workspace = true }
+polyact-tcp-tunnel = { workspace = true }
+polyact-rmcp-client = { workspace = true }
+polyact-rollout = { workspace = true }
+polyact-rollout-trace = { workspace = true }
+polyact-sandboxing = { workspace = true }
+polyact-skills-extension = { workspace = true }
+polyact-state = { workspace = true }
+polyact-terminal-detection = { workspace = true }
+polyact-thread-store = { workspace = true }
+polyact-tui = { workspace = true }
+polyact-uds = { workspace = true }
+polyact-utils-absolute-path = { workspace = true }
+polyact-utils-path = { workspace = true }
+polyact-utils-path-uri = { workspace = true }
+polyact-utils-redacted-string = { workspace = true }
+polyact-websocket-auth = { workspace = true }
+crossterm = { workspace = true, features = ["event-stream"] }
+filedescriptor = "0.8.3"
+futures = { workspace = true }
+http = { workspace = true }
+libc = { workspace = true }
+os_info = { workspace = true }
+owo-colors = { workspace = true }
+regex-lite = { workspace = true }
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+sqlx = { workspace = true }
+supports-color = { workspace = true }
+sys-locale = { workspace = true }
+tempfile = { workspace = true }
+tokio = { workspace = true, features = [
+    "fs",
+    "io-std",
+    "io-util",
+    "macros",
+    "net",
+    "process",
+    "rt-multi-thread",
+    "signal",
+    "sync",
+    "time",
+] }
+toml = { workspace = true }
+tracing = { workspace = true }
+tracing-appender = { workspace = true }
+tracing-subscriber = { workspace = true }
+unicode-segmentation = { workspace = true }
+url = { workspace = true }
+which = { workspace = true }
+
+[target.'cfg(all(target_os = "linux", target_env = "musl", any(target_arch = "x86_64", target_arch = "aarch64")))'.dependencies]
+tikv-jemallocator = { workspace = true }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+polyact_windows_sandbox = { package = "polyact-windows-sandbox", path = "../windows-sandbox-rs" }
+windows-sys = { workspace = true, features = [
+    "Win32_Foundation",
+    "Win32_Storage_Packaging_Appx",
+    "Win32_System_Console",
+    "Win32_System_Threading",
+] }
+
+[dev-dependencies]
+app_test_support = { workspace = true }
+assert_cmd = { workspace = true }
+assert_matches = { workspace = true }
+polyact-app-server-client = { workspace = true }
+polyact-utils-cargo-bin = { workspace = true }
+polyact-utils-pty = { workspace = true }
+core_test_support = { workspace = true }
+flate2 = { workspace = true }
+insta = { workspace = true }
+jsonwebtoken = { workspace = true }
+predicates = { workspace = true }
+pretty_assertions = { workspace = true }
+sha2 = { workspace = true }
+tar = { workspace = true }
+tokio-tungstenite = { workspace = true }
+vt100 = { workspace = true }
+wiremock = { workspace = true }
+zstd = { workspace = true }
+
+[package.metadata.cargo-shear]
+# These Rust sources are intentionally Bazel-only macrobenchmarks rather than
+# Cargo targets.
+ignored-paths = ["e2e_benches/*.rs"]

@@ -1,0 +1,41 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+[package]
+name = "polyact-arg0"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "polyact_arg0"
+path = "src/lib.rs"
+doctest = false
+
+[lints]
+workspace = true
+
+[dependencies]
+anyhow = { workspace = true }
+polyact-apply-patch = { workspace = true }
+polyact-async-utils = { workspace = true }
+polyact-exec-server = { workspace = true }
+polyact-install-context = { workspace = true }
+polyact-linux-sandbox = { workspace = true }
+polyact-sandboxing = { workspace = true }
+polyact-utils-absolute-path = { workspace = true }
+polyact-utils-home-dir = { workspace = true }
+polyact-utils-pty = { workspace = true }
+dotenvy = { workspace = true }
+tempfile = { workspace = true }
+tokio = { workspace = true, features = ["rt-multi-thread"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+polyact-process-hardening = { workspace = true }
+
+[target.'cfg(windows)'.dependencies]
+polyact-windows-sandbox = { workspace = true }
+pathdiff = { workspace = true }
+
+[dev-dependencies]
+polyact-utils-cargo-bin = { workspace = true }
+insta = { workspace = true }
+pretty_assertions = { workspace = true }

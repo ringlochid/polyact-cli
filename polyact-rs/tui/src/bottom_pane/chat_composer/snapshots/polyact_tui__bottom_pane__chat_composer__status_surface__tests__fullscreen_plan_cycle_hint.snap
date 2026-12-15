@@ -1,0 +1,18 @@
+---
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+source: tui/src/bottom_pane/chat_composer/status_surface_tests.rs
+expression: wide
+---
+
+
+
+
+
+
+
+
+
+› Ask PolyAct
+
+  MODEL · ~/project · Context 20% used
+  ? for shortcuts                                                         Plan mode (⇧tab to cycle)

@@ -1,0 +1,53 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+[package]
+edition.workspace = true
+license.workspace = true
+name = "polyact-memories-write"
+version.workspace = true
+
+[lib]
+name = "polyact_memories_write"
+path = "src/lib.rs"
+doctest = false
+
+[lints]
+workspace = true
+
+[dependencies]
+polyact-thread-context-ids = { workspace = true }
+anyhow = { workspace = true }
+chrono = { workspace = true }
+polyact-backend-client = { workspace = true }
+polyact-core = { workspace = true }
+polyact-config = { workspace = true }
+polyact-features = { workspace = true }
+polyact-git-utils = { workspace = true }
+polyact-login = { workspace = true }
+polyact-model-provider = { workspace = true }
+polyact-otel = { workspace = true }
+polyact-protocol = { workspace = true }
+polyact-rollout = { workspace = true }
+polyact-rollout-trace = { workspace = true }
+polyact-secrets = { workspace = true }
+polyact-state = { workspace = true }
+polyact-terminal-detection = { workspace = true }
+polyact-utils-absolute-path = { workspace = true }
+polyact-utils-output-truncation = { workspace = true }
+polyact-utils-template = { workspace = true }
+futures = { workspace = true }
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+tokio = { workspace = true, features = ["fs", "rt", "sync", "time"] }
+tracing = { workspace = true, features = ["log"] }
+uuid = { workspace = true, features = ["v4", "v5"] }
+
+[dev-dependencies]
+base64 = { workspace = true }
+polyact-runtime-agent-instance = { workspace = true }
+polyact-model-provider-info = { workspace = true }
+polyact-models-manager = { workspace = true }
+core_test_support = { workspace = true }
+pretty_assertions = { workspace = true }
+tempfile = { workspace = true }
+tokio = { workspace = true, features = ["fs", "macros"] }
+wiremock = { workspace = true }

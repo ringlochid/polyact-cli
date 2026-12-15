@@ -1,0 +1,18 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+[package]
+name = "polyact-utils-cargo-bin"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+assert_cmd = { workspace = true }
+runfiles = { workspace = true }
+thiserror = { workspace = true }
+
+[lib]
+test = false
+doctest = false

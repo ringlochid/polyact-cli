@@ -1,0 +1,23 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+[package]
+edition.workspace = true
+license.workspace = true
+name = "polyact-client"
+version.workspace = true
+
+[dependencies]
+polyact-http-client = { workspace = true }
+eventsource-stream = { workspace = true }
+futures = { workspace = true }
+http = { workspace = true }
+rand = { workspace = true }
+tokio = { workspace = true, features = ["macros", "rt", "time", "sync"] }
+tracing = { workspace = true }
+url = { workspace = true }
+
+[lints]
+workspace = true
+
+[lib]
+doctest = false
+test = false

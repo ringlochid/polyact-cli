@@ -1,0 +1,9 @@
+---
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+source: tui/src/app/tests.rs
+assertion_line: 5874
+expression: rendered
+---
+
+  >_ PolyAct (v<VERSION>)
+     /tmp/project

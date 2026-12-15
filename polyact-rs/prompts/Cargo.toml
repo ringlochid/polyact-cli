@@ -1,0 +1,32 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+[package]
+edition.workspace = true
+license.workspace = true
+name = "polyact-prompts"
+version.workspace = true
+
+[lib]
+doctest = false
+name = "polyact_prompts"
+path = "src/lib.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+anyhow = { workspace = true }
+polyact-collaboration-mode-templates = { workspace = true }
+polyact-context-fragments = { workspace = true }
+polyact-execpolicy-rules = { workspace = true }
+polyact-git-utils = { workspace = true }
+polyact-guardian-context = { workspace = true }
+polyact-protocol = { workspace = true }
+polyact-utils-absolute-path = { workspace = true }
+polyact-utils-cached-str = { workspace = true }
+polyact-utils-template = { workspace = true }
+tracing = { workspace = true }
+whoami = { workspace = true }
+
+[dev-dependencies]
+polyact-protocol-test-support = { workspace = true }
+pretty_assertions = { workspace = true }

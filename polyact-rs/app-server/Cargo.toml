@@ -1,0 +1,176 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+[package]
+name = "polyact-app-server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "polyact-app-server"
+path = "src/main.rs"
+
+[[bin]]
+name = "polyact-app-server-test-notify-capture"
+path = "src/bin/notify_capture.rs"
+
+[[bin]]
+name = "exec-server"
+path = "src/bin/exec_server.rs"
+
+[lib]
+name = "polyact_app_server"
+path = "src/lib.rs"
+doctest = false
+
+[lints]
+workspace = true
+
+[dependencies]
+polyact-app-server-remote-client = { workspace = true }
+polyact-agent-message-board-host = { workspace = true }
+polyact-utils-process = { workspace = true }
+anyhow = { workspace = true }
+base64 = { workspace = true }
+axum = { workspace = true, default-features = false, features = [
+    "http1",
+    "json",
+    "tokio",
+    "ws",
+] }
+polyact-analytics = { workspace = true }
+polyact-app-server-daemon = { workspace = true }
+polyact-arg0 = { workspace = true }
+polyact-aws-auth = { workspace = true }
+polyact-cloud-config = { workspace = true }
+polyact-code-mode = { workspace = true }
+polyact-config = { workspace = true }
+polyact-network-proxy = { workspace = true }
+polyact-connectors = { workspace = true }
+polyact-core = { workspace = true }
+polyact-core-plugins = { workspace = true }
+polyact-diagnostics = { workspace = true }
+polyact-home = { workspace = true }
+polyact-exec-server = { workspace = true }
+polyact-extension-api = { workspace = true }
+polyact-external-agent-migration = { workspace = true }
+polyact-features = { workspace = true }
+polyact-multi-env-copy-file = { workspace = true }
+polyact-goal-extension = { workspace = true }
+polyact-git-attribution = { workspace = true }
+polyact-guardian-v2 = { workspace = true }
+polyact-guardian-v3 = { workspace = true }
+polyact-git-utils = { workspace = true }
+polyact-file-watcher = { workspace = true }
+polyact-hooks = { workspace = true }
+polyact-history-notes-extension = { workspace = true }
+polyact-http-client = { workspace = true }
+polyact-otel = { workspace = true }
+polyact-plugin = { workspace = true }
+polyact-shell-command = { workspace = true }
+polyact-skills = { workspace = true }
+polyact-skills-extension = { workspace = true }
+polyact-utils-cli = { workspace = true }
+polyact-user-verification = { workspace = true }
+polyact-utils-pty = { workspace = true }
+polyact-backend-client = { workspace = true }
+polyact-file-search = { workspace = true }
+polyact-chatgpt = { workspace = true }
+polyact-login = { workspace = true }
+polyact-runtime-agent-instance = { workspace = true }
+polyact-image-generation-extension = { workspace = true }
+polyact-memories-extension = { workspace = true }
+polyact-web-search-extension = { workspace = true }
+polyact-websocket-auth = { workspace = true }
+polyact-memories-write = { workspace = true }
+polyact-mcp = { workspace = true }
+polyact-mcp-extension = { workspace = true }
+polyact-model-provider = { workspace = true }
+polyact-model-provider-info = { workspace = true }
+polyact-models-manager = { workspace = true }
+polyact-prompts = { workspace = true }
+polyact-protocol = { workspace = true }
+polyact-queue-extension = { workspace = true }
+polyact-app-server-protocol = { workspace = true }
+polyact-app-server-transport = { workspace = true }
+polyact-feedback = { workspace = true }
+polyact-rmcp-client = { workspace = true }
+polyact-rollout = { workspace = true }
+polyact-sandboxing = { workspace = true }
+polyact-state = { workspace = true }
+polyact-thread-store = { workspace = true }
+polyact-tools = { workspace = true }
+polyact-utils-absolute-path = { workspace = true }
+polyact-utils-audio = { workspace = true }
+polyact-utils-json-to-toml = { workspace = true }
+polyact-utils-path-uri = { workspace = true }
+chrono = { workspace = true }
+clap = { workspace = true, features = ["derive"] }
+futures = { workspace = true }
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+sqlx = { workspace = true }
+tempfile = { workspace = true }
+thiserror = { workspace = true }
+time = { workspace = true }
+toml = { workspace = true }
+toml_edit = { workspace = true }
+tokio = { workspace = true, features = [
+    "io-std",
+    "macros",
+    "process",
+    "rt-multi-thread",
+    "signal",
+] }
+tokio-util = { workspace = true }
+tracing = { workspace = true, features = ["log"] }
+tracing-subscriber = { workspace = true, features = ["env-filter", "fmt", "json"] }
+url = { workspace = true }
+uuid = { workspace = true, features = ["serde", "v7"] }
+
+[target.'cfg(all(target_os = "linux", target_env = "musl", any(target_arch = "x86_64", target_arch = "aarch64")))'.dependencies]
+tikv-jemallocator = { workspace = true }
+
+[target.'cfg(unix)'.dependencies]
+libc = { workspace = true }
+
+[target.'cfg(windows)'.dependencies]
+polyact-windows-sandbox = { workspace = true }
+
+[dev-dependencies]
+polyact-message-board = { workspace = true }
+polyact-message-board-mcp = { workspace = true }
+zip = { workspace = true }
+polyact-uds = { workspace = true }
+app_test_support = { workspace = true }
+axum = { workspace = true, default-features = false, features = [
+    "http1",
+    "json",
+    "tokio",
+] }
+base64 = { workspace = true }
+polyact-rollout-trace = { workspace = true }
+polyact-utils-cargo-bin = { workspace = true }
+core_test_support = { workspace = true }
+flate2 = { workspace = true }
+hmac = { workspace = true }
+http = { workspace = true }
+insta = { workspace = true }
+keyring = { workspace = true }
+opentelemetry = { workspace = true }
+opentelemetry_sdk = { workspace = true }
+pretty_assertions = { workspace = true }
+rcgen = { workspace = true }
+rmcp = { workspace = true, default-features = false, features = [
+    "elicitation",
+    "server",
+    "transport-streamable-http-server",
+] }
+serial_test = { workspace = true }
+shlex = { workspace = true }
+tar = { workspace = true }
+test-case = "3.3.1"
+tokio-rustls = { workspace = true }
+tokio-tungstenite = { workspace = true }
+tracing-opentelemetry = { workspace = true }
+wiremock = { workspace = true }

@@ -1,0 +1,26 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+[package]
+name = "polyact-user-input"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+doctest = false
+name = "polyact_user_input"
+path = "src/lib.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+polyact-protocol = { workspace = true }
+polyact-utils-image = { workspace = true }
+derive_more = { workspace = true, features = ["debug"] }
+serde = { workspace = true, features = ["derive"] }
+
+[dev-dependencies]
+anyhow = { workspace = true }
+pretty_assertions = { workspace = true }
+serde_json = { workspace = true }
+tempfile = { workspace = true }

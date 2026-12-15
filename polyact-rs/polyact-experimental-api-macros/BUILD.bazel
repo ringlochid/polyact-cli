@@ -1,0 +1,8 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+load("//:defs.bzl", "polyact_rust_crate")
+
+polyact_rust_crate(
+    name = "polyact-experimental-api-macros",
+    crate_name = "polyact_experimental_api_macros",
+    proc_macro = True,
+)

@@ -1,0 +1,17 @@
+---
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+source: tui/src/chatwidget/tests/app_server.rs
+expression: "super::helpers::render_bottom_popup(&chat, 80)"
+---
+  Warnings · 1 of 1 · Warning
+
+  PolyAct couldn't save diagnostic logs to its local database. Use /feedback
+  with logs included before closing PolyAct, or run `polyact doctor` for
+  diagnostics.
+
+
+
+
+
+
+  k keep & next · esc dismiss & close · ⌃o copy

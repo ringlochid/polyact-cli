@@ -1,0 +1,16 @@
+---
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+source: tui/src/chatwidget/tests/exec_flow.rs
+expression: normalize_snapshot_paths(rendered)
+---
+• Running cargo test -p polyact-core -- --exact
+  │ some::very::long::test::name
+
+• Waiting for background terminal (0s • esc to …
+  └ cargo test -p polyact-core -- --exact…
+
+
+› Ask PolyAct to do anything
+
+  GPT-5.6-Sol default · /tmp/project
+  ? for shortcuts

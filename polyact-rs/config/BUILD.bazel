@@ -1,0 +1,12 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+load("//:defs.bzl", "polyact_rust_crate")
+
+polyact_rust_crate(
+    name = "config",
+    compile_data = ["defaults.toml"],
+    crate_name = "polyact_config",
+    unit_test_srcs = glob([
+        "src/**/*_tests.rs",
+        "src/loader/test_support.rs",
+    ]),
+)

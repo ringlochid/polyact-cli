@@ -1,0 +1,15 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+[package]
+edition.workspace = true
+license.workspace = true
+name = "polyact-collaboration-mode-templates"
+version.workspace = true
+
+[lib]
+doctest = false
+name = "polyact_collaboration_mode_templates"
+path = "src/lib.rs"
+test = false
+
+[lints]
+workspace = true

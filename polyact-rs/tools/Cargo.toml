@@ -1,0 +1,46 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+[package]
+edition.workspace = true
+license.workspace = true
+name = "polyact-tools"
+version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+bitflags = { workspace = true }
+polyact-attachment-store = { workspace = true }
+polyact-code-mode = { workspace = true }
+polyact-features = { workspace = true }
+polyact-file-system = { workspace = true }
+polyact-extension-items = { workspace = true }
+polyact-protocol = { workspace = true }
+polyact-utils-output-truncation = { workspace = true }
+polyact-utils-path-uri = { workspace = true }
+polyact-utils-string = { workspace = true }
+jsonptr = { workspace = true }
+rmcp = { workspace = true, default-features = false, features = [
+    "base64",
+    "macros",
+    "schemars",
+    "server",
+] }
+serde = { workspace = true, features = ["derive"] }
+# Keep large JSON numbers intact in tool arguments and results.
+serde_json = { workspace = true, features = ["arbitrary_precision", "raw_value"] }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+urlencoding = { workspace = true }
+
+[dev-dependencies]
+polyact-utils-cargo-bin = { workspace = true }
+divan = { workspace = true }
+pretty_assertions = { workspace = true }
+
+[lib]
+doctest = false
+
+[[bench]]
+name = "tool_catalog"
+harness = false

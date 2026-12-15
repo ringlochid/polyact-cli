@@ -1,0 +1,10 @@
+---
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+source: tui/src/app/thread_goal_actions.rs
+expression: terminal.backend()
+---
+
+
+■ Goals need a saved session. This session is temporary.
+Run `polyact` to start a saved session, or `polyact resume` / `/resume` to
+reopen one.

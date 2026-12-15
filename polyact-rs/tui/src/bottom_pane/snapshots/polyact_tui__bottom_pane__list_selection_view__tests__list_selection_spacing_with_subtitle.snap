@@ -1,0 +1,14 @@
+---
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+source: tui/src/bottom_pane/list_selection_view.rs
+assertion_line: 1887
+expression: render_lines(&view)
+---
+  Select Approval Mode                          
+  Switch between PolyAct approval presets         
+                                                
+                                                
+› 1. Read Only (current)  PolyAct can read files  
+  2. Full Access          PolyAct can edit files  
+                                                
+  Press enter to confirm or esc to go back

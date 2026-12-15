@@ -1,0 +1,17 @@
+---
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+source: tui/src/bottom_pane/feedback_view.rs
+expression: rendered
+---
+Include logs and session history?
+
+Saving a ZIP does not submit feedback to OpenAI.
+Files may contain prompts, commands, and tool output:
+  • polyact-logs.log
+  • client-logs.txt (if available)
+  • polyact-doctor-report.json
+  • polyact-apps-tools-cache.json (if available)
+  • polyact-app-directory-cache.json (if available)
+  • guardian-message-board.json (agent tree, if available)
+  • rollout.jsonl
+  • auto-review-rollout.jsonl

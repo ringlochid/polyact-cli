@@ -1,0 +1,18 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+load("//:defs.bzl", "polyact_rust_crate")
+load("//bazel/platforms:release_binaries.bzl", "multiplatform_binaries")
+load("//bazel/rules:runtime_package.bzl", "release_binary")
+
+polyact_rust_crate(
+    name = "exec-server-cli",
+    binaries_with_build_commit = ["polyact-exec-server"],
+    crate_name = "polyact_exec_server_cli",
+    extra_binaries = ["//polyact-rs/bwrap:bwrap"],
+    test_data_extra = glob(["src/**/snapshots/**"]),
+    # The standalone integration test launches native OS sandboxes itself.
+    test_tags = ["no-sandbox"],
+)
+
+release_binary(binary = ":polyact-exec-server")
+
+multiplatform_binaries(name = "polyact-exec-server")

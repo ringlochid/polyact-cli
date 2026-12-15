@@ -1,0 +1,10 @@
+---
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+source: tui/src/history_cell/tests.rs
+assertion_line: 1867
+expression: "render_lines(&lines).join(\"\\n\")"
+---
+
+  >_ PolyAct (vtest)
+     project
+  permissions: YOLO mode

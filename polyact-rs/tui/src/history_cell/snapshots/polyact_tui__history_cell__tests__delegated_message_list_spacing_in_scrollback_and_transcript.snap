@@ -1,0 +1,20 @@
+---
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+source: tui/src/history_cell/tests.rs
+---
+Scrollback
+• Sent by PolyAct from task other
+  • One
+  • This item has enough words
+    to wrap
+
+  • Three
+
+Redrawable transcript
+• Sent by PolyAct from task other
+  • One
+
+  • This item has enough words
+    to wrap
+
+  • Three

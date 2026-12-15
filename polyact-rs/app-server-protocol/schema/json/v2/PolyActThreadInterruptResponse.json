@@ -1,0 +1,14 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "properties": {
+    "interrupted": {
+      "description": "False when the node is no longer running or its worker does not match.",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "interrupted"
+  ],
+  "title": "PolyActThreadInterruptResponse",
+  "type": "object"
+}

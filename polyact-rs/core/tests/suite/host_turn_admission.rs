@@ -1,0 +1,1012 @@
+// Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+//! Host capacity is acquired by the ordinary task startup path, including on a root.
+
+use std::collections::BTreeMap;
+use std::sync::Arc;
+use std::time::Duration;
+
+use crate::suite::agent_control::HostRuntime;
+use anyhow::Context;
+use anyhow::Result;
+use polyact_core::AgentExecutionGuard;
+use polyact_core::AgentRef;
+use polyact_core::AgentRuntimeOwnership;
+use polyact_core::AgentSessionReader;
+use polyact_core::AgentTurnAdmission;
+use polyact_core::AgentTurnAdmissionRequest;
+use polyact_core::PolyActThread;
+use polyact_core::InheritedSessionId;
+use polyact_core::SteerSubmission;
+use polyact_core::SuspendTurnOutcome;
+use polyact_core::TurnAdmissionState;
+use polyact_core::TurnInput;
+use polyact_core::TurnInputRequest;
+use polyact_core::TurnInputSubmission;
+use polyact_extension_api::ExtensionData;
+use polyact_extension_api::ExtensionRegistryBuilder;
+use polyact_extension_api::TurnLifecycleContributor;
+use polyact_extension_api::TurnStartInput;
+use polyact_extension_api::TurnStartPhase;
+use polyact_features::Feature;
+use polyact_history::RolloutItem;
+use polyact_protocol::AgentPath;
+use polyact_protocol::ResponseItemId;
+use polyact_protocol::dynamic_tools::DynamicToolFunctionSpec;
+use polyact_protocol::dynamic_tools::DynamicToolResponse;
+use polyact_protocol::dynamic_tools::DynamicToolSpec;
+use polyact_protocol::error::PolyActErr;
+use polyact_protocol::error::PolyActErrorDetails;
+use polyact_protocol::error::Result as PolyActResult;
+use polyact_protocol::items::TurnItem;
+use polyact_protocol::models::ResponseItem;
+use polyact_protocol::models::input_text;
+use polyact_protocol::protocol::AdditionalContextEntry;
+use polyact_protocol::protocol::AdditionalContextKind;
+use polyact_protocol::protocol::EventMsg;
+use polyact_protocol::protocol::InterAgentCommunication;
+use polyact_protocol::protocol::MultiAgentVersion;
+use polyact_protocol::protocol::Op;
+use polyact_protocol::protocol::ReviewRequest;
+use polyact_protocol::protocol::ReviewTarget;
+use polyact_protocol::protocol::SessionSource;
+use polyact_protocol::protocol::SubAgentSource;
+use polyact_protocol::protocol::ThreadSource;
+use polyact_protocol::user_input::UserInput;
+use polyact_thread_store::LoadThreadHistoryParams;
+use core_test_support::ThreadIdle;
+use core_test_support::context_snapshot;
+use core_test_support::context_snapshot::ContextSnapshotOptions;
+use core_test_support::hooks::trust_discovered_hooks;
+use core_test_support::responses;
+use core_test_support::skip_if_no_network;
+use core_test_support::test_polyact::TestPolyAct;
+use core_test_support::test_polyact::TestPolyActBuilder;
+use core_test_support::test_polyact::test_polyact;
+use core_test_support::wait_for_event;
+use core_test_support::wait_for_successful_turn;
+use futures::future::BoxFuture;
+use pretty_assertions::assert_eq;
+use serde_json::json;
+use test_case::test_case;
+use tokio::sync::Notify;
+use tokio::sync::mpsc;
+use tokio::sync::oneshot;
+use tokio_util::sync::CancellationToken;
+use wiremock::MockServer;
+
+type Decision = oneshot::Sender<PolyActResult<AgentExecutionGuard>>;
+type Attempt = (AgentTurnAdmissionRequest, Decision);
+struct HostAdmission(mpsc::UnboundedSender<Attempt>);
+
+fn with_idle_notifications(builder: TestPolyActBuilder) -> TestPolyActBuilder {
+    let mut extensions = ExtensionRegistryBuilder::<polyact_core::config::Config>::new();
+    extensions.thread_lifecycle_contributor(Arc::new(ThreadIdle));
+    builder.with_extensions(Arc::new(extensions.build()))
+}
+
+async fn wait_for_idle(test: &TestPolyAct) {
+    loop {
+        ThreadIdle::wait(&test.polyact).await;
+        if test.polyact.turn_admission_state().await == TurnAdmissionState::Idle {
+            return;
+        }
+    }
+}
+
+fn hold_tool() -> DynamicToolSpec {
+    DynamicToolSpec::Function(DynamicToolFunctionSpec {
+        name: "hold_turn".into(),
+        description: "Wait for the test to release this turn.".into(),
+        input_schema: json!({"type": "object", "properties": {}}),
+        output_schema: None,
+        defer_loading: false,
+    })
+}
+
+impl AgentTurnAdmission for HostAdmission {
+    fn admit_turn(
+        &self,
+        request: AgentTurnAdmissionRequest,
+    ) -> BoxFuture<'_, PolyActResult<AgentExecutionGuard>> {
+        Box::pin(async move {
+            let (reply, decision) = oneshot::channel();
+            self.0.send((request, reply)).expect("admission receiver");
+            decision.await.expect("host decision")
+        })
+    }
+}
+
+#[derive(Default)]
+struct PendingRosterRead {
+    turn_start_entered: Notify,
+    roster_read_entered: Notify,
+}
+
+impl TurnLifecycleContributor for PendingRosterRead {
+    fn turn_start_phase(&self, _: &ExtensionData) -> TurnStartPhase {
+        TurnStartPhase::RegularTaskStart
+    }
+
+    fn on_turn_start<'a>(&'a self, input: TurnStartInput<'a>) -> BoxFuture<'a, ()> {
+        Box::pin(async move {
+            let thread = input
+                .thread_store
+                .get::<std::sync::Weak<PolyActThread>>()
+                .expect("hosted thread")
+                .upgrade()
+                .expect("running thread");
+            // Finish this poll after suspension detaches the task, so startup reaches
+            // the initial input handoff instead of taking the early cancellation path.
+            tokio::task::block_in_place(|| {
+                self.turn_start_entered.notify_one();
+                let detached = async {
+                    while thread.has_active_turn().await {
+                        tokio::task::yield_now().await;
+                    }
+                };
+                tokio::runtime::Handle::current()
+                    .block_on(tokio::time::timeout(Duration::from_secs(10), detached))
+                    .expect("suspension must detach the active task");
+            });
+        })
+    }
+}
+
+impl AgentSessionReader for PendingRosterRead {
+    fn root(&self) -> BoxFuture<'_, PolyActResult<AgentRef>> {
+        unreachable!("roster rendering reads children")
+    }
+
+    fn parent(&self) -> BoxFuture<'_, PolyActResult<Option<AgentRef>>> {
+        unreachable!("roster rendering reads children")
+    }
+
+    fn children(&self) -> BoxFuture<'_, PolyActResult<Vec<AgentRef>>> {
+        Box::pin(async {
+            self.roster_read_entered.notify_one();
+            std::future::pending().await
+        })
+    }
+}
+
+async fn root_with_admission(
+    server: &MockServer,
+    mut builder: TestPolyActBuilder,
+    session_reader: Option<Arc<dyn AgentSessionReader>>,
+) -> Result<(TestPolyAct, mpsc::UnboundedReceiver<Attempt>)> {
+    let mut test = builder.build_with_auto_env(server).await?;
+    let mut options = test.start_thread_options().await;
+    let (attempts, requests) = mpsc::unbounded_channel();
+    let admission: Arc<dyn AgentTurnAdmission> = Arc::new(HostAdmission(attempts));
+    options
+        .thread_extension_init
+        .insert(polyact_core::AgentRuntimeOwnership::Host);
+    options.thread_extension_init.insert(admission);
+    if let Some(session_reader) = session_reader {
+        options.thread_extension_init.insert(session_reader);
+    }
+    options.dynamic_tools = vec![hold_tool()];
+    test.polyact.shutdown_and_wait().await?;
+    let root = test.thread_manager.start_thread(options).await?;
+    test.polyact = root.thread;
+    test.session_configured = root.session_configured;
+    Ok((test, requests))
+}
+
+async fn submit(thread: &PolyActThread, text: &str) -> PolyActResult<TurnInputSubmission> {
+    thread
+        .start_or_steer_turn(TurnInputRequest::user_input(vec![UserInput::Text {
+            text: text.into(),
+            text_elements: vec![],
+        }]))
+        .await
+}
+
+async fn start(
+    test: &TestPolyAct,
+    attempts: &mut mpsc::UnboundedReceiver<Attempt>,
+    text: &str,
+) -> Result<(String, Decision)> {
+    let submitted =
+        tokio::time::timeout(Duration::from_secs(10), submit(&test.polyact, text)).await??;
+    let TurnInputSubmission::Started { turn_id, .. } = submitted else {
+        anyhow::bail!("expected a new turn, got {submitted:?}");
+    };
+    let (request, decision) = tokio::time::timeout(Duration::from_secs(10), attempts.recv())
+        .await?
+        .context("admission provider dropped")?;
+    assert_eq!(request.thread_id, test.session_configured.thread_id);
+    assert_eq!(request.turn_id, turn_id);
+    Ok((turn_id, decision))
+}
+
+fn deny(decision: Decision) {
+    let error = PolyActErr::new(PolyActErrorDetails::AgentLimitReached { max_threads: 1 });
+    assert!(decision.send(Err(error)).is_ok());
+}
+
+fn is_terminal(event: &EventMsg) -> bool {
+    matches!(event, EventMsg::TurnComplete(_) | EventMsg::TurnAborted(_))
+}
+
+fn assert_denied(event: &EventMsg, turn_id: &str) {
+    assert!(
+        matches!(event, EventMsg::TurnComplete(done) if done.turn_id == turn_id && done.error.is_some()),
+        "expected failed turn {turn_id}, got {event:?}"
+    );
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn steered_audio_keeps_bytes_captured_while_admission_is_pending() -> Result<()> {
+    skip_if_no_network!(Ok(()));
+    let server = responses::start_mock_server().await;
+    let mock = responses::mount_sse_sequence(
+        &server,
+        ["initial", "after-steer"]
+            .map(|id| {
+                responses::sse(vec![
+                    responses::ev_response_created(id),
+                    responses::ev_completed(id),
+                ])
+            })
+            .to_vec(),
+    )
+    .await;
+    let builder = test_polyact().with_model_info_override("gpt-5.5", |model| {
+        model
+            .input_modalities
+            .push(polyact_protocol::openai_models::InputModality::Audio);
+    });
+    let (test, mut attempts) =
+        root_with_admission(&server, builder, /*session_reader*/ None).await?;
+    let (turn_id, decision) = start(&test, &mut attempts, "Listen to the attachment.").await?;
+    let dir = tempfile::tempdir()?;
+    let path = dir.path().join("clip.wav");
+    std::fs::write(&path, b"audio")?;
+    let submission = test
+        .polyact
+        .steer_turn(
+            TurnInputRequest::user_input(vec![UserInput::LocalAudio { path: path.clone() }]),
+            turn_id.clone(),
+        )
+        .await?;
+    assert_eq!(submission, SteerSubmission::Steered { turn_id });
+    std::fs::remove_file(path)?;
+    assert!(decision.send(Ok(AgentExecutionGuard::new(()))).is_ok());
+    wait_for_successful_turn(&test.polyact).await;
+    let audio = mock.requests()[1]
+        .input()
+        .into_iter()
+        .flat_map(|item| item["content"].as_array().cloned().unwrap_or_default())
+        .filter(|part| part["type"] == "input_audio")
+        .collect::<Vec<_>>();
+    assert_eq!(
+        audio,
+        [json!({"type": "input_audio", "audio_url": "data:audio/wav;base64,YXVkaW8="})]
+    );
+    test.polyact.shutdown_and_wait().await?;
+    Ok(())
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn root_denial_and_interruption_retain_input_and_grants_span_execution() -> Result<()> {
+    skip_if_no_network!(Ok(()));
+    let server = responses::start_mock_server().await;
+    let builder = with_idle_notifications(test_polyact());
+    let (test, mut attempts) =
+        root_with_admission(&server, builder, /*session_reader*/ None).await?;
+    assert_eq!(
+        test.polyact.turn_admission_state().await,
+        TurnAdmissionState::Idle
+    );
+    let (turn_id, decision) = start(&test, &mut attempts, "Denied initial prompt.").await?;
+    assert_eq!(
+        test.polyact.turn_admission_state().await,
+        TurnAdmissionState::Pending {
+            turn_id: Some(turn_id.clone()),
+        }
+    );
+    assert!(
+        matches!(submit(&test.polyact, "Steered while pending.").await?,
+        TurnInputSubmission::Steered { turn_id: steered, .. } if steered == turn_id)
+    );
+    deny(decision);
+    let mut recorded = Vec::new();
+    wait_for_event(&test.polyact, |event| {
+        if let EventMsg::ItemCompleted(done) = event
+            && let TurnItem::UserMessage(item) = &done.item
+        {
+            recorded.push(item.message());
+        }
+        matches!(event, EventMsg::Error(_))
+    })
+    .await;
+    assert_eq!(
+        recorded,
+        ["Denied initial prompt.", "Steered while pending."]
+    );
+
+    // Retry on the first visible error, while the failed turn may still be finishing.
+    let (retry_id, pending) = start(&test, &mut attempts, "Interrupted before admission.").await?;
+    assert_eq!(
+        test.polyact.turn_admission_state().await,
+        TurnAdmissionState::Pending {
+            turn_id: Some(retry_id.clone()),
+        }
+    );
+    assert_denied(&wait_for_event(&test.polyact, is_terminal).await, &turn_id);
+    test.polyact.submit(Op::Interrupt).await?;
+    let event = wait_for_event(&test.polyact, is_terminal).await;
+    assert!(
+        matches!(&event, EventMsg::TurnAborted(done) if done.turn_id.as_ref() == Some(&retry_id)),
+        "expected interrupted turn {retry_id}, got {event:?}"
+    );
+    assert!(pending.is_closed());
+    assert_eq!(
+        test.polyact.turn_admission_state().await,
+        TurnAdmissionState::Idle
+    );
+
+    responses::mount_function_call_agent_response(&server, "hold", "{}", "hold_turn").await;
+    let (admitted_id, grant) = start(&test, &mut attempts, "Continue the work.").await?;
+    let released = CancellationToken::new();
+    assert!(
+        grant
+            .send(Ok(AgentExecutionGuard::new(released.clone().drop_guard())))
+            .is_ok()
+    );
+    wait_for_event(
+        &test.polyact,
+        |event| matches!(event, EventMsg::DynamicToolCallRequest(call) if call.call_id == "hold"),
+    )
+    .await;
+    assert_eq!(
+        test.polyact.turn_admission_state().await,
+        TurnAdmissionState::Admitted {
+            turn_id: admitted_id,
+        }
+    );
+    assert!(!released.is_cancelled());
+    test.polyact
+        .submit(Op::DynamicToolResponse {
+            id: "hold".into(),
+            response: DynamicToolResponse {
+                content_items: vec![],
+                success: true,
+            },
+        })
+        .await?;
+    wait_for_successful_turn(&test.polyact).await;
+    assert!(released.is_cancelled());
+    wait_for_idle(&test).await;
+    insta::assert_snapshot!(
+        "retained_input_after_admission",
+        context_snapshot::format_request_history_snapshot(
+            "The admitted turn receives input retained after denial and interruption, then completes its tool call.",
+            &responses::received_responses_requests(&server).await,
+            &ContextSnapshotOptions::default().rewrite_known_segments(),
+        )
+    );
+    test.polyact.shutdown_and_wait().await?;
+    Ok(())
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn controller_root_is_admitted_without_a_host_guard() -> Result<()> {
+    skip_if_no_network!(Ok(()));
+    let server = responses::start_mock_server().await;
+    let mut builder = with_idle_notifications(
+        test_polyact().with_config(|config| config.allow_persistent_dynamic_tool_updates = true),
+    );
+    let test = builder.build_with_auto_env(&server).await?;
+    test.polyact.replace_dynamic_tools(vec![hold_tool()]).await?;
+    assert_eq!(
+        test.polyact.turn_admission_state().await,
+        TurnAdmissionState::Idle
+    );
+    responses::mount_function_call_agent_response(&server, "native-hold", "{}", "hold_turn").await;
+    let TurnInputSubmission::Started { turn_id, .. } =
+        submit(&test.polyact, "Hold this turn.").await?
+    else {
+        anyhow::bail!("expected a new controller turn");
+    };
+    wait_for_event(&test.polyact, |event| {
+        matches!(event, EventMsg::DynamicToolCallRequest(call) if call.call_id == "native-hold")
+    })
+    .await;
+    assert_eq!(
+        test.polyact.turn_admission_state().await,
+        TurnAdmissionState::Admitted { turn_id }
+    );
+    test.polyact
+        .submit(Op::DynamicToolResponse {
+            id: "native-hold".into(),
+            response: DynamicToolResponse {
+                content_items: vec![],
+                success: true,
+            },
+        })
+        .await?;
+    wait_for_successful_turn(&test.polyact).await;
+    wait_for_idle(&test).await;
+    test.polyact.shutdown_and_wait().await?;
+    Ok(())
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn interrupt_before_admission_skips_submit_hook_and_uninspected_prompt() -> Result<()> {
+    skip_if_no_network!(Ok(()));
+    let server = responses::start_mock_server().await;
+    let builder = test_polyact()
+        .with_pre_build_hook(|home| {
+            let hooks = json!({"hooks": {"UserPromptSubmit": [{"hooks": [
+                {"type": "command", "command": "echo {}"}
+            ]}]}});
+            std::fs::write(home.join("hooks.json"), hooks.to_string()).unwrap();
+        })
+        .with_config(|config| {
+            trust_discovered_hooks(config);
+            config
+                .features
+                .enable(Feature::MultiAgentV2)
+                .expect("enable multi-agent V2");
+        });
+    let (test, mut attempts) =
+        root_with_admission(&server, builder, /*session_reader*/ None).await?;
+    let interrupted = "Interrupted before inspection.";
+    let (turn_id, _pending) = start(&test, &mut attempts, interrupted).await?;
+    test.polyact.submit(Op::Interrupt).await?;
+    wait_for_event(&test.polyact, |event| {
+        assert!(!matches!(event, EventMsg::HookStarted(_)), "{event:?}");
+        matches!(event, EventMsg::TurnAborted(done) if done.turn_id.as_ref() == Some(&turn_id))
+    })
+    .await;
+
+    let model = responses::mount_sse_once(
+        &server,
+        responses::sse(vec![responses::ev_completed("done")]),
+    )
+    .await;
+    let (turn_id, grant) = start(&test, &mut attempts, "Continue.").await?;
+    assert!(grant.send(Ok(AgentExecutionGuard::new(()))).is_ok());
+    wait_for_event(&test.polyact, |event| {
+        matches!(event, EventMsg::HookStarted(start) if start.turn_id.as_ref() == Some(&turn_id))
+    })
+    .await;
+    wait_for_successful_turn(&test.polyact).await;
+    assert_eq!(
+        test.polyact.multi_agent_version(),
+        Some(MultiAgentVersion::V2)
+    );
+    let input = model.single_request().message_input_texts("user");
+    assert!(input.iter().any(|text| text == "Continue."));
+    assert!(input.iter().all(|text| text != interrupted));
+    assert!(
+        input
+            .iter()
+            .any(|text| text.contains("<environment_context>"))
+    );
+    assert!(input.iter().all(|text| !text.contains("<subagents>")));
+    test.polyact.shutdown_and_wait().await?;
+    Ok(())
+}
+
+#[test_case(false; "native")]
+#[test_case(true; "hosted")]
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn followup_task_then_send_message_reaches_worker_in_order(hosted: bool) -> Result<()> {
+    let server = responses::start_mock_server().await;
+    let mock = responses::mount_sse_sequence(
+        &server,
+        vec![
+            responses::sse(vec![
+                responses::ev_response_created("work"),
+                responses::ev_function_call("hold", "hold_turn", "{}"),
+                responses::ev_completed("work"),
+            ]),
+            responses::sse_completed("done"),
+        ],
+    )
+    .await;
+    let test = test_polyact()
+        .with_model("gpt-5.4")
+        .build_with_auto_env(&server)
+        .await?;
+    let worker = AgentPath::try_from("/root/worker").expect("valid path");
+    let mut options = test.start_thread_options().await;
+    options.config.features.enable(Feature::MultiAgentV2)?;
+    options.config.multi_agent_v2.disable_native_tools = hosted;
+    options.thread_source = Some(ThreadSource::Subagent);
+    options.session_source = Some(if hosted {
+        options
+            .thread_extension_init
+            .insert(AgentRuntimeOwnership::Host);
+        options
+            .thread_extension_init
+            .insert(Arc::new(HostRuntime) as Arc<dyn AgentTurnAdmission>);
+        options
+            .thread_extension_init
+            .insert(InheritedSessionId(test.session_configured.session_id));
+        SessionSource::Custom("host".into())
+    } else {
+        SessionSource::SubAgent(SubAgentSource::ThreadSpawn {
+            parent_thread_id: test.session_configured.thread_id,
+            depth: 1,
+            agent_path: Some(worker.clone()),
+            agent_nickname: None,
+            agent_role: None,
+        })
+    });
+    options.dynamic_tools = vec![hold_tool()];
+    let child = test.thread_manager.start_thread(options).await?.thread;
+    submit(&child, "Work").await?;
+    wait_for_event(
+        &child,
+        |event| matches!(event, EventMsg::DynamicToolCallRequest(call) if call.call_id == "hold"),
+    )
+    .await;
+
+    // Native delivery sends both through the mailbox. Hosts submit followup_task as
+    // typed turn input and inject send_message as an already formatted Responses item.
+    let task = InterAgentCommunication::new(
+        AgentPath::root(),
+        worker.clone(),
+        vec![],
+        "Check main".into(),
+        /*trigger_turn*/ true,
+    );
+    assert_eq!(
+        child
+            .start_or_steer_turn(TurnInputRequest::new(TurnInput::InterAgentCommunication(
+                task
+            )))
+            .await?,
+        TurnInputSubmission::Accepted
+    );
+    let mut correction = InterAgentCommunication::new(
+        AgentPath::root(),
+        worker,
+        vec![],
+        "Message Type: MESSAGE\nTask name: /root/worker\nSender: /root\nPayload:\nUse release instead".into(),
+        /*trigger_turn*/ false,
+    );
+    correction.id = Some(ResponseItemId::with_suffix("amsg", "correction"));
+    child
+        .inject_response_items(vec![correction.to_model_input_item()])
+        .await?;
+    child
+        .submit(Op::DynamicToolResponse {
+            id: "hold".into(),
+            response: DynamicToolResponse {
+                content_items: vec![],
+                success: true,
+            },
+        })
+        .await?;
+    wait_for_successful_turn(&child).await;
+    child.shutdown_and_wait().await?;
+    let requests = mock.requests();
+    assert_eq!(requests.len(), 2);
+    let mail = requests[1].inputs_of_type("agent_message");
+    let order: Vec<_> = mail
+        .iter()
+        .map(|item| {
+            item["content"][0]["text"]
+                .as_str()
+                .expect("plaintext agent message")
+        })
+        .collect();
+    assert_eq!(
+        order,
+        [
+            "Message Type: NEW_TASK\nTask name: /root/worker\nSender: /root\nPayload:\nCheck main",
+            correction.content.as_str(),
+        ]
+    );
+    assert_eq!(mail[1]["id"], "amsg_correction");
+    Ok(())
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn hosted_correction_survives_worker_shutdown_and_resume() -> Result<()> {
+    let server = responses::start_mock_server().await;
+    let model = responses::mount_sse_sequence(
+        &server,
+        vec![
+            responses::sse(vec![
+                responses::ev_response_created("work"),
+                responses::ev_function_call("hold", "hold_turn", "{}"),
+                responses::ev_completed("work"),
+            ]),
+            responses::sse_completed("continued"),
+        ],
+    )
+    .await;
+    let test = test_polyact()
+        .with_model("gpt-5.4")
+        .build_with_auto_env(&server)
+        .await?;
+    let worker_options = async || {
+        let mut options = test.start_thread_options().await;
+        options
+            .config
+            .features
+            .enable(Feature::MultiAgentV2)
+            .expect("enable multi-agent");
+        options.config.multi_agent_v2.disable_native_tools = true;
+        options.thread_source = Some(ThreadSource::Subagent);
+        options.session_source = Some(SessionSource::Custom("host".into()));
+        options
+            .thread_extension_init
+            .insert(AgentRuntimeOwnership::Host);
+        options
+            .thread_extension_init
+            .insert(Arc::new(HostRuntime) as Arc<dyn AgentTurnAdmission>);
+        options.dynamic_tools = vec![hold_tool()];
+        options
+    };
+    let mut options = worker_options().await;
+    options
+        .thread_extension_init
+        .insert(InheritedSessionId(test.session_configured.session_id));
+    let worker = test.thread_manager.start_thread(options).await?;
+    let task = |text: &str| {
+        TurnInputRequest::new(TurnInput::InterAgentCommunication(
+            InterAgentCommunication::new(
+                AgentPath::root(),
+                AgentPath::try_from("/root/worker").expect("worker path"),
+                vec![],
+                text.to_owned(),
+                /*trigger_turn*/ true,
+            ),
+        ))
+    };
+    worker.thread.start_or_steer_turn(task("Work")).await?;
+    wait_for_event(
+        &worker.thread,
+        |event| matches!(event, EventMsg::DynamicToolCallRequest(call) if call.call_id == "hold"),
+    )
+    .await;
+    assert_eq!(
+        worker
+            .thread
+            .start_or_steer_turn(task("Check main"))
+            .await?,
+        TurnInputSubmission::Accepted
+    );
+    let correction = json!({
+        "type": "agent_message", "id": "amsg_correction", "author": "/root", "recipient": "/root/worker",
+        "content": [{"type": "input_text", "text": "Use release instead"}]
+    });
+    worker
+        .thread
+        .inject_response_items(vec![serde_json::from_value(correction.clone())?])
+        .await?;
+    // Stop before the tool can return, then load the worker from durable history.
+    worker.thread.shutdown_and_wait().await?;
+    let path = worker.thread.rollout_path().expect("worker rollout");
+    test.thread_manager.remove_thread(&worker.thread_id).await;
+    let mut options = worker_options().await;
+    options.initial_history = polyact_rollout::RolloutRecorder::get_rollout_history(&path).await?;
+    let resumed = test.thread_manager.start_thread(options).await?.thread;
+    resumed.start_or_steer_turn(task("Continue")).await?;
+    wait_for_successful_turn(&resumed).await;
+    resumed.shutdown_and_wait().await?;
+    let corrections: Vec<_> = model.requests()[1]
+        .inputs_of_type("agent_message")
+        .into_iter()
+        .filter(|item| item["id"] == "amsg_correction")
+        .map(responses::strip_metadata_from_json)
+        .collect();
+    assert_eq!(corrections, [correction]);
+    Ok(())
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn injected_child_final_survives_parent_interrupt() -> Result<()> {
+    let server = responses::start_mock_server().await;
+    let sampling = Arc::new(Notify::new());
+    let sampled = Arc::clone(&sampling);
+    let model = responses::mount_response_handler(&server, move |request| {
+        let response = responses::sse_response(responses::sse_completed("done"));
+        if request
+            .message_input_texts("user")
+            .iter()
+            .any(|text| text == "Continue work.")
+        {
+            response
+        } else {
+            sampled.notify_one();
+            response.set_delay(Duration::from_secs(60))
+        }
+    })
+    .await;
+    let builder = test_polyact().with_config(|config| {
+        config
+            .features
+            .disable(Feature::InstantInterrupt)
+            .expect("keep mail queued during sampling");
+        // Mail must be durable even when no interruption marker is written.
+        config.agent_interrupt_message_enabled = false;
+    });
+    let (test, mut attempts) =
+        root_with_admission(&server, builder, /*session_reader*/ None).await?;
+    let (_, grant) = start(&test, &mut attempts, "Start work.").await?;
+    assert!(grant.send(Ok(AgentExecutionGuard::new(()))).is_ok());
+    sampling.notified().await;
+    let message: ResponseItem = serde_json::from_value(json!({
+        "type": "agent_message", "id": "agent_child-final", "author": "/root/worker", "recipient": "/root",
+        "content": [{"type": "input_text", "text": "Message Type: FINAL_ANSWER\nTask name: /root\nSender: /root/worker\nPayload:\nThe worker finished."}]
+    }))?;
+    // Injection has acknowledged the final, but the blocked sample has not consumed it.
+    test.polyact
+        .inject_response_items(vec![message.clone()])
+        .await?;
+    test.polyact.submit(Op::Interrupt).await?;
+    wait_for_event(&test.polyact, |event| {
+        matches!(event, EventMsg::TurnAborted(_))
+    })
+    .await;
+    let history = test
+        .thread_store
+        .load_latest_model_context(LoadThreadHistoryParams {
+            thread_id: test.session_configured.thread_id,
+            include_archived: false,
+        })
+        .await?;
+    let persisted = history
+        .items
+        .into_iter()
+        .filter_map(|item| match item {
+            RolloutItem::ResponseItem(envelope)
+                if matches!(envelope.item, ResponseItem::AgentMessage { .. }) =>
+            {
+                Some(responses::strip_metadata(envelope.item))
+            }
+            _ => None,
+        })
+        .collect::<Vec<_>>();
+    assert_eq!(persisted, vec![message.clone()]);
+
+    let (_, grant) = start(&test, &mut attempts, "Continue work.").await?;
+    assert!(grant.send(Ok(AgentExecutionGuard::new(()))).is_ok());
+    wait_for_successful_turn(&test.polyact).await;
+    let mail = model
+        .requests()
+        .iter()
+        .map(|request| request.inputs_of_type("agent_message"))
+        .collect::<Vec<_>>();
+    assert_eq!(
+        responses::strip_metadata_from_json(json!(mail)),
+        json!([[], [message]])
+    );
+    insta::assert_snapshot!(context_snapshot::format_request_history_snapshot(
+        "An acknowledged child final queued during parent sampling survives interruption and appears once in the next request.",
+        &responses::received_responses_requests(&server).await,
+        &ContextSnapshotOptions::default().rewrite_known_segments(),
+    ));
+    test.polyact.shutdown_and_wait().await?;
+    Ok(())
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn suspending_root_during_admission_preserves_the_recoverable_prompt() -> Result<()> {
+    skip_if_no_network!(Ok(()));
+    let server = responses::start_mock_server().await;
+    let (test, mut attempts) =
+        root_with_admission(&server, test_polyact(), /*session_reader*/ None).await?;
+    let prompt = "Save this prompt across handoff.";
+    let (turn_id, pending) = start(&test, &mut attempts, prompt).await?;
+    suspend_and_check_recoverable_prompt(&test, &server, turn_id, prompt).await?;
+    assert!(pending.is_closed());
+    Ok(())
+}
+
+#[tokio::test]
+async fn tree_suspension_leaves_an_ephemeral_turn_running() -> Result<()> {
+    let server = responses::start_mock_server().await;
+    let reply = responses::mount_sse_once(&server, responses::sse_completed("done")).await;
+    let builder = test_polyact().with_config(|config| config.ephemeral = true);
+    let (test, mut attempts) =
+        root_with_admission(&server, builder, /*session_reader*/ None).await?;
+    let prompt = "Keep working after the suspension attempt.";
+    let (_, grant) = start(&test, &mut attempts, prompt).await?;
+    assert_eq!(
+        test.thread_manager.suspend_agent_tree(&test.polyact).await?,
+        None
+    );
+    assert!(grant.send(Ok(AgentExecutionGuard::new(()))).is_ok());
+    wait_for_successful_turn(&test.polyact).await;
+    assert!(reply.single_request().body_contains_text(prompt));
+    Ok(())
+}
+
+#[test_case::test_case(/*before_roster*/ true; "before roster preparation")]
+#[test_case::test_case(/*before_roster*/ false; "during roster read")]
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn suspending_root_with_host_roster_preserves_the_recoverable_prompt(
+    before_roster: bool,
+) -> Result<()> {
+    skip_if_no_network!(Ok(()));
+    let server = responses::start_mock_server().await;
+    let builder = test_polyact().with_config(|config| {
+        config
+            .features
+            .enable(Feature::MultiAgentV2)
+            .expect("enable multi-agent V2");
+    });
+    let roster = Arc::new(PendingRosterRead::default());
+    let (builder, entered) = if before_roster {
+        let mut extensions = ExtensionRegistryBuilder::new();
+        extensions.turn_lifecycle_contributor(roster.clone());
+        (
+            builder.with_extensions(Arc::new(extensions.build())),
+            &roster.turn_start_entered,
+        )
+    } else {
+        (builder, &roster.roster_read_entered)
+    };
+    let (test, mut attempts) = root_with_admission(&server, builder, Some(roster.clone())).await?;
+    test.polyact
+        .thread_extension_data()
+        .insert(Arc::downgrade(&test.polyact));
+    let prompt = "Save this admitted prompt across handoff.";
+    let (turn_id, grant) = start(&test, &mut attempts, prompt).await?;
+    assert!(grant.send(Ok(AgentExecutionGuard::new(()))).is_ok());
+    tokio::time::timeout(Duration::from_secs(10), entered.notified()).await?;
+    suspend_and_check_recoverable_prompt(&test, &server, turn_id, prompt).await
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn repro_16086_context_only_host_handoff() -> Result<()> {
+    skip_if_no_network!(Ok(()));
+    let server = responses::start_mock_server().await;
+    let builder = test_polyact().with_config(|config| {
+        config
+            .features
+            .enable(Feature::MultiAgentV2)
+            .expect("enable multi-agent V2");
+    });
+    let roster = Arc::new(PendingRosterRead::default());
+    let (test, mut attempts) = root_with_admission(&server, builder, Some(roster.clone())).await?;
+    let context = BTreeMap::from([(
+        "handoff".to_owned(),
+        AdditionalContextEntry::new(
+            "roster case 16086".to_owned(),
+            AdditionalContextKind::Application,
+        ),
+    )]);
+    let submitted = test
+        .polyact
+        .start_or_steer_turn(
+            TurnInputRequest::user_input(Vec::new()).with_additional_context(context),
+        )
+        .await?;
+    let TurnInputSubmission::Started { turn_id, .. } = submitted else {
+        anyhow::bail!("expected a new turn, got {submitted:?}");
+    };
+    let (request, grant) = tokio::time::timeout(Duration::from_secs(10), attempts.recv())
+        .await?
+        .context("admission provider dropped")?;
+    assert_eq!(request.turn_id, turn_id);
+    assert!(grant.send(Ok(AgentExecutionGuard::new(()))).is_ok());
+    tokio::time::timeout(
+        Duration::from_secs(10),
+        roster.roster_read_entered.notified(),
+    )
+    .await?;
+
+    assert_eq!(
+        test.polyact.suspend_turn_and_shutdown().await?,
+        SuspendTurnOutcome::Suspended { turn_id }
+    );
+    let history = test
+        .thread_store
+        .load_latest_model_context(LoadThreadHistoryParams {
+            thread_id: test.session_configured.thread_id,
+            include_archived: false,
+        })
+        .await?;
+    let expected = vec![input_text("<handoff>roster case 16086</handoff>")];
+    let saved_context_items = history
+        .items
+        .iter()
+        .filter(|entry| {
+            let RolloutItem::ResponseItem(envelope) = entry else {
+                return false;
+            };
+            matches!(&envelope.item, ResponseItem::Message { role, content, .. }
+            if role == "developer" && content == &expected)
+        })
+        .count();
+    let requests = responses::received_responses_requests(&server).await;
+    assert!(requests.is_empty(), "expected suspension before inference");
+    assert_eq!(
+        saved_context_items, 1,
+        "context-only submission must survive host handoff"
+    );
+    Ok(())
+}
+
+async fn suspend_and_check_recoverable_prompt(
+    test: &TestPolyAct,
+    server: &MockServer,
+    turn_id: String,
+    prompt: &str,
+) -> Result<()> {
+    assert_eq!(
+        test.polyact.suspend_turn_and_shutdown().await?,
+        SuspendTurnOutcome::Suspended { turn_id }
+    );
+    let history = test
+        .thread_store
+        .load_latest_model_context(LoadThreadHistoryParams {
+            thread_id: test.session_configured.thread_id,
+            include_archived: false,
+        })
+        .await?;
+    let expected_content = vec![input_text(prompt)];
+    let saved_prompts = history
+        .items
+        .iter()
+        .filter(|entry| {
+            let RolloutItem::ResponseItem(item) = entry else {
+                return false;
+            };
+            matches!(&item.item, ResponseItem::Message { role, content, .. }
+            if role == "user" && content == &expected_content)
+        })
+        .count();
+    assert_eq!(saved_prompts, 1);
+    assert!(
+        responses::received_responses_requests(server)
+            .await
+            .is_empty()
+    );
+    Ok(())
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn denied_review_exits_review_mode() -> Result<()> {
+    skip_if_no_network!(Ok(()));
+    let server = responses::start_mock_server().await;
+    let builder = with_idle_notifications(test_polyact());
+    let (test, mut attempts) =
+        root_with_admission(&server, builder, /*session_reader*/ None).await?;
+    test.polyact
+        .submit(Op::Review {
+            review_request: ReviewRequest {
+                target: ReviewTarget::Custom {
+                    instructions: "Review this change.".into(),
+                },
+                user_facing_hint: None,
+            },
+        })
+        .await?;
+    wait_for_event(&test.polyact, |event| {
+        matches!(event, EventMsg::ItemCompleted(done)
+        if matches!(done.item, TurnItem::EnteredReviewMode(_)))
+    })
+    .await;
+    let (review, decision) = tokio::time::timeout(Duration::from_secs(10), attempts.recv())
+        .await?
+        .context("review admission provider dropped")?;
+    deny(decision);
+    wait_for_event(&test.polyact, |event| {
+        matches!(event, EventMsg::ItemCompleted(done)
+        if matches!(done.item, TurnItem::ExitedReviewMode(_)))
+    })
+    .await;
+    assert_denied(
+        &wait_for_event(&test.polyact, is_terminal).await,
+        &review.turn_id,
+    );
+    wait_for_idle(&test).await;
+    assert!(
+        responses::received_responses_requests(&server)
+            .await
+            .is_empty()
+    );
+    test.polyact.shutdown_and_wait().await?;
+    Ok(())
+}

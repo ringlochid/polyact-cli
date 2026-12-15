@@ -1,0 +1,10 @@
+// Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+{
+    "recommendations": [
+        "BazelBuild.vscode-bazel",
+        "rust-lang.rust-analyzer",
+        "charliermarsh.ruff",
+        "tamasfe.even-better-toml",
+        "vadimcn.vscode-lldb"
+    ]
+}

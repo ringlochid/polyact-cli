@@ -1,0 +1,44 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+[package]
+edition.workspace = true
+license.workspace = true
+name = "polyact-analytics"
+version.workspace = true
+
+[lib]
+doctest = false
+name = "polyact_analytics"
+path = "src/lib.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+polyact-features = { workspace = true }
+polyact-app-server-protocol = { workspace = true }
+polyact-git-utils = { workspace = true }
+polyact-http-client = { workspace = true }
+polyact-runtime-agent-instance = { workspace = true }
+polyact-login = { workspace = true }
+polyact-model-provider = { workspace = true }
+polyact-plugin = { workspace = true }
+polyact-plugin-archive-verification = { workspace = true }
+polyact-protocol = { workspace = true }
+polyact-state = { workspace = true }
+polyact-utils-path-uri = { workspace = true }
+http = { workspace = true }
+os_info = { workspace = true }
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+sha1 = { workspace = true }
+tokio = { workspace = true, features = [
+    "macros",
+    "rt-multi-thread",
+] }
+tracing = { workspace = true, features = ["log"] }
+
+[dev-dependencies]
+polyact-model-provider-info = { workspace = true }
+wiremock = { workspace = true }
+polyact-utils-absolute-path = { workspace = true }
+pretty_assertions = { workspace = true }

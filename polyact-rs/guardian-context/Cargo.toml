@@ -1,0 +1,28 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+[package]
+edition.workspace = true
+license.workspace = true
+name = "polyact-guardian-context"
+version.workspace = true
+
+[lib]
+doctest = false
+name = "polyact_guardian_context"
+path = "src/lib.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+polyact-context-fragments = { workspace = true }
+polyact-history = { workspace = true }
+polyact-protocol = { workspace = true }
+polyact-thread-context-ids = { workspace = true }
+polyact-utils-output-truncation = { workspace = true }
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+
+[dev-dependencies]
+polyact-thread-context-ids-test-support = { workspace = true }
+polyact-protocol-test-support = { workspace = true }
+pretty_assertions = { workspace = true }

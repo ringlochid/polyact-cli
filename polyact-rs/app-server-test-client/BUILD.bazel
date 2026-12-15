@@ -1,0 +1,8 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+load("//:defs.bzl", "polyact_rust_crate")
+
+polyact_rust_crate(
+    name = "app-server-test-client",
+    crate_name = "polyact_app_server_test_client",
+    lib_data_extra = ["scripts/live_elicitation_hold.sh"],
+)

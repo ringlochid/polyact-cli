@@ -1,0 +1,9 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+load("//:defs.bzl", "polyact_rust_crate")
+
+polyact_rust_crate(
+    name = "support",
+    compile_data = ["//polyact-rs/exec-server:src/proto/polyact.exec_server.relay.v1.rs"],
+    crate_name = "polyact_exec_server_test_support",
+    crate_srcs = glob(["*.rs"]),
+)

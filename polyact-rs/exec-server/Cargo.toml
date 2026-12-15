@@ -1,0 +1,119 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+[package]
+name = "polyact-exec-server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+doctest = false
+
+# cargo-shear 1.11.2 misresolves these #[path] modules containing parent directories.
+# Both modules are compiled and exercised by the exec-server unit test target.
+[package.metadata.cargo-shear]
+ignored-paths = [
+    "tests/unit/client_provisioning_tests.rs",
+    "src/discoverV2/tests/capability_watchers_tests.rs",
+]
+
+[lints]
+workspace = true
+
+[dependencies]
+polyact-utils-process = { workspace = true }
+arc-swap = { workspace = true }
+axum = { workspace = true, features = ["http1", "tokio", "ws"] }
+base64 = { workspace = true }
+bytes = { workspace = true }
+clatter = { workspace = true }
+polyact-api = { workspace = true }
+polyact-build-info = { workspace = true }
+polyact-config = { workspace = true }
+polyact-core-plugin-common = { workspace = true }
+polyact-http-client = { workspace = true }
+polyact-exec-server-protocol = { workspace = true }
+polyact-file-system = { workspace = true }
+polyact-file-watcher = { workspace = true }
+polyact-network-proxy = { workspace = true }
+polyact-otel = { workspace = true }
+polyact-protocol = { workspace = true }
+polyact-sandboxing = { workspace = true }
+polyact-shell-command = { workspace = true }
+polyact-skills = { workspace = true }
+polyact-utils-absolute-path = { workspace = true }
+polyact-utils-home-dir = { workspace = true }
+polyact-utils-path-uri = { workspace = true }
+polyact-utils-pty = { workspace = true }
+polyact-utils-redacted-string = { workspace = true }
+polyact-utils-rustls-provider = { workspace = true }
+polyact-websocket-auth = { workspace = true }
+polyact-websocket-client = { workspace = true }
+dirs = { workspace = true }
+futures = { workspace = true }
+http = { workspace = true }
+hyper = { workspace = true }
+hyper-util = { workspace = true }
+notify = { workspace = true }
+opentelemetry = { workspace = true }
+prost = "0.14.3"
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+toml = { workspace = true }
+tokio = { workspace = true, features = [
+    "fs",
+    "io-std",
+    "io-util",
+    "macros",
+    "net",
+    "process",
+    "rt-multi-thread",
+    "sync",
+    "time",
+] }
+tokio-util = { workspace = true, features = ["io", "rt"] }
+tokio-tungstenite = { workspace = true }
+tracing = { workspace = true }
+url = { workspace = true }
+uuid = { workspace = true, features = ["v4"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+polyact-linux-sandbox = { workspace = true }
+
+[target.'cfg(unix)'.dependencies]
+polyact-uds = { workspace = true }
+libc = { workspace = true }
+rustix = { workspace = true, features = ["fs", "process"] }
+tempfile = { workspace = true }
+
+[target.'cfg(windows)'.dependencies]
+polyact-mxc-sandbox = { workspace = true }
+windows-sys = { workspace = true, features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_Storage_FileSystem",
+    "Win32_System_IO",
+    "Win32_System_Pipes",
+    "Win32_System_Threading",
+] }
+
+[dev-dependencies]
+h2 = "0.4.19"
+anyhow = { workspace = true }
+polyact-exec-server-test-support = { workspace = true }
+polyact-test-binary-support = { workspace = true }
+polyact-utils-cargo-bin = { workspace = true }
+polyact-windows-sandbox-test-support = { workspace = true }
+ctor = { workspace = true }
+http = { workspace = true }
+opentelemetry_sdk = { workspace = true }
+pretty_assertions = { workspace = true }
+rcgen = { workspace = true }
+rustls = { workspace = true }
+serial_test = { workspace = true }
+tempfile = { workspace = true }
+test-case = "3.3.1"
+tokio = { workspace = true, features = ["test-util"] }
+tracing-opentelemetry = { workspace = true }
+tracing-subscriber = { workspace = true }
+wiremock = { workspace = true }

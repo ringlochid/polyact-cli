@@ -1,0 +1,26 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+[package]
+edition.workspace = true
+license.workspace = true
+name = "polyact-features"
+version.workspace = true
+
+[lib]
+doctest = false
+name = "polyact_features"
+path = "src/lib.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+polyact-network-policy-types = { workspace = true }
+polyact-protocol = { workspace = true }
+polyact-utils-redacted-string = { workspace = true }
+schemars = { workspace = true }
+serde = { workspace = true, features = ["derive"] }
+toml = { workspace = true }
+tracing = { workspace = true, features = ["log"] }
+
+[dev-dependencies]
+pretty_assertions = { workspace = true }

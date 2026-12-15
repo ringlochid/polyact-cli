@@ -1,0 +1,29 @@
+// Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+use crate::remote::RemotePluginCatalogError;
+use crate::remote::RemotePluginServiceConfig;
+use polyact_login::PolyActAuth;
+use polyact_tools::DiscoverableTool;
+
+pub async fn hydrate_selected_recommended_plugin_install_metadata(
+    config: &RemotePluginServiceConfig,
+    auth: Option<&PolyActAuth>,
+    mut tool: DiscoverableTool,
+) -> Result<Option<DiscoverableTool>, RemotePluginCatalogError> {
+    let DiscoverableTool::Plugin(plugin) = &mut tool else {
+        return Ok(Some(tool));
+    };
+    let remote_plugin_id = plugin.remote_plugin_id.clone().ok_or_else(|| {
+        RemotePluginCatalogError::UnexpectedResponse(format!(
+            "recommended plugin `{}` is missing remote plugin identity",
+            plugin.id
+        ))
+    })?;
+    let Some(app_connector_ids) =
+        crate::remote::fetch_recommended_plugin_install_metadata(config, auth, &remote_plugin_id)
+            .await?
+    else {
+        return Ok(None);
+    };
+    plugin.app_connector_ids = app_connector_ids;
+    Ok(Some(tool))
+}

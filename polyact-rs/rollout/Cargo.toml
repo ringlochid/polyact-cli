@@ -1,0 +1,62 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+[package]
+edition.workspace = true
+license.workspace = true
+name = "polyact-rollout"
+version.workspace = true
+
+[lib]
+doctest = false
+name = "polyact_rollout"
+path = "src/lib.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+polyact-utils-process = { workspace = true }
+anyhow = { workspace = true }
+chrono = { workspace = true, features = ["serde"] }
+polyact-extension-items = { workspace = true }
+polyact-file-search = { workspace = true }
+polyact-git-utils = { workspace = true }
+polyact-history = { workspace = true }
+polyact-otel = { workspace = true }
+polyact-protocol = { workspace = true }
+polyact-state = { workspace = true }
+polyact-utils-absolute-path = { workspace = true }
+polyact-utils-output-truncation = { workspace = true }
+polyact-utils-path = { workspace = true }
+polyact-utils-string = { workspace = true }
+futures = { workspace = true, features = ["alloc"] }
+memchr = { workspace = true }
+regex = { workspace = true }
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+tempfile = { workspace = true }
+time = { workspace = true, features = [
+    "formatting",
+    "local-offset",
+    "macros",
+    "parsing",
+] }
+tokio = { workspace = true, features = [
+    "fs",
+    "io-util",
+    "macros",
+    "process",
+    "rt",
+    "sync",
+    "time",
+] }
+tracing = { workspace = true }
+uuid = { workspace = true }
+zstd = { workspace = true }
+
+[target.'cfg(unix)'.dependencies]
+libc = { workspace = true }
+
+[dev-dependencies]
+polyact-utils-absolute-path = { workspace = true }
+polyact-utils-cargo-bin = { workspace = true }
+pretty_assertions = { workspace = true }

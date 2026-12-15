@@ -1,0 +1,59 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+[package]
+name = "polyact-linux-sandbox"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "polyact-linux-sandbox"
+path = "src/main.rs"
+
+[lib]
+name = "polyact_linux_sandbox"
+path = "src/lib.rs"
+doctest = false
+
+[lints]
+workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+async-lock = "3"
+clap = { workspace = true, features = ["derive"] }
+polyact-install-context = { workspace = true }
+polyact-network-proxy = { workspace = true }
+polyact-process-hardening = { workspace = true }
+polyact-protocol = { workspace = true }
+polyact-sandboxing = { workspace = true }
+polyact-uds = { workspace = true }
+polyact-utils-absolute-path = { workspace = true }
+etherparse = { version = "=0.21.1", default-features = false }
+hickory-proto = "=0.26.3"
+ignore = { workspace = true }
+indexmap = { workspace = true }
+landlock = { workspace = true }
+rand = { workspace = true }
+libc = { workspace = true }
+rustix = { workspace = true, features = ["process", "thread"] }
+seccompiler = { workspace = true }
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+smoltcp = { version = "=0.14.0", default-features = false, features = ["std", "phy-tuntap_interface", "medium-ip", "proto-ipv4", "proto-ipv6", "socket-tcp"] }
+socks5-protocol = { version = "=0.3.5", features = ["sync"] }
+url = { workspace = true }
+
+[target.'cfg(target_os = "linux")'.dev-dependencies]
+polyact-core = { workspace = true }
+polyact-utils-cargo-bin = { workspace = true }
+pretty_assertions = { workspace = true }
+tempfile = { workspace = true }
+test-case = "3.3.1"
+tokio = { workspace = true, features = [
+    "io-std",
+    "macros",
+    "process",
+    "rt-multi-thread",
+    "signal",
+    "sync",
+] }

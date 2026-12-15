@@ -1,0 +1,9 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+load("//:defs.bzl", "polyact_rust_crate")
+
+polyact_rust_crate(
+    name = "support",
+    crate_name = "polyact_windows_sandbox_test_support",
+    # This support library has no tests of its own.
+    test_tags = ["manual"],
+)

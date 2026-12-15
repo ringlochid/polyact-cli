@@ -1,0 +1,15 @@
+---
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+source: tui/src/bottom_pane/chat_composer/reconnect_tests.rs
+expression: terminal.backend()
+---
+"  /config    configure PolyAct preferences                                        "
+"› /rc        manage remote control for the local background server              "
+"  /warnings  view retained warnings and diagnostic details                      "
+"  /exit      exit PolyAct                                                         "
+"  /feedback  show the current thread ID                                         "
+"                                                                                "
+"› /                                                                             "
+"                                                                                "
+"                                                                                "
+"                                                             100% context left  "

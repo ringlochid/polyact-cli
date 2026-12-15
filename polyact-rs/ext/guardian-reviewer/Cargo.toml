@@ -1,0 +1,51 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+[package]
+edition.workspace = true
+license.workspace = true
+name = "polyact-guardian-reviewer"
+version.workspace = true
+
+[lib]
+doctest = false
+name = "polyact_guardian_reviewer"
+path = "src/lib.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+polyact-thread-context-ids = { workspace = true }
+anyhow = { workspace = true }
+polyact-analytics = { workspace = true }
+polyact-context-fragments = { workspace = true }
+polyact-extension-api = { workspace = true }
+polyact-features = { workspace = true }
+polyact-feedback = { workspace = true }
+polyact-file-system = { workspace = true }
+polyact-guardian-context = { workspace = true }
+polyact-history = { workspace = true }
+polyact-mcp = { workspace = true }
+polyact-otel = { workspace = true }
+polyact-prompts = { workspace = true }
+polyact-protocol = { workspace = true }
+polyact-rmcp-client = { workspace = true }
+polyact-shell-command = { workspace = true }
+polyact-utils-path-uri = { workspace = true }
+polyact-utils-output-truncation = { workspace = true }
+polyact-utils-string = { workspace = true }
+rand = { workspace = true }
+rmcp = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tokio = { workspace = true }
+tokio-util = { workspace = true, features = ["rt"] }
+tracing = { workspace = true }
+
+[dev-dependencies]
+polyact-models-manager = { workspace = true }
+polyact-context-fragments = { workspace = true }
+polyact-protocol-test-support = { workspace = true }
+opentelemetry = { workspace = true }
+opentelemetry_sdk = { workspace = true, features = ["experimental_metrics_custom_reader", "metrics"] }
+test-case = "3.3.1"
+pretty_assertions = { workspace = true }

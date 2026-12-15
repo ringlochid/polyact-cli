@@ -1,0 +1,19 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+load("//:defs.bzl", "polyact_rust_crate")
+
+exports_files(
+    ["repo_root.marker"],
+    visibility = ["//visibility:public"],
+)
+
+polyact_rust_crate(
+    name = "cargo-bin",
+    compile_data = ["repo_root.marker"],
+    crate_name = "polyact_utils_cargo_bin",
+    lib_data_extra = ["repo_root.marker"],
+    rustc_env = {
+        "POLYACT_REPO_ROOT_MARKER": "$(rlocationpath :repo_root.marker)",
+    },
+    rustc_flags_extra = ["--cfg=polyact_bazel"],
+    test_data_extra = ["repo_root.marker"],
+)

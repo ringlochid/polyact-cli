@@ -1,0 +1,12 @@
+---
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+source: tui/src/chatwidget/realtime/recording_controls_tests.rs
+assertion_line: 291
+expression: "meters.join(\"\\n\")"
+---
+mic ██████  polyact ▅▅▅▅▅▅
+mic ██████  polyact ▅▅▅▅▅▅
+mic ████▅▁  polyact ▅▅▅▅██
+mic ███▅▁█  polyact ▅▅▅██▁
+mic ██▅▁█▁  polyact ▅▅██▁▁
+mic ▁▁▁▁▁▁  polyact ▁▁▁▁▁▁

@@ -1,0 +1,6 @@
+---
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+source: tui/src/markdown_render_tests.rs
+expression: rendered
+---
+Your polyact launcher automatically adds those overrides (project/dotslash-gen/bin/polyact:1105), even though you did not specify any.

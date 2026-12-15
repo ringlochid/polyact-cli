@@ -1,0 +1,10 @@
+---
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+source: tui/src/app/thread_title_tests.rs
+assertion_line: 363
+expression: normalize_snapshot_paths(popup)
+---
+› Ask PolyAct to do anything
+
+  gpt-5.2 default · /tmp/project · Keep this title
+  ← for agents · ? for shortcuts

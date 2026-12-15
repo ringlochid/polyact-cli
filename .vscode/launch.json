@@ -1,0 +1,23 @@
+// Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "lldb",
+      "request": "launch",
+      "name": "PolyAct: launch terminal UI",
+      "cargo": {
+        "cwd": "${workspaceFolder}/polyact-rs",
+        "args": ["build", "--bin=polyact-tui"]
+      },
+      "args": []
+    },
+    {
+      "type": "lldb",
+      "request": "attach",
+      "name": "PolyAct: attach to CLI",
+      "pid": "${command:pickProcess}",
+      "sourceLanguages": ["rust"]
+    }
+  ]
+}

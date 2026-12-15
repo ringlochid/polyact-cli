@@ -1,0 +1,8 @@
+---
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+source: tui/src/chatwidget/tests/status_and_layout.rs
+expression: active
+---
+                            ⠈     ⢀     ⠁                 ⠂            #########
+›⠁Ask PolyAct to do anything         ⠈      ⠁                            #########
+       ⢀            ⠠     ⠄         ⠠          ⢀    ⠠     ⡀            #########

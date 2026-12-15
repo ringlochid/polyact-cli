@@ -1,0 +1,17 @@
+---
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+source: tui/src/external_agent_config_migration/mod.rs
+expression: rendered
+---
+
+  > Choose what to import
+  Choose items to import.
+  PolyAct may add files to your current project folder.
+  Your existing setup will not be changed.
+  Home
+  › [x] Settings
+        Import /Users/alex/.cursor/cli-config.json into /Users/alex/.polyact/co…
+
+  Selected 1 of 1 item.
+    1. Review selection
+  Use ↑/↓ to move, space to toggle, b to go back

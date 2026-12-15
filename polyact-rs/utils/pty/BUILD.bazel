@@ -1,0 +1,8 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+load("//:defs.bzl", "polyact_rust_crate")
+
+polyact_rust_crate(
+    name = "pty",
+    crate_name = "polyact_utils_pty",
+    linux_python_tests = ["pty-unit-tests"],
+)

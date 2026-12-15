@@ -1,0 +1,721 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+[workspace]
+members = [
+    "aws-auth",
+    "analytics",
+    "agent-graph-store",
+    "agent-message-board-client",
+    "agent-message-board-host",
+    "agent-identity",
+    "agent-roles",
+    "backend-client",
+    "cloud-client",
+    "bwrap",
+    "build-info",
+    "ansi-escape",
+    "attachment-store",
+    "async-utils",
+    "app-server",
+    "app-server-transport",
+    "app-server-daemon",
+    "app-server-client",
+    "app-server-remote-client",
+    "app-server-protocol",
+    "app-server-protocol-noop-macros",
+    "app-server-test-client",
+    "apply-patch",
+    "arg0",
+    "feedback",
+    "features",
+    "install-context",
+    "polyact-backend-openapi-models",
+    "code-mode",
+    "code-mode-host",
+    "code-mode-protocol",
+    "code-mode-runtime",
+    "plugin-host",
+    "polyact-home",
+    "cloud-config",
+    "cli",
+    "collaboration-mode-templates",
+    "connectors",
+    "config",
+    "config-schema",
+    "context-fragments",
+    "shell-command",
+    "skills",
+    "core",
+    "core-api",
+    "core-plugin-common",
+    "core-plugins",
+    "diagnostics",
+    "direct-tool-timing",
+    "guardian-context",
+    "hooks",
+    "history",
+    "http-client",
+    "http-headers-helper",
+    "secrets",
+    "environment-id",
+    "exec",
+    "file-system",
+    "exec-server-protocol",
+    "exec-server",
+    "exec-server-cli",
+    "exec-server/tests/support",
+    "execpolicy",
+    "execpolicy-rules",
+    "ext/agent-message-board",
+    "ext/connectors",
+    "ext/extension-api",
+    "ext/multi-env-copy-file",
+    "ext/goal",
+    "ext/git-attribution",
+    "ext/guardian-reviewer",
+    "ext/guardian-v2",
+    "ext/guardian-v3",
+    "ext/history-notes",
+    "ext/image-generation",
+    "ext/items",
+    "ext/memories",
+    "ext/mcp",
+    "ext/queue",
+    "ext/skills",
+    "ext/web-search",
+    "external-agent-migration",
+    "keyring-store",
+    "file-search",
+    "file-watcher",
+    "linux-sandbox",
+    "lmstudio",
+    "login",
+    "polyact-mcp",
+    "memories/read",
+    "memories/write",
+    "mermaid",
+    "message-board",
+    "message-board-mcp",
+    "model-provider-info",
+    "mxc-sandbox",
+    "models-manager",
+    "network-policy-types",
+    "network-proxy",
+    "ollama",
+    "process-hardening",
+    "realtime-webrtc",
+    "voice-host",
+    "protocol",
+    "protocol/tests/support",
+    "prompts",
+    "rollout",
+    "rollout-trace",
+    "rmcp-client",
+    "responses-api-proxy",
+    "runtime-agent-instance",
+    "response-debug-context",
+    "sandboxing",
+    "otel",
+    "otel-trace-websocket",
+    "tcp-tunnel",
+    "tui",
+    "turn-milestones",
+    "user-input",
+    "user-verification",
+    "tool-call-id",
+    "tools",
+    "v8-poc",
+    "websocket-auth",
+    "websocket-client",
+    "windows-sandbox-rs/tests/support",
+    "windows-sandbox-service",
+    "worktree",
+    "workload-identity",
+    "utils/absolute-path",
+    "utils/audio",
+    "utils/path-uri",
+    "utils/cargo-bin",
+    "git-utils",
+    "utils/cache",
+    "utils/cached-str",
+    "utils/critical-path",
+    "utils/git-discovery",
+    "utils/head-tail-buffer",
+    "utils/image",
+    "utils/json-to-toml",
+    "utils/home-dir",
+    "utils/process",
+    "utils/pty",
+    "utils/redacted-string",
+    "utils/rustls-provider",
+    "utils/string",
+    "utils/cli",
+    "utils/elapsed",
+    "utils/sandbox-summary",
+    "utils/model-facing-id",
+    "utils/sleep-inhibitor",
+    "utils/approval-presets",
+    "utils/oss",
+    "utils/output-truncation",
+    "utils/path-utils",
+    "utils/plugins",
+    "utils/fuzzy-match",
+    "utils/stream-parser",
+    "utils/template",
+    "polyact-client",
+    "polyact-api",
+    "state",
+    "statsig",
+    "terminal-detection",
+    "test-binary-support",
+    "thread-manager-sample",
+    "thread-context-ids",
+    "thread-context-ids/tests/support",
+    "thread-store",
+    "uds",
+    "polyact-experimental-api-macros",
+    "plugin",
+    "plugin-archive-verification",
+    "model-provider",
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.177.5-rc.1.dev.1"
+# Track the edition for all workspace crates in one place. Individual
+# crates can still override this value, but keeping it here means new
+# crates created with `cargo new -w ...` automatically inherit the 2024
+# edition.
+edition = "2024"
+license = "Apache-2.0"
+
+[workspace.dependencies]
+# Internal
+polyact-realtime-webrtc = { path = "realtime-webrtc" }
+app_test_support = { path = "app-server/tests/common" }
+polyact-analytics = { path = "analytics" }
+polyact-agent-graph-store = { path = "agent-graph-store" }
+polyact-agent-identity = { path = "agent-identity" }
+polyact-agent-roles = { path = "agent-roles" }
+polyact-ansi-escape = { path = "ansi-escape" }
+polyact-api = { path = "polyact-api" }
+polyact-attachment-store = { path = "attachment-store" }
+polyact-aws-auth = { path = "aws-auth" }
+polyact-app-server = { path = "app-server" }
+polyact-app-server-transport = { path = "app-server-transport" }
+polyact-app-server-daemon = { path = "app-server-daemon" }
+polyact-app-server-client = { path = "app-server-client" }
+polyact-app-server-remote-client = { path = "app-server-remote-client" }
+polyact-app-server-protocol = { path = "app-server-protocol" }
+polyact-app-server-protocol-noop-macros = { path = "app-server-protocol-noop-macros" }
+polyact-app-server-test-client = { path = "app-server-test-client" }
+polyact-apply-patch = { path = "apply-patch" }
+polyact-arg0 = { path = "arg0" }
+polyact-async-utils = { path = "async-utils" }
+polyact-backend-client = { path = "backend-client" }
+polyact-build-info = { path = "build-info" }
+polyact-chatgpt = { path = "chatgpt" }
+polyact-client = { path = "polyact-client" }
+polyact-collaboration-mode-templates = { path = "collaboration-mode-templates" }
+polyact-cloud-config = { path = "cloud-config" }
+polyact-code-mode = { path = "code-mode" }
+polyact-code-mode-protocol = { path = "code-mode-protocol" }
+polyact-code-mode-runtime = { path = "code-mode-runtime" }
+polyact-plugin-host = { path = "plugin-host" }
+polyact-home = { path = "polyact-home" }
+polyact-http-client = { path = "http-client" }
+polyact-http-headers-helper = { path = "http-headers-helper" }
+polyact-websocket-auth = { path = "websocket-auth" }
+polyact-websocket-client = { path = "websocket-client" }
+polyact-config = { path = "config" }
+polyact-connectors = { path = "connectors" }
+polyact-agent-message-board-client = { path = "agent-message-board-client" }
+polyact-agent-message-board-extension = { path = "ext/agent-message-board" }
+polyact-agent-message-board-host = { path = "agent-message-board-host" }
+polyact-message-board = { path = "message-board" }
+polyact-message-board-mcp = { path = "message-board-mcp" }
+polyact-connectors-extension = { path = "ext/connectors" }
+polyact-context-fragments = { path = "context-fragments" }
+polyact-core = { path = "core" }
+polyact-core-api = { path = "core-api" }
+polyact-core-plugin-common = { path = "core-plugin-common" }
+polyact-core-plugins = { path = "core-plugins" }
+polyact-diagnostics = { path = "diagnostics" }
+polyact-direct-tool-timing = { path = "direct-tool-timing" }
+polyact-environment-id = { path = "environment-id" }
+polyact-exec = { path = "exec" }
+polyact-file-system = { path = "file-system" }
+polyact-exec-server-protocol = { path = "exec-server-protocol" }
+polyact-exec-server = { path = "exec-server" }
+polyact-exec-server-cli = { path = "exec-server-cli" }
+polyact-exec-server-test-support = { path = "exec-server/tests/support" }
+polyact-execpolicy = { path = "execpolicy" }
+polyact-execpolicy-rules = { path = "execpolicy-rules" }
+polyact-extension-api = { path = "ext/extension-api" }
+polyact-extension-items = { path = "ext/items" }
+polyact-multi-env-copy-file = { path = "ext/multi-env-copy-file" }
+polyact-goal-extension = { path = "ext/goal" }
+polyact-git-attribution = { path = "ext/git-attribution" }
+polyact-guardian-reviewer = { path = "ext/guardian-reviewer" }
+polyact-guardian-v2 = { path = "ext/guardian-v2" }
+polyact-guardian-v3 = { path = "ext/guardian-v3" }
+polyact-history-notes-extension = { path = "ext/history-notes" }
+polyact-image-generation-extension = { path = "ext/image-generation" }
+polyact-external-agent-migration = { path = "external-agent-migration" }
+polyact-experimental-api-macros = { path = "polyact-experimental-api-macros" }
+polyact-features = { path = "features" }
+polyact-feedback = { path = "feedback" }
+polyact-install-context = { path = "install-context" }
+polyact-file-search = { path = "file-search" }
+polyact-file-watcher = { path = "file-watcher" }
+polyact-git-utils = { path = "git-utils" }
+polyact-guardian-context = { path = "guardian-context" }
+polyact-hooks = { path = "hooks" }
+polyact-history = { path = "history" }
+polyact-keyring-store = { path = "keyring-store" }
+polyact-linux-sandbox = { path = "linux-sandbox" }
+polyact-lmstudio = { path = "lmstudio" }
+polyact-login = { path = "login" }
+polyact-mermaid = { path = "mermaid" }
+polyact-message-history = { path = "message-history" }
+polyact-memories-extension = { path = "ext/memories" }
+polyact-web-search-extension = { path = "ext/web-search" }
+polyact-memories-read = { path = "memories/read" }
+polyact-memories-write = { path = "memories/write" }
+polyact-mcp = { path = "polyact-mcp" }
+polyact-mcp-extension = { path = "ext/mcp" }
+polyact-model-provider-info = { path = "model-provider-info" }
+polyact-models-manager = { path = "models-manager" }
+polyact-mxc-sandbox = { path = "mxc-sandbox" }
+polyact-network-policy-types = { path = "network-policy-types" }
+polyact-network-proxy = { path = "network-proxy" }
+polyact-ollama = { path = "ollama" }
+polyact-otel = { path = "otel" }
+polyact-otel-trace-websocket = { path = "otel-trace-websocket" }
+polyact-plugin = { path = "plugin" }
+polyact-plugin-archive-verification = { path = "plugin-archive-verification" }
+polyact-model-provider = { path = "model-provider" }
+polyact-process-hardening = { path = "process-hardening" }
+polyact-protocol = { path = "protocol" }
+polyact-protocol-test-support = { path = "protocol/tests/support" }
+polyact-prompts = { path = "prompts" }
+polyact-queue-extension = { path = "ext/queue" }
+polyact-responses-api-proxy = { path = "responses-api-proxy" }
+polyact-response-debug-context = { path = "response-debug-context" }
+polyact-rmcp-client = { path = "rmcp-client" }
+polyact-rollout = { path = "rollout" }
+polyact-rollout-trace = { path = "rollout-trace" }
+polyact-runtime-agent-instance = { path = "runtime-agent-instance" }
+polyact-sandboxing = { path = "sandboxing" }
+polyact-secrets = { path = "secrets" }
+polyact-shell-command = { path = "shell-command" }
+polyact-skills-extension = { path = "ext/skills" }
+polyact-skills = { path = "skills" }
+polyact-state = { path = "state" }
+polyact-statsig = { path = "statsig" }
+polyact-terminal-detection = { path = "terminal-detection" }
+polyact-test-binary-support = { path = "test-binary-support" }
+polyact-thread-context-ids = { path = "thread-context-ids" }
+polyact-thread-context-ids-test-support = { path = "thread-context-ids/tests/support" }
+polyact-thread-store = { path = "thread-store" }
+polyact-tool-call-id = { path = "tool-call-id" }
+polyact-tools = { path = "tools" }
+polyact-tcp-tunnel = { path = "tcp-tunnel" }
+polyact-tui = { path = "tui" }
+polyact-turn-milestones = { path = "turn-milestones" }
+polyact-uds = { path = "uds" }
+polyact-utils-absolute-path = { path = "utils/absolute-path" }
+polyact-utils-approval-presets = { path = "utils/approval-presets" }
+polyact-utils-audio = { path = "utils/audio" }
+polyact-utils-cache = { path = "utils/cache" }
+polyact-utils-cached-str = { path = "utils/cached-str" }
+polyact-utils-cargo-bin = { path = "utils/cargo-bin" }
+polyact-utils-cli = { path = "utils/cli" }
+polyact-utils-critical-path = { path = "utils/critical-path" }
+polyact-utils-elapsed = { path = "utils/elapsed" }
+polyact-utils-fuzzy-match = { path = "utils/fuzzy-match" }
+polyact-utils-git-discovery = { path = "utils/git-discovery" }
+polyact-utils-head-tail-buffer = { path = "utils/head-tail-buffer" }
+polyact-utils-home-dir = { path = "utils/home-dir" }
+polyact-utils-image = { path = "utils/image" }
+polyact-utils-json-to-toml = { path = "utils/json-to-toml" }
+polyact-utils-model-facing-id = { path = "utils/model-facing-id" }
+polyact-utils-oss = { path = "utils/oss" }
+polyact-utils-output-truncation = { path = "utils/output-truncation" }
+polyact-utils-path = { path = "utils/path-utils" }
+polyact-utils-path-uri = { path = "utils/path-uri" }
+polyact-utils-plugins = { path = "utils/plugins" }
+polyact-utils-process = { path = "utils/process" }
+polyact-utils-pty = { path = "utils/pty" }
+polyact-utils-redacted-string = { path = "utils/redacted-string" }
+polyact-utils-rustls-provider = { path = "utils/rustls-provider" }
+polyact-utils-sandbox-summary = { path = "utils/sandbox-summary" }
+polyact-worktree = { path = "worktree" }
+polyact-utils-sleep-inhibitor = { path = "utils/sleep-inhibitor" }
+polyact-utils-stream-parser = { path = "utils/stream-parser" }
+polyact-utils-string = { path = "utils/string" }
+polyact-utils-template = { path = "utils/template" }
+polyact-user-input = { path = "user-input" }
+polyact-user-verification = { path = "user-verification" }
+polyact-workload-identity = { path = "workload-identity" }
+polyact-windows-sandbox = { path = "windows-sandbox-rs" }
+polyact-windows-sandbox-test-support = { path = "windows-sandbox-rs/tests/support" }
+core_test_support = { path = "core/tests/common" }
+
+# External
+age = "0.12.1"
+ansi-to-tui = "8.0.1"
+anyhow = "1"
+arboard = { version = "3.7", features = ["wayland-data-control"] }
+arc-swap = "1.9.0"
+assert_cmd = "2"
+assert_matches = "1.5.0"
+async-channel = "2.3.1"
+async-io = "2.6.0"
+async-stream = "0.3.6"
+aws-config = "=1.8.18"
+aws-credential-types = "1"
+aws-lc-rs = "1.18.1"
+aws-sigv4 = "1"
+aws-smithy-runtime-api = { version = "1", features = ["client", "http-1x"] }
+aws-smithy-types = { version = "1", features = ["http-body-1-x"] }
+aws-types = "1"
+axum = { version = "0.8", default-features = false }
+base64 = "0.22.1"
+bitflags = "2.13.1"
+blake3 = "1.8.2"
+bm25 = "2.3.2"
+bytes = "1.10.1"
+caseless = "0.2.2"
+chardetng = "0.1.17"
+chrono = "0.4.43"
+clap = "4"
+clap_complete = "4"
+clatter = { version = "2.2.0", default-features = false, features = [
+    "alloc",
+    "getrandom",
+    "use-25519",
+    "use-aes-gcm",
+    "use-rust-crypto-ml-kem",
+    "use-sha",
+] }
+color-eyre = "0.6.3"
+constant_time_eq = "0.3.1"
+crossbeam-channel = "0.5.15"
+crypto_box = { version = "0.9.1", features = ["seal"] }
+crossterm = "0.29.0"
+ctor = "0.6.3"
+deno_core_icudata = "0.78.0"
+derive_more = "2"
+diffy = "0.4.2"
+dirs = "6"
+divan = "0.1.21"
+dns-lookup = "3.0.1"
+dotenvy = "0.15.7"
+dunce = "1.0.4"
+ed25519-dalek = { version = "2.2.0", features = ["pkcs8"] }
+encoding_rs = "0.8.35"
+eventsource-stream = "0.2.3"
+file-id = "0.2.3"
+flate2 = "1.1.8"
+futures = { version = "0.3", default-features = false }
+gethostname = "1.1.0"
+gix = { version = "0.89.0", default-features = false, features = ["sha1"] }
+gix-url = "0.40.0"
+glob = "0.3"
+globset = "0.4"
+hex = "0.4.3"
+hmac = "0.12.1"
+http = "1.3.1"
+httpdate = "1.0.3"
+hyper = { version = "1.8.1", features = ["http2", "server"] }
+hyper-util = { version = "0.1.20", features = ["tokio"] }
+iana-time-zone = "0.1.64"
+icu_decimal = "2.1"
+icu_locale_core = "2.1"
+icu_provider = { version = "2.1", features = ["sync"] }
+icu_properties = "2.2"
+ignore = "0.4.30"
+image = { version = "^0.25.9", default-features = false }
+include_dir = "0.7.4"
+indexmap = "2.12.0"
+insta = "1.46.3"
+inventory = "0.3.19"
+itertools = "0.14.0"
+jsonptr = { version = "0.7.1", default-features = false }
+jsonwebtoken = "9.3.1"
+keyring = { version = "3.6", default-features = false }
+landlock = "0.4.4"
+lazy_static = "1"
+libc = "0.2.182"
+# Keep SQLx's bundled SQLite on a version containing the WAL-reset corruption fix:
+# https://www.sqlite.org/wal.html#the_wal_reset_bug
+# SQLite 3.54 also fixes RUSTSEC-2026-0459 when opening a database with a WAL.
+libsqlite3-sys = { version = "0.39.1", default-features = false }
+linkify = "0.11"
+log = "0.4"
+lru = "0.18.2"
+maplit = "1.0.2"
+memchr = "2.7.6"
+mime_guess = "2.0.5"
+multimap = "0.10.0"
+mxc-sdk = { git = "https://github.com/microsoft/mxc", rev = "c66201839d63cae2239db5e92f1f1d6076cf5181" }
+notify = "8.2.0"
+nucleo = { git = "https://github.com/helix-editor/nucleo.git", rev = "4253de9faabb4e5c6d81d946a5e35a90f87347ee" }
+once_cell = "1.20.2"
+openssl-sys = "*"
+opentelemetry = "0.31.0"
+opentelemetry-appender-tracing = "0.31.0"
+opentelemetry-otlp = "0.31.0"
+opentelemetry-semantic-conventions = "0.31.0"
+opentelemetry_sdk = "0.31.0"
+os_info = "3.12.0"
+owo-colors = "4.3.0"
+pathdiff = "0.2"
+portable-pty = "0.9.0"
+predicates = "3"
+pretty_assertions = "1.4.1"
+pulldown-cmark = { version = "0.10", default-features = false }
+quick-xml = "0.41.0"
+rand = "0.9"
+rand_regex = "0.18.1"
+ratatui = { version = "0.30.2", default-features = false, features = [
+    "crossterm",
+    "layout-cache",
+    "underline-color",
+] }
+ratatui-macros = "0.7.2"
+rayon-core = "1.13.0"
+rcgen = { version = "0.14.7", default-features = false, features = [
+    "aws_lc_rs",
+    "pem",
+] }
+regex = "1.12.3"
+regex-automata = { version = "0.4.13", default-features = false, features = ["std", "syntax", "unicode", "nfa-pikevm"] }
+regex-lite = "0.1.8"
+regex-syntax = "0.8.8"
+reqwest = { version = "0.12", features = ["cookies"] }
+rmcp = { git = "https://github.com/modelcontextprotocol/rust-sdk", rev = "5596a8a0bba2a1ec5519cc855cdadf23e4dcecdc", version = "=3.9.0", default-features = false }
+runfiles = { git = "https://github.com/dzbarsky/rules_rust", rev = "b56cbaa8465e74127f1ea216f813cd377295ad81" }
+rustix = { version = "1.1.4", features = ["net"] }
+rustls = { version = "0.23.46", default-features = false, features = [
+    "aws_lc_rs",
+    "std",
+] }
+rustls-native-certs = "0.8.3"
+rustls-pki-types = "1.14.0"
+schemars = "0.8.22"
+seccompiler = "0.5.0"
+semver = "1.0"
+serde = { version = "1", features = ["rc"] }
+serde_ignored = "0.1.14"
+serde_json = "1.0.157"
+serde_path_to_error = "0.1.20"
+serde_with = "3.17"
+serde_yaml = "0.9"
+serial_test = "3.2.0"
+sha1 = "0.10.6"
+scopeguard = "1.2.0"
+sha2 = "0.10"
+shlex = "1.3.0"
+signal-hook = "0.3.18"
+similar = "2.7.0"
+spiffe = { version = "0.18.0", default-features = false, features = ["transport-grpc"] }
+symphonia = { version = "0.6.0", default-features = false, features = [
+    "isomp4",
+    "mkv",
+    "mp3",
+    "ogg",
+    "wav",
+] }
+symphonia-common = "0.6.0"
+# Keep SQLx versions in sync; when bumping, audit the SQLite constructor deny list in clippy.toml.
+sqlx = { version = "=0.9.0", default-features = false, features = [
+    "chrono",
+    "json",
+    "migrate",
+    "runtime-tokio",
+    "tls-rustls",
+    "sqlite-bundled",
+    "time",
+    "uuid",
+] }
+# Derives and migration embedding do not need query macros or a host SQLite driver.
+sqlx-macros = { version = "=0.9.0", default-features = false, features = ["derive", "migrate"] }
+# Preserve the target driver's query-description support without building it on the host.
+sqlx-sqlite = { version = "=0.9.0", default-features = false, features = ["offline"] }
+starlark = { version = "0.14.2", default-features = false }
+string_cache = "0.11"
+strum = "0.27.2"
+strum_macros = "0.28.0"
+supports-color = "3.0.2"
+sys-locale = "0.3.2"
+system-configuration = "0.7"
+tar = { version = "=0.4.45", default-features = false }
+tempfile = "3.23.0"
+test-log = "0.2.19"
+textwrap = "0.16.2"
+thiserror = "2.0.17"
+tikv-jemallocator = "=0.7.0"
+time = "0.3.47"
+tiny_http = "0.12"
+tokio = "1"
+tokio-rustls = "0.26.4"
+tokio-stream = "0.1.18"
+tokio-test = "0.4"
+tokio-tungstenite = { version = "0.28.0", features = [
+    "proxy",
+    "rustls-tls-native-roots",
+] }
+tokio-util = "0.7.18"
+toml = "0.9.5"
+toml_edit = "0.24.0"
+tracing = "0.1.44"
+tracing-appender = "0.2.3"
+tracing-opentelemetry = "0.32.0"
+tracing-subscriber = "0.3.22"
+tracing-test = "0.2.5"
+tonic = { version = "0.14.3", default-features = false, features = ["channel", "codegen"] }
+tonic-prost = "0.14.3"
+tree-sitter = "0.25.10"
+tree-sitter-bash = "0.25"
+tree-sitter-powershell = "=0.26.4"
+ts-rs = "11"
+tungstenite = { version = "0.27.0", features = ["deflate", "proxy"] }
+uds_windows = "1.1.0"
+unicode-bidi = "0.3.18"
+unicode-linebreak = "0.1.5"
+unicode-normalization = "0.1.25"
+unicode-general-category = "1.1"
+unicode-segmentation = "1.12.0"
+unicode-width = "0.2"
+url = "2"
+urlencoding = "2.1"
+uuid = "1"
+v8 = "=152.2.0"
+vt100 = "0.16.2"
+vtparse = "0.6.2"
+walkdir = "2.5.0"
+webbrowser = "1.2.2"
+which = "8"
+whoami = "1.6.1"
+wildmatch = "2.6.1"
+winapi-util = "0.1.11"
+windows-sys = "0.61.2"
+winreg = "0.55.0"
+wl-clipboard-rs = "0.9.3"
+# Keep the zip 2.x feature set. In zip 9, `bzip2-rs` selects the bzip2-sys
+# backend we already build; the default selects libbz2-rs-sys instead.
+zip = { version = "9.9.0", default-features = false, features = [
+    "aes-crypto",
+    "bzip2-rs",
+    "deflate",
+    "deflate64",
+    "lzma",
+    "time",
+    "xz",
+    "zstd",
+] }
+zstd = "0.13"
+
+wiremock = "0.6"
+zeroize = "1.8.2"
+
+[workspace.lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(polyact_bazel)'] }
+
+[workspace.lints.clippy]
+await_holding_invalid_type = "deny"
+await_holding_lock = "deny"
+disallowed_methods = "deny"
+expect_used = "deny"
+identity_op = "deny"
+manual_clamp = "deny"
+manual_filter = "deny"
+manual_find = "deny"
+manual_flatten = "deny"
+manual_map = "deny"
+manual_memcpy = "deny"
+manual_non_exhaustive = "deny"
+manual_ok_or = "deny"
+manual_range_contains = "deny"
+manual_retain = "deny"
+manual_strip = "deny"
+manual_try_fold = "deny"
+manual_unwrap_or = "deny"
+needless_borrow = "deny"
+needless_borrowed_reference = "deny"
+needless_collect = "deny"
+needless_late_init = "deny"
+needless_option_as_deref = "deny"
+needless_question_mark = "deny"
+needless_update = "deny"
+redundant_clone = "deny"
+redundant_closure = "deny"
+redundant_closure_for_method_calls = "deny"
+redundant_static_lifetimes = "deny"
+trivially_copy_pass_by_ref = "deny"
+uninlined_format_args = "deny"
+unnecessary_filter_map = "deny"
+unnecessary_lazy_evaluations = "deny"
+unnecessary_sort_by = "deny"
+unnecessary_to_owned = "deny"
+unwrap_used = "deny"
+
+# cargo-shear cannot see the platform-specific openssl-sys usage, so we
+# silence the false positive here instead of deleting a real dependency.
+[workspace.metadata.cargo-shear]
+ignored = [
+    "icu_provider",
+    "openssl-sys",
+]
+
+[profile.dev]
+# The test profile inherits dev. Keep source locations in ordinary builds;
+# use CARGO_PROFILE_DEV_DEBUG=full (or CARGO_PROFILE_TEST_DEBUG=full) for locals.
+debug = "line-tables-only"
+
+[profile.dev-small]
+inherits = "dev"
+opt-level = 0
+debug = "none"
+strip = "symbols"
+
+[profile.release]
+lto = "thin"
+debug = "line-tables-only"
+split-debuginfo = "off"
+# Keep release binaries symbolicateable until packaging has archived the
+# sidecar symbols and stripped the binaries.
+strip = false
+
+# Balance parallel release code generation against binary size.
+codegen-units = 4
+
+[profile.profiling]
+inherits = "release"
+debug = "full"
+lto = false
+strip = false
+
+[profile.ci-test]
+# Reduce binary size to reduce disk pressure.
+inherits = "test"
+opt-level = 0
+
+[patch.crates-io]
+# Uncomment to debug local changes.
+# ratatui = { path = "../../ratatui" }
+crossterm = { git = "https://github.com/openai-oss-forks/crossterm", rev = "dba8a0c326f197ff20ad2653cbecd736eb8374d0" }
+# SQLx 0.9.0 excludes libsqlite3-sys 0.39. Keep its driver and Core traits on
+# the same reviewed source until a release includes transact-rs/sqlx#4502.
+sqlx-core = { git = "https://github.com/transact-rs/sqlx", rev = "10462fa4414c6c7f1ed1d39bb31678e3b726878c" }
+sqlx-sqlite = { git = "https://github.com/transact-rs/sqlx", rev = "10462fa4414c6c7f1ed1d39bb31678e3b726878c" }
+tokio-tungstenite = { git = "https://github.com/openai-oss-forks/tokio-tungstenite", rev = "7a920470d62138955446b64220c7609e46ad770e" }
+tungstenite = { git = "https://github.com/openai-oss-forks/tungstenite-rs", rev = "e19950ef7828cb311e6d51a6bedcebf0192e055c" }
+v8 = { git = "https://github.com/openai-oss-forks/rusty_v8.git", rev = "90a65f887a0c0f048f3784afbcb320b373c8a2e0" }
+
+# Uncomment to debug local changes.
+# rmcp = { path = "../../rust-sdk/crates/rmcp" }
+
+[patch."ssh://git@github.com/openai-oss-forks/tungstenite-rs.git"]
+tungstenite = { git = "https://github.com/openai-oss-forks/tungstenite-rs", rev = "e19950ef7828cb311e6d51a6bedcebf0192e055c" }

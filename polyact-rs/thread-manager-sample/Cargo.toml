@@ -1,0 +1,19 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+[package]
+name = "polyact-thread-manager-sample"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+anyhow = { workspace = true }
+clap = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+# Keep this sample limited to a single PolyAct workspace dependency.
+# Add new PolyAct surface area to `polyact-core-api` instead of depending on
+# additional `polyact-*` crates here.
+polyact-core-api = { workspace = true }
+tracing = { workspace = true }

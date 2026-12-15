@@ -1,0 +1,25 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+load("//bazel/rules/testing/wine:wine.bzl", "wine_rust_test")
+
+wine_rust_test(
+    name = "smoke-test",
+    timeout = "short",
+    srcs = ["remote_env_windows_test.rs"],
+    crate_name = "remote_env_windows_test",
+    crate_root = "remote_env_windows_test.rs",
+    windows_binaries = {
+        "wine-windows-exec-server": "//polyact-rs/exec-server/testing:exec-server",
+    },
+    deps = [
+        "//polyact-rs/core/tests/common",
+        "//polyact-rs/exec-server",
+        "//polyact-rs/exec-server/testing:wine-exec-server-test-support",
+        "//polyact-rs/features",
+        "//polyact-rs/protocol",
+        "//polyact-rs/utils/path-uri",
+        "@crates//anyhow",
+        "@crates//pretty_assertions",
+        "@crates//serde_json",
+        "@crates//tokio",
+    ],
+)

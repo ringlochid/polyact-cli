@@ -1,0 +1,16 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+load("//:defs.bzl", "polyact_rust_crate")
+
+# Core's context-adapter unit tests compile the same setup function with their Config type.
+exports_files(
+    ["src/sync_reviewer/reviewer_config.rs"],
+    visibility = ["//polyact-rs/core:__pkg__"],
+)
+
+polyact_rust_crate(
+    name = "guardian-v2",
+    crate_name = "polyact_guardian_v2",
+    extra_binaries = ["//polyact-rs/code-mode-host:polyact-code-mode-host"],
+    test_data_extra = glob(["src/**/snapshots/**"]),
+    unit_test_srcs = ["src/async_scorer/conversation_admission_tests.rs"],
+)

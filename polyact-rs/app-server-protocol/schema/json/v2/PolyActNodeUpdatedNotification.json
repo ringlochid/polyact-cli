@@ -1,0 +1,349 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "PolyActActivity": {
+      "description": "Display-only steps. Never infer step boundaries from arbitrary tool output. Tool previews are bounded. The complete journal remains in the node detail.",
+      "oneOf": [
+        {
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "type": {
+              "enum": [
+                "message"
+              ],
+              "title": "MessagePolyActActivityType",
+              "type": "string"
+            }
+          },
+          "required": [
+            "text",
+            "type"
+          ],
+          "title": "MessagePolyActActivity",
+          "type": "object"
+        },
+        {
+          "properties": {
+            "source": {
+              "type": "string"
+            },
+            "text": {
+              "type": "string"
+            },
+            "type": {
+              "enum": [
+                "steer"
+              ],
+              "title": "SteerPolyActActivityType",
+              "type": "string"
+            }
+          },
+          "required": [
+            "source",
+            "text",
+            "type"
+          ],
+          "title": "SteerPolyActActivity",
+          "type": "object"
+        },
+        {
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "type": {
+              "enum": [
+                "action"
+              ],
+              "title": "ActionPolyActActivityType",
+              "type": "string"
+            }
+          },
+          "required": [
+            "text",
+            "type"
+          ],
+          "title": "ActionPolyActActivity",
+          "type": "object"
+        },
+        {
+          "properties": {
+            "status": {
+              "type": "string"
+            },
+            "text": {
+              "type": "string"
+            },
+            "type": {
+              "enum": [
+                "plan"
+              ],
+              "title": "PlanPolyActActivityType",
+              "type": "string"
+            }
+          },
+          "required": [
+            "status",
+            "text",
+            "type"
+          ],
+          "title": "PlanPolyActActivity",
+          "type": "object"
+        },
+        {
+          "properties": {
+            "command": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "input_range": {
+              "description": "Half-open UTF-8 byte ranges into this revision's detail. This keeps long scripts and results on the wire only once.",
+              "items": {
+                "format": "uint32",
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": [
+                "array",
+                "null"
+              ]
+            },
+            "name": {
+              "type": "string"
+            },
+            "output": {
+              "type": "string"
+            },
+            "result_range": {
+              "items": {
+                "format": "uint32",
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": [
+                "array",
+                "null"
+              ]
+            },
+            "success": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "type": {
+              "enum": [
+                "tool"
+              ],
+              "title": "ToolPolyActActivityType",
+              "type": "string"
+            }
+          },
+          "required": [
+            "name",
+            "output",
+            "type"
+          ],
+          "title": "ToolPolyActActivity",
+          "type": "object"
+        }
+      ]
+    },
+    "PolyActNode": {
+      "description": "A display snapshot of one PolyAct node within its owning process. Updates replace the previous snapshot for this ID, independently of turn completion.",
+      "properties": {
+        "activity": {
+          "items": {
+            "$ref": "#/definitions/PolyActActivity"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "answer": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "currentActivity": {
+          "description": "Current model or tool activity while running, without arguments or reasoning.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "detail": {
+          "description": "User-visible tool activity and intermediate replies, without model reasoning.",
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "question": {
+          "type": "string"
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "runningSinceMs": {
+          "description": "Unix start time in milliseconds while running. Completed nodes use timing.",
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "status": {
+          "description": "queued, running, uncommitted, merged, abandoned, cancelled, failed or stopped.",
+          "type": "string"
+        },
+        "thread": {
+          "description": "PolyAct thread label. Scheduler wakes have no thread.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "timing": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/PolyActNodeTiming"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "usage": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/PolyActNodeUsage"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "workspace": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "detail",
+        "id",
+        "question",
+        "status",
+        "title"
+      ],
+      "type": "object"
+    },
+    "PolyActNodeTiming": {
+      "properties": {
+        "completedAtMs": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "startedAtMs": {
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "completedAtMs",
+        "startedAtMs"
+      ],
+      "type": "object"
+    },
+    "PolyActNodeUsage": {
+      "description": "Usage counts for display. The live window belongs to one reader. Totals include all turns and cached input is a subset of input, never added twice.",
+      "properties": {
+        "cachedTokens": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "contextTokens": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "contextWindow": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "inputTokens": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "outputTokens": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "processCachedTokens": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "processTokens": {
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "cachedTokens",
+        "contextTokens",
+        "contextWindow",
+        "inputTokens",
+        "outputTokens",
+        "processCachedTokens",
+        "processTokens"
+      ],
+      "type": "object"
+    }
+  },
+  "description": "One process node changed. Multiple nodes can share the same outer turn.",
+  "properties": {
+    "historyAfter": {
+      "description": "On resume, number of user messages and visible scheduler replies after this node's first appearance. Count from the end so even a partial page can locate the node. Live revisions omit this field.",
+      "format": "uint32",
+      "minimum": 0.0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "node": {
+      "$ref": "#/definitions/PolyActNode"
+    },
+    "threadId": {
+      "description": "The main conversation, not the worker label in `node.thread`.",
+      "type": "string"
+    },
+    "turnId": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "node",
+    "threadId",
+    "turnId"
+  ],
+  "title": "PolyActNodeUpdatedNotification",
+  "type": "object"
+}

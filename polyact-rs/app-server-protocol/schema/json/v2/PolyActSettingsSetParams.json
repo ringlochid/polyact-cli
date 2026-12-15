@@ -1,0 +1,37 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "description": "Select the model for future scheduler wakes or future worker questions.",
+  "properties": {
+    "effort": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "model": {
+      "type": "string"
+    },
+    "role": {
+      "type": "string"
+    },
+    "threadId": {
+      "type": "string"
+    },
+    "window": {
+      "format": "uint64",
+      "minimum": 0.0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "model",
+    "role",
+    "threadId"
+  ],
+  "title": "PolyActSettingsSetParams",
+  "type": "object"
+}

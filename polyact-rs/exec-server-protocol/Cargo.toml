@@ -1,0 +1,32 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+[package]
+name = "polyact-exec-server-protocol"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "polyact_exec_server_protocol"
+path = "src/lib.rs"
+doctest = false
+
+[lints]
+workspace = true
+
+[dependencies]
+base64 = { workspace = true }
+polyact-file-system = { workspace = true }
+polyact-install-context = { workspace = true }
+polyact-network-proxy = { workspace = true }
+polyact-protocol = { workspace = true }
+polyact-shell-command = { workspace = true }
+polyact-skills = { workspace = true }
+polyact-utils-path-uri = { workspace = true }
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true, features = ["arbitrary_precision", "raw_value"] }
+
+[target.'cfg(windows)'.dependencies]
+polyact-mxc-sandbox = { workspace = true }
+
+[dev-dependencies]
+pretty_assertions = { workspace = true }

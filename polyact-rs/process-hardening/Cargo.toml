@@ -1,0 +1,20 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+[package]
+name = "polyact-process-hardening"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "polyact_process_hardening"
+path = "src/lib.rs"
+doctest = false
+
+[lints]
+workspace = true
+
+[dependencies]
+libc = { workspace = true }
+
+[dev-dependencies]
+pretty_assertions = { workspace = true }

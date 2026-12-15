@@ -1,0 +1,210 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+# deps
+# Node.js dependencies
+node_modules
+.pnpm-store
+.pnpm-debug.log
+
+# Keep pnpm-lock.yaml
+!pnpm-lock.yaml
+
+# build
+dist/
+bazel-*
+user.bazelrc
+build/
+out/
+storybook-static/
+
+# ignore Nix derivation results
+result
+
+# editor
+.vscode/
+.idea/
+.history/
+.zed/
+*.swp
+*~
+
+# cli tools
+CLAUDE.md
+.claude/
+AGENTS.override.md
+
+# caches
+.cache/
+.turbo/
+.parcel-cache/
+.eslintcache
+.nyc_output/
+.jest/
+*.tsbuildinfo
+
+# logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# env
+.env*
+!.env.example
+.venv/
+
+# package
+*.tgz
+
+# ci
+.vercel/
+.netlify/
+/.tmp/sdk-ci/
+/upstream-rusty-v8/
+
+# patches
+apply_patch/
+
+# coverage
+coverage/
+
+# personal files
+personal/
+
+# os
+.DS_Store
+Thumbs.db
+Icon?
+.Spotlight-V100/
+
+# Unwanted package managers
+.yarn/
+yarn.lock
+
+# release
+package.json-e
+session.ts-e
+CHANGELOG.ignore.md
+
+# nix related
+.direnv
+.envrc
+
+# Python bytecode files
+__pycache__/
+*.pyc
+
+# Restored local build inputs. Commit only annotated sources.
+/.github/dotslash-config.json
+/.github/dotslash-provisioned-config.json
+/.github/scripts/fixtures/polyact-0.167.0-alpha.2-assets.txt
+/MODULE.bazel.lock
+/polyact-rs/app-server-protocol/schema/json/ApplyPatchApprovalParams.json
+/polyact-rs/app-server-protocol/schema/json/ChatgptAuthTokensRefreshParams.json
+/polyact-rs/app-server-protocol/schema/json/ClientRequest.json
+/polyact-rs/app-server-protocol/schema/json/ExecCommandApprovalParams.json
+/polyact-rs/app-server-protocol/schema/json/FileChangeRequestApprovalParams.json
+/polyact-rs/app-server-protocol/schema/json/FuzzyFileSearchResponse.json
+/polyact-rs/app-server-protocol/schema/json/FuzzyFileSearchSessionUpdatedNotification.json
+/polyact-rs/app-server-protocol/schema/json/McpServerElicitationRequestParams.json
+/polyact-rs/app-server-protocol/schema/json/ServerNotification.json
+/polyact-rs/app-server-protocol/schema/json/ServerRequest.json
+/polyact-rs/app-server-protocol/schema/json/polyact_app_server_protocol.schemas.json
+/polyact-rs/app-server-protocol/schema/json/polyact_app_server_protocol.v2.schemas.json
+/polyact-rs/app-server-protocol/schema/json/v1/InitializeResponse.json
+/polyact-rs/app-server-protocol/schema/json/v2/AccountUpdatedNotification.json
+/polyact-rs/app-server-protocol/schema/json/v2/ConfigReadResponse.json
+/polyact-rs/app-server-protocol/schema/json/v2/ConfigRequirementsReadResponse.json
+/polyact-rs/app-server-protocol/schema/json/v2/ConfigWriteResponse.json
+/polyact-rs/app-server-protocol/schema/json/v2/ErrorNotification.json
+/polyact-rs/app-server-protocol/schema/json/v2/GetAccountRateLimitsResponse.json
+/polyact-rs/app-server-protocol/schema/json/v2/GetAccountResponse.json
+/polyact-rs/app-server-protocol/schema/json/v2/ItemCompletedNotification.json
+/polyact-rs/app-server-protocol/schema/json/v2/ItemStartedNotification.json
+/polyact-rs/app-server-protocol/schema/json/v2/LoginAccountParams.json
+/polyact-rs/app-server-protocol/schema/json/v2/PluginInstalledResponse.json
+/polyact-rs/app-server-protocol/schema/json/v2/PluginListResponse.json
+/polyact-rs/app-server-protocol/schema/json/v2/PluginReadResponse.json
+/polyact-rs/app-server-protocol/schema/json/v2/PluginShareListResponse.json
+/polyact-rs/app-server-protocol/schema/json/v2/ReviewStartResponse.json
+/polyact-rs/app-server-protocol/schema/json/v2/ThreadApproveGuardianDeniedActionParams.json
+/polyact-rs/app-server-protocol/schema/json/v2/ThreadForkParams.json
+/polyact-rs/app-server-protocol/schema/json/v2/ThreadForkResponse.json
+/polyact-rs/app-server-protocol/schema/json/v2/ThreadItemsListResponse.json
+/polyact-rs/app-server-protocol/schema/json/v2/ThreadListResponse.json
+/polyact-rs/app-server-protocol/schema/json/v2/ThreadMetadataUpdateResponse.json
+/polyact-rs/app-server-protocol/schema/json/v2/ThreadReadResponse.json
+/polyact-rs/app-server-protocol/schema/json/v2/ThreadResumeResponse.json
+/polyact-rs/app-server-protocol/schema/json/v2/ThreadRevertResponse.json
+/polyact-rs/app-server-protocol/schema/json/v2/ThreadSearchPartialNotification.json
+/polyact-rs/app-server-protocol/schema/json/v2/ThreadSettingsUpdatedNotification.json
+/polyact-rs/app-server-protocol/schema/json/v2/ThreadStartResponse.json
+/polyact-rs/app-server-protocol/schema/json/v2/ThreadStartedNotification.json
+/polyact-rs/app-server-protocol/schema/json/v2/ThreadTurnsListResponse.json
+/polyact-rs/app-server-protocol/schema/json/v2/ThreadUnarchiveResponse.json
+/polyact-rs/app-server-protocol/schema/json/v2/TurnCompletedNotification.json
+/polyact-rs/app-server-protocol/schema/json/v2/TurnStartParams.json
+/polyact-rs/app-server-protocol/schema/json/v2/TurnStartResponse.json
+/polyact-rs/app-server-protocol/schema/json/v2/TurnStartedNotification.json
+/polyact-rs/app-server-protocol/schema/precomputed/app-server-exports-experimental.json.zst
+/polyact-rs/app-server-protocol/schema/precomputed/app-server-exports-stable.json.zst
+/polyact-rs/app-server-protocol/schema/typescript/ApplyPatchApprovalParams.ts
+/polyact-rs/app-server-protocol/schema/typescript/ClientRequest.ts
+/polyact-rs/app-server-protocol/schema/typescript/CollaborationMode.ts
+/polyact-rs/app-server-protocol/schema/typescript/ExecCommandApprovalParams.ts
+/polyact-rs/app-server-protocol/schema/typescript/FuzzyFileSearchResult.ts
+/polyact-rs/app-server-protocol/schema/typescript/InitializeResponse.ts
+/polyact-rs/app-server-protocol/schema/typescript/LegacyAppPathString.ts
+/polyact-rs/app-server-protocol/schema/typescript/PathUri.ts
+/polyact-rs/app-server-protocol/schema/typescript/PolyActResponseHandoffMode.ts
+/polyact-rs/app-server-protocol/schema/typescript/ServerNotification.ts
+/polyact-rs/app-server-protocol/schema/typescript/ServerNotificationEnvelope.ts
+/polyact-rs/app-server-protocol/schema/typescript/ThreadId.ts
+/polyact-rs/app-server-protocol/schema/typescript/WebSearchItem.ts
+/polyact-rs/app-server-protocol/schema/typescript/index.ts
+/polyact-rs/app-server-protocol/schema/typescript/v2/Account.ts
+/polyact-rs/app-server-protocol/schema/typescript/v2/ChatgptAuthTokensRefreshParams.ts
+/polyact-rs/app-server-protocol/schema/typescript/v2/ConfigLayerSource.ts
+/polyact-rs/app-server-protocol/schema/typescript/v2/ConfigRequirements.ts
+/polyact-rs/app-server-protocol/schema/typescript/v2/FileChangeRequestApprovalParams.ts
+/polyact-rs/app-server-protocol/schema/typescript/v2/GetAccountRateLimitsResponse.ts
+/polyact-rs/app-server-protocol/schema/typescript/v2/LoginAccountParams.ts
+/polyact-rs/app-server-protocol/schema/typescript/v2/LoginAppBrand.ts
+/polyact-rs/app-server-protocol/schema/typescript/v2/McpServerElicitationRequestParams.ts
+/polyact-rs/app-server-protocol/schema/typescript/v2/PolyActErrorInfo.ts
+/polyact-rs/app-server-protocol/schema/typescript/v2/RateLimitResetType.ts
+/polyact-rs/app-server-protocol/schema/typescript/v2/Thread.ts
+/polyact-rs/app-server-protocol/schema/typescript/v2/ThreadApproveGuardianDeniedActionParams.ts
+/polyact-rs/app-server-protocol/schema/typescript/v2/ThreadForkParams.ts
+/polyact-rs/app-server-protocol/schema/typescript/v2/ThreadTurnsListTurn.ts
+/polyact-rs/app-server-protocol/schema/typescript/v2/Turn.ts
+/polyact-rs/app-server-protocol/schema/typescript/v2/TurnError.ts
+/polyact-rs/app-server-protocol/schema/typescript/v2/index.ts
+/polyact-rs/config/src/thread_config/proto/polyact.thread_config.v1.rs
+/polyact-rs/core/config.schema.json
+/polyact-rs/core/gpt-5.1-codex-max_prompt.md
+/polyact-rs/core/gpt-5.2-codex_prompt.md
+/polyact-rs/core/gpt_5_codex_prompt.md
+/polyact-rs/hooks/schema/generated/interrupt.command.input.schema.json
+/polyact-rs/hooks/schema/generated/permission-request.command.input.schema.json
+/polyact-rs/hooks/schema/generated/post-compact.command.input.schema.json
+/polyact-rs/hooks/schema/generated/post-tool-use.command.input.schema.json
+/polyact-rs/hooks/schema/generated/pre-compact.command.input.schema.json
+/polyact-rs/hooks/schema/generated/pre-tool-use.command.input.schema.json
+/polyact-rs/hooks/schema/generated/stop.command.input.schema.json
+/polyact-rs/hooks/schema/generated/subagent-start.command.input.schema.json
+/polyact-rs/hooks/schema/generated/subagent-stop.command.input.schema.json
+/polyact-rs/hooks/schema/generated/user-prompt-submit.command.input.schema.json
+/polyact-rs/memories/write/templates/memories/consolidation.md
+/polyact-rs/message-board-mcp/plugin/.mcp.json
+/polyact-rs/models-manager/models.json
+/polyact-rs/plugin-archive-verification/testdata/plugin_archive_signing_v1.json
+/polyact-rs/prompts/templates/realtime/backend_prompt.md
+/polyact-rs/protocol/src/prompts/base_instructions/default.md
+/polyact-rs/shell-command/src/command_safety/fixtures/powershell_lowering.json
+/polyact-rs/skills/src/assets/samples/create-statusline/references/statusline.d.ts
+/polyact-rs/tui/assets/inline_visualization/visualize.css
+/polyact-rs/tui/assets/inline_visualization/visualize.html
+/polyact-rs/tui/tests/fixtures/oss-story.jsonl
+/scripts/mcp_conformance/regression-baseline-v1.json
+/scripts/mcp_conformance/review-regression-baseline-v1.json
+/sdk/python/src/openai_polyact/generated/v2_all.py

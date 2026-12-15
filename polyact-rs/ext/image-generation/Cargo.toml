@@ -1,0 +1,43 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+[package]
+edition.workspace = true
+license.workspace = true
+name = "polyact-image-generation-extension"
+version.workspace = true
+
+[lib]
+name = "polyact_image_generation_extension"
+path = "src/lib.rs"
+doctest = false
+
+[lints]
+workspace = true
+
+[dependencies]
+base64 = { workspace = true }
+polyact-api = { workspace = true }
+polyact-attachment-store = { workspace = true }
+polyact-config = { workspace = true }
+polyact-exec-server = { workspace = true }
+polyact-extension-api = { workspace = true }
+polyact-extension-items = { workspace = true }
+polyact-http-client = { workspace = true }
+polyact-login = { workspace = true }
+polyact-model-provider = { workspace = true }
+polyact-protocol = { workspace = true }
+polyact-tools = { workspace = true }
+polyact-utils-absolute-path = { workspace = true }
+polyact-utils-image = { workspace = true }
+polyact-utils-path-uri = { workspace = true }
+http = { workspace = true }
+schemars = { workspace = true }
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+tracing = { workspace = true }
+
+[dev-dependencies]
+image = { workspace = true, features = ["png"] }
+pretty_assertions = { workspace = true }
+tempfile = { workspace = true }
+tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }

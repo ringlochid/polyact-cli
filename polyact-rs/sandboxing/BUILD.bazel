@@ -1,0 +1,14 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+load("//:defs.bzl", "polyact_rust_crate")
+
+polyact_rust_crate(
+    name = "sandboxing",
+    compile_data = [
+        "src/seatbelt_read_only_platform_defaults.sbpl",
+        "src/seatbelt_base_policy.sbpl",
+        "src/seatbelt_network_policy.sbpl",
+        "src/seatbelt_preferences_policy.sbpl",
+    ],
+    crate_name = "polyact_sandboxing",
+    test_tags = ["no-sandbox"],
+)

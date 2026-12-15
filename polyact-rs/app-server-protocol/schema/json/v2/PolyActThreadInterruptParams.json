@@ -1,0 +1,24 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "description": "Interrupt only the named worker's current node. The node ID is mandatory so a late request cannot interrupt the worker's next assignment.",
+  "properties": {
+    "nodeId": {
+      "type": "string"
+    },
+    "threadId": {
+      "description": "The main conversation which owns the process.",
+      "type": "string"
+    },
+    "worker": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "nodeId",
+    "threadId",
+    "worker"
+  ],
+  "title": "PolyActThreadInterruptParams",
+  "type": "object"
+}

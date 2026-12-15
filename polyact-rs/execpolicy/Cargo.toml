@@ -1,0 +1,36 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+[package]
+name = "polyact-execpolicy"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "PolyAct exec policy: prefix-based Starlark rules for command decisions."
+
+[lib]
+name = "polyact_execpolicy"
+path = "src/lib.rs"
+doctest = false
+
+[[bin]]
+name = "polyact-execpolicy"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+anyhow = { workspace = true }
+clap = { workspace = true, features = ["derive"] }
+polyact-execpolicy-rules = { workspace = true }
+polyact-utils-absolute-path = { workspace = true }
+multimap = { workspace = true }
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+shlex = { workspace = true }
+starlark = { workspace = true }
+tempfile = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true, features = ["fs", "io-util", "macros", "rt"] }
+
+[dev-dependencies]
+pretty_assertions = { workspace = true }

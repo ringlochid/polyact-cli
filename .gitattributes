@@ -1,0 +1,10 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+polyact-rs/app-server-protocol/schema/** linguist-generated
+polyact-rs/hooks/schema/generated/** linguist-generated
+polyact-rs/skills/src/assets/samples/create-statusline/references/statusline.d.ts linguist-generated
+third_party/voice/sources.json text eol=lf
+patches/v8_array_sort_elements_kind.patch text eol=lf
+scripts/install/install.sh text eol=lf
+
+# Preserve the original bytes for integrity verification.
+source-inputs/*.source -text

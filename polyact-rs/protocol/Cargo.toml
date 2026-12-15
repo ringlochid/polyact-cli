@@ -1,0 +1,75 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+[package]
+edition.workspace = true
+license.workspace = true
+name = "polyact-protocol"
+version.workspace = true
+
+[lib]
+name = "polyact_protocol"
+path = "src/lib.rs"
+doctest = false
+
+[lints]
+workspace = true
+
+[dependencies]
+chardetng = { workspace = true }
+chrono = { workspace = true, features = ["serde"] }
+polyact-async-utils = { workspace = true }
+polyact-execpolicy-rules = { workspace = true }
+polyact-extension-items = { workspace = true }
+polyact-http-client = { workspace = true }
+polyact-network-policy-types = { workspace = true }
+polyact-utils-absolute-path = { workspace = true }
+polyact-utils-cached-str = { workspace = true }
+polyact-utils-image = { workspace = true }
+polyact-utils-model-facing-id = { workspace = true }
+polyact-utils-path-uri = { workspace = true }
+polyact-utils-redacted-string = { workspace = true }
+polyact-utils-string = { workspace = true }
+derive_more = { workspace = true, features = ["debug"] }
+encoding_rs = { workspace = true }
+gix-url = { workspace = true }
+globset = { workspace = true }
+http = { workspace = true }
+icu_decimal = { workspace = true }
+icu_locale_core = { workspace = true }
+icu_provider = { workspace = true, features = ["sync"] }
+quick-xml = { workspace = true, features = ["serialize"] }
+schemars = { workspace = true }
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+serde_with = { workspace = true, features = ["macros", "base64"] }
+strum = { workspace = true }
+strum_macros = { workspace = true }
+sys-locale = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+ts-rs = { workspace = true, features = [
+    "uuid-impl",
+    "serde-json-impl",
+    "no-serde-warnings",
+] }
+uuid = { workspace = true, features = ["serde", "v7", "v4"] }
+wildmatch = { workspace = true }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+landlock = { workspace = true }
+seccompiler = { workspace = true }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+libc = { workspace = true }
+
+[dev-dependencies]
+anyhow = { workspace = true }
+pretty_assertions = { workspace = true }
+tempfile = { workspace = true }
+tokio = { workspace = true, features = ["test-util"] }
+
+[package.metadata.cargo-shear]
+# Required because:
+# `icu_provider`: contains a required `sync` feature for `icu_decimal`
+# `strum`: is referenced by generated `EnumIter` derive implementations
+ignored = ["icu_provider", "strum"]

@@ -1,0 +1,11 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+load("//:defs.bzl", "polyact_rust_crate")
+
+polyact_rust_crate(
+    name = "common",
+    crate_name = "core_test_support",
+    crate_srcs = glob([
+        "*.rs",
+        "context_snapshot/*.rs",
+    ]),
+)

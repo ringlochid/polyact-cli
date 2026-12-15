@@ -1,0 +1,11 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+load("//:defs.bzl", "polyact_rust_crate")
+
+polyact_rust_crate(
+    name = "code-mode-runtime",
+    compile_data = [
+        "src/runtime/content.js",
+        "src/runtime/settled.js",
+    ],
+    crate_name = "polyact_code_mode_runtime",
+)

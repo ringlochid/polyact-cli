@@ -1,0 +1,6 @@
+---
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+source: tui/src/resume_picker.rs
+expression: "render_dense_row_snapshot(false,\nSome(PathBuf::from(\"/Users/felipe.coury/code/polyact.fcoury-session-picker/polyact-rs\")),\n100,)"
+---
+› 15m ago     Propose session picker redesign with enough title text to exercise truncation

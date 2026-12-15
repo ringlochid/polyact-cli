@@ -1,0 +1,20 @@
+Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+Build input: .github/dotslash-provisioned-config.json
+Encoding: utf-8
+
+{
+  "outputs": {
+    "polyact-provisioned": {
+      "platforms": {
+        "macos-aarch64": {
+          "regex": "^polyact-provisioned-package-aarch64-apple-darwin\\.tar\\.gz$",
+          "path": "bin/polyact"
+        },
+        "macos-x86_64": {
+          "regex": "^polyact-provisioned-package-x86_64-apple-darwin\\.tar\\.gz$",
+          "path": "bin/polyact"
+        }
+      }
+    }
+  }
+}

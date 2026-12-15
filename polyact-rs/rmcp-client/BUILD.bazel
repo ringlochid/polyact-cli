@@ -1,0 +1,14 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+load("//:defs.bzl", "polyact_rust_crate")
+
+polyact_rust_crate(
+    name = "rmcp-client",
+    crate_name = "polyact_rmcp_client",
+    extra_binaries = [
+        "//polyact-rs/cli:polyact",
+    ],
+    linux_python_tests = [
+        "rmcp-client-stdio_descriptor_boundary-test",
+        "rmcp-client-stdio_stderr_cleanup-test",
+    ],
+)

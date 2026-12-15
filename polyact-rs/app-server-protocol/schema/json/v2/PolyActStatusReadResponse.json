@@ -1,0 +1,106 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "PolyActRoleSettings": {
+      "description": "Settings selected for the next node in this role.",
+      "properties": {
+        "effort": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "model": {
+          "type": "string"
+        },
+        "window": {
+          "format": "uint64",
+          "minimum": 0.0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "model",
+        "window"
+      ],
+      "type": "object"
+    },
+    "PolyActThreadUsage": {
+      "properties": {
+        "cachedTokens": {
+          "format": "uint64",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "contextTokens": {
+          "description": "Last reported context and its admitted limit. Zero means not yet reported.",
+          "format": "uint64",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "contextWindow": {
+          "format": "uint64",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "inputTokens": {
+          "description": "Cumulative across this worker's questions. Input already includes cache hits.",
+          "format": "uint64",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "outputTokens": {
+          "format": "uint64",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "thread": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "cachedTokens",
+        "contextTokens",
+        "contextWindow",
+        "inputTokens",
+        "outputTokens",
+        "thread"
+      ],
+      "type": "object"
+    }
+  },
+  "properties": {
+    "cachedTokens": {
+      "format": "uint64",
+      "minimum": 0.0,
+      "type": "integer"
+    },
+    "scheduler": {
+      "$ref": "#/definitions/PolyActRoleSettings"
+    },
+    "threads": {
+      "items": {
+        "$ref": "#/definitions/PolyActThreadUsage"
+      },
+      "type": "array"
+    },
+    "totalTokens": {
+      "description": "All scheduler and worker input and output, including cached input once.",
+      "format": "uint64",
+      "minimum": 0.0,
+      "type": "integer"
+    },
+    "worker": {
+      "$ref": "#/definitions/PolyActRoleSettings"
+    }
+  },
+  "required": [
+    "cachedTokens",
+    "scheduler",
+    "threads",
+    "totalTokens",
+    "worker"
+  ],
+  "title": "PolyActStatusReadResponse",
+  "type": "object"
+}

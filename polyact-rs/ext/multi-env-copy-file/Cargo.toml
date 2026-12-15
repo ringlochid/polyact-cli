@@ -1,0 +1,37 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+[package]
+edition.workspace = true
+license.workspace = true
+name = "polyact-multi-env-copy-file"
+version.workspace = true
+
+[lib]
+test = false
+doctest = false
+
+[lints]
+workspace = true
+
+[dependencies]
+polyact-extension-api = { workspace = true }
+polyact-tools = { workspace = true }
+polyact-utils-path-uri = { workspace = true }
+futures = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[dev-dependencies]
+anyhow = { workspace = true }
+polyact-config = { workspace = true }
+polyact-core = { workspace = true }
+polyact-exec-server = { workspace = true }
+polyact-features = { workspace = true }
+polyact-models-manager = { workspace = true }
+polyact-protocol = { workspace = true }
+polyact-utils-absolute-path = { workspace = true }
+core_test_support = { workspace = true }
+insta = { workspace = true, features = ["json", "filters"] }
+pretty_assertions = { workspace = true }
+tempfile = { workspace = true }
+test-case = "3.3.1"
+tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }

@@ -1,0 +1,9 @@
+---
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+source: tui/src/chatwidget/tests/security_setup_tests.rs
+expression: rendered
+---
+› Ask PolyAct to do anything
+
+  test-model-a default · /tmp/project
+  ? for shortcuts

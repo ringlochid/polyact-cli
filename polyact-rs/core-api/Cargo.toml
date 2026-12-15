@@ -1,0 +1,35 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+[package]
+edition.workspace = true
+license.workspace = true
+name = "polyact-core-api"
+version.workspace = true
+
+[lib]
+doctest = false
+name = "polyact_core_api"
+path = "src/lib.rs"
+test = false
+
+[lints]
+workspace = true
+
+[dependencies]
+polyact-app-server-protocol = { workspace = true }
+polyact-arg0 = { workspace = true }
+polyact-analytics = { workspace = true }
+polyact-config = { workspace = true }
+polyact-core = { workspace = true }
+polyact-extension-api = { workspace = true }
+polyact-home = { workspace = true }
+polyact-history = { workspace = true }
+polyact-image-generation-extension = { workspace = true }
+polyact-exec-server = { workspace = true }
+polyact-features = { workspace = true }
+polyact-login = { workspace = true }
+polyact-model-provider = { workspace = true }
+polyact-model-provider-info = { workspace = true }
+polyact-models-manager = { workspace = true }
+polyact-protocol = { workspace = true }
+polyact-state = { workspace = true }
+polyact-utils-absolute-path = { workspace = true }

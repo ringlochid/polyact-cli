@@ -1,0 +1,26 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+[package]
+name = "polyact-agent-message-board-host"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+test = false
+doctest = false
+
+[lints]
+workspace = true
+
+[dependencies]
+chrono = { workspace = true }
+polyact-agent-message-board-client = { workspace = true }
+polyact-agent-message-board-extension = { workspace = true }
+polyact-core = { workspace = true }
+polyact-extension-api = { workspace = true }
+polyact-features = { workspace = true }
+polyact-message-board = { workspace = true }
+polyact-protocol = { workspace = true }
+polyact-state = { workspace = true }
+polyact-thread-store = { workspace = true }
+futures = { workspace = true }

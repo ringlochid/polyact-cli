@@ -1,0 +1,53 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+[package]
+edition.workspace = true
+license.workspace = true
+name = "polyact-guardian-v3"
+version.workspace = true
+
+[lib]
+doctest = false
+
+[lints]
+workspace = true
+
+[dependencies]
+anyhow = { workspace = true }
+polyact-analytics = { workspace = true }
+polyact-api = { workspace = true }
+polyact-context-fragments = { workspace = true }
+polyact-core = { workspace = true }
+polyact-extension-api = { workspace = true }
+polyact-features = { workspace = true }
+polyact-guardian-context = { workspace = true }
+polyact-guardian-reviewer = { workspace = true }
+polyact-history = { workspace = true }
+polyact-http-client = { workspace = true }
+polyact-login = { workspace = true }
+polyact-message-board = { workspace = true }
+polyact-model-provider = { workspace = true }
+polyact-protocol = { workspace = true }
+polyact-state = { workspace = true }
+polyact-thread-store = { workspace = true }
+polyact-tools = { workspace = true }
+polyact-utils-string = { workspace = true }
+polyact-websocket-client = { workspace = true }
+http = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true, features = ["raw_value"] }
+sha2 = { workspace = true }
+tokio = { workspace = true, features = ["time"] }
+tokio-util = { workspace = true }
+tracing = { workspace = true }
+uuid = { workspace = true }
+
+[dev-dependencies]
+chrono = { workspace = true }
+polyact-attachment-store = { workspace = true }
+core_test_support = { workspace = true }
+futures = { workspace = true }
+insta = { workspace = true }
+pretty_assertions = { workspace = true }
+tempfile = { workspace = true }
+test-case = "3.3.1"
+tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }

@@ -1,0 +1,27 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+[package]
+edition.workspace = true
+license.workspace = true
+name = "polyact-plugin"
+version.workspace = true
+
+[lib]
+doctest = false
+name = "polyact_plugin"
+path = "src/lib.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+polyact-config = { workspace = true }
+polyact-core-plugin-common = { workspace = true }
+polyact-protocol = { workspace = true }
+polyact-utils-absolute-path = { workspace = true }
+polyact-utils-path-uri = { workspace = true }
+polyact-utils-plugins = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+pretty_assertions = { workspace = true }

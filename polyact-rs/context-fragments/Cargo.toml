@@ -1,0 +1,23 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+[package]
+edition.workspace = true
+license.workspace = true
+name = "polyact-context-fragments"
+version.workspace = true
+
+[lib]
+name = "polyact_context_fragments"
+path = "src/lib.rs"
+doctest = false
+
+[lints]
+workspace = true
+
+[dependencies]
+polyact-protocol = { workspace = true }
+polyact-utils-string = { workspace = true }
+serde_json = { workspace = true }
+
+[dev-dependencies]
+polyact-protocol-test-support = { workspace = true }
+pretty_assertions = { workspace = true }

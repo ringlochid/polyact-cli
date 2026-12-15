@@ -1,0 +1,12 @@
+---
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+source: tui/src/inline_visualization_tests.rs
+expression: text
+---
+• Fenced:
+
+  ::polyact-inline-vis{file="chart.html"}
+
+  Indented:
+
+      ::polyact-inline-vis{file="chart.html"}

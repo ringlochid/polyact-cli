@@ -1,0 +1,26 @@
+---
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+source: tui/src/bottom_pane/chat_composer/sparkle_tests.rs
+expression: "snapshots.join(\"\\n\\n\")"
+---
+40 columns, cursor Some((2, 1))
+                            ⠈     ⢀
+›⠁Ask PolyAct to do anything         ⠈
+       ⢀            ⠠     ⠄         ⠠
+  ? for shortcuts    100% context left
+first input:
+
+› x
+
+                     100% context left
+
+80 columns, cursor Some((2, 1))
+                            ⠈     ⢀     ⠁                 ⠂
+›⠁Ask PolyAct to do anything         ⠈      ⠁
+       ⢀            ⠠     ⠄         ⠠          ⢀    ⠠     ⡀
+  ? for shortcuts                                            100% context left
+first input:
+
+› x
+
+                                                             100% context left

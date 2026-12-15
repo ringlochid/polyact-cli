@@ -1,0 +1,52 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+[package]
+edition.workspace = true
+license.workspace = true
+name = "polyact-skills-extension"
+version.workspace = true
+
+[lib]
+name = "polyact_skills_extension"
+path = "src/lib.rs"
+doctest = false
+
+[lints]
+workspace = true
+
+[dependencies]
+blake3 = { workspace = true }
+polyact-analytics = { workspace = true }
+polyact-config = { workspace = true }
+polyact-exec-server = { workspace = true }
+polyact-extension-api = { workspace = true }
+polyact-mcp = { workspace = true }
+polyact-otel = { workspace = true }
+polyact-protocol = { workspace = true }
+polyact-skills = { workspace = true }
+polyact-tools = { workspace = true }
+polyact-utils-absolute-path = { workspace = true }
+polyact-utils-path-uri = { workspace = true }
+polyact-utils-plugins = { workspace = true }
+polyact-utils-string = { workspace = true }
+dirs = { workspace = true }
+futures = { workspace = true }
+schemars = { workspace = true }
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+tokio = { workspace = true, features = ["rt", "sync", "time"] }
+toml = { workspace = true }
+tracing = { workspace = true }
+
+[dev-dependencies]
+assert_matches = { workspace = true }
+polyact-attachment-store = { workspace = true }
+polyact-core-plugin-common = { workspace = true }
+polyact-models-manager = { workspace = true }
+polyact-protocol-test-support = { workspace = true }
+polyact-utils-cargo-bin = { workspace = true }
+dunce = { workspace = true }
+insta = { workspace = true }
+pretty_assertions = { workspace = true }
+tempfile = { workspace = true }
+tokio = { workspace = true, features = ["macros", "rt-multi-thread", "test-util"] }
+tracing-subscriber = { workspace = true }

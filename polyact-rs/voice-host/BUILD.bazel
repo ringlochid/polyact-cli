@@ -1,0 +1,14 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+load("//:defs.bzl", "polyact_rust_crate")
+
+polyact_rust_crate(
+    name = "voice-host",
+    binaries_with_build_commit = ["polyact-voice-host"],
+    binary_unit_test_windows_runtime = select({
+        "@llvm//constraints/windows/abi:msvc": "//third_party/voice:native_runtime",
+        "//conditions:default": None,
+    }),
+    crate_name = "polyact_voice_host",
+    crate_srcs = [],
+    unit_test_args = ["--test-threads=1"],
+)

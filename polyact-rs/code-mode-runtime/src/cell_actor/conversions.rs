@@ -1,0 +1,11 @@
+// Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+use polyact_code_mode_protocol::CodeModeToolKind;
+
+use crate::session_runtime::ToolKind as CellToolKind;
+
+pub(super) fn cell_tool_kind(kind: CodeModeToolKind) -> CellToolKind {
+    match kind {
+        CodeModeToolKind::Function => CellToolKind::Function,
+        CodeModeToolKind::Freeform => CellToolKind::Freeform,
+    }
+}

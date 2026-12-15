@@ -1,0 +1,83 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+[package]
+name = "polyact-app-server-transport"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "polyact_app_server_transport"
+path = "src/lib.rs"
+doctest = false
+
+[lints]
+workspace = true
+
+[dependencies]
+polyact-app-server-remote-client = { workspace = true }
+polyact-http-client = { workspace = true }
+polyact-websocket-client = { workspace = true }
+axum = { workspace = true, default-features = false, features = [
+    "http1",
+    "json",
+    "tokio",
+    "ws",
+] }
+base64 = { workspace = true }
+polyact-api = { workspace = true }
+polyact-app-server-protocol = { workspace = true }
+polyact-features = { workspace = true }
+polyact-login = { workspace = true }
+polyact-model-provider = { workspace = true }
+polyact-protocol = { workspace = true }
+polyact-runtime-agent-instance = { workspace = true }
+polyact-state = { workspace = true }
+polyact-uds = { workspace = true }
+polyact-utils-absolute-path = { workspace = true }
+polyact-utils-home-dir = { workspace = true }
+polyact-utils-path = { workspace = true }
+polyact-utils-rustls-provider = { workspace = true }
+polyact-websocket-auth = { workspace = true }
+futures = { workspace = true }
+gethostname = { workspace = true }
+httpdate = { workspace = true }
+owo-colors = { workspace = true, features = ["supports-colors"] }
+rand = { workspace = true }
+serde = { workspace = true, features = ["derive"] }
+# Preserve large numbers in JSON-RPC payloads and daemon recovery snapshots.
+serde_json = { workspace = true, features = ["arbitrary_precision"] }
+sha2 = { workspace = true }
+time = { workspace = true }
+tokio = { workspace = true, features = [
+    "io-std",
+    "macros",
+    "process",
+    "rt-multi-thread",
+] }
+tokio-tungstenite = { workspace = true }
+tokio-util = { workspace = true }
+tracing = { workspace = true, features = ["log"] }
+url = { workspace = true }
+uuid = { workspace = true, features = ["serde", "v7"] }
+
+[target.'cfg(unix)'.dependencies]
+libc = { workspace = true }
+signal-hook = { workspace = true }
+
+# Build OpenSSL from source for standalone musl builds.
+[target.x86_64-unknown-linux-musl.dependencies]
+openssl-sys = { workspace = true, features = ["vendored"] }
+
+[target.aarch64-unknown-linux-musl.dependencies]
+openssl-sys = { workspace = true, features = ["vendored"] }
+
+[dev-dependencies]
+anyhow = { workspace = true }
+core_test_support = { workspace = true }
+wiremock = { workspace = true }
+chrono = { workspace = true }
+polyact-config = { workspace = true }
+polyact-core = { workspace = true }
+pretty_assertions = { workspace = true }
+tempfile = { workspace = true }
+tokio = { workspace = true, features = ["test-util"] }

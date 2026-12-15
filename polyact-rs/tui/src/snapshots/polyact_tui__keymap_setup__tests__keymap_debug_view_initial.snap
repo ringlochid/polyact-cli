@@ -1,0 +1,10 @@
+---
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+source: tui/src/keymap_setup.rs
+expression: "render_debug(&view, 80)"
+---
+Keypress Inspector
+Press any key to see what PolyAct receives. Esc is inspected; Ctrl+C closes.
+Tip: PolyAct can only inspect keys your terminal sends.
+
+Waiting for a keypress...

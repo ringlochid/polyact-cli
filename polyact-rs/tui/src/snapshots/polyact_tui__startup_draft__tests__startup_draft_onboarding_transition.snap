@@ -1,0 +1,16 @@
+---
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+source: tui/src/startup_draft_tests.rs
+expression: frames
+---
+before onboarding: hidden (0x0 viewport)
+---
+after onboarding:
+
+  >_ PolyAct (v<VERSION>)
+     loading
+
+
+› Ask PolyAct to do anything
+
+  ? for shortcuts

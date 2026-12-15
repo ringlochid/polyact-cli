@@ -1,0 +1,18 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+[package]
+name = "polyact-turn-milestones"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[lib]
+doctest = false
+
+[dependencies]
+polyact-protocol = { workspace = true }
+
+[dev-dependencies]
+pretty_assertions.workspace = true

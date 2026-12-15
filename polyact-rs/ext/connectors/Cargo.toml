@@ -1,0 +1,25 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+[package]
+edition.workspace = true
+license.workspace = true
+name = "polyact-connectors-extension"
+version.workspace = true
+
+[lib]
+name = "polyact_connectors_extension"
+path = "src/lib.rs"
+doctest = false
+test = false
+
+[lints]
+workspace = true
+
+[dependencies]
+polyact-connectors = { workspace = true }
+polyact-core-plugins = { workspace = true }
+polyact-file-system = { workspace = true }
+polyact-plugin = { workspace = true }
+polyact-utils-path-uri = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }

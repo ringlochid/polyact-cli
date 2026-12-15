@@ -1,0 +1,76 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+[package]
+edition.workspace = true
+license.workspace = true
+name = "polyact-core-plugins"
+version.workspace = true
+
+[lib]
+doctest = false
+name = "polyact_core_plugins"
+path = "src/lib.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+polyact-utils-process = { workspace = true }
+anyhow = { workspace = true }
+chrono = { workspace = true }
+polyact-analytics = { workspace = true }
+polyact-api = { workspace = true }
+polyact-app-server-protocol = { workspace = true }
+polyact-config = { workspace = true }
+polyact-connectors = { workspace = true }
+polyact-core-plugin-common = { workspace = true }
+polyact-exec-server = { workspace = true }
+polyact-features = { workspace = true }
+polyact-git-utils = { workspace = true }
+polyact-hooks = { workspace = true }
+polyact-http-client = { workspace = true }
+polyact-login = { workspace = true }
+polyact-mcp = { workspace = true }
+polyact-model-provider = { workspace = true }
+polyact-otel = { workspace = true }
+polyact-plugin = { workspace = true }
+polyact-plugin-archive-verification = { workspace = true }
+polyact-protocol = { workspace = true }
+polyact-runtime-agent-instance = { workspace = true }
+polyact-shell-command = { workspace = true }
+polyact-skills = { workspace = true }
+polyact-tools = { workspace = true }
+polyact-utils-absolute-path = { workspace = true }
+polyact-utils-path = { workspace = true }
+polyact-utils-path-uri = { workspace = true }
+polyact-utils-plugins = { workspace = true }
+dirs = { workspace = true }
+flate2 = { workspace = true }
+futures = { workspace = true }
+http = { workspace = true }
+regex = { workspace = true }
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+serde_with = { workspace = true }
+serde_yaml = { workspace = true }
+sha2 = { workspace = true }
+tar = { workspace = true }
+tempfile = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true, features = ["fs", "macros", "rt", "time"] }
+toml = { workspace = true }
+tracing = { workspace = true }
+url = { workspace = true }
+uuid = { workspace = true, features = ["v4"] }
+zip = { workspace = true }
+
+[dev-dependencies]
+base64 = { workspace = true }
+polyact-exec-server-test-support = { workspace = true }
+polyact-utils-cargo-bin = { workspace = true }
+libc = { workspace = true }
+pretty_assertions = { workspace = true }
+tempfile = { workspace = true }
+tokio = { workspace = true, features = ["test-util"] }
+tracing-subscriber = { workspace = true }
+tracing-test = { workspace = true, features = ["no-env-filter"] }
+wiremock = { workspace = true }

@@ -1,0 +1,52 @@
+---
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+source: tui/src/bottom_pane/voice_strip_tests.rs
+expression: "layouts.join(\"\\n\\n\")"
+---
+'f8', muted=false, width=80:
+ voice ● listening                                      f8 mute     /voice stop
+   mic ▆▅▄▃▂▁  polyact ▁▃▄▅▆█
+
+'f8', muted=false, width=22:
+ voice    /voice stop
+   mic ▃▂▁  polyact ▅▆█
+
+'f8', muted=true, width=80:
+ voice ◌ muted                                          f8 unmute   /voice stop
+   mic ▁▁▁▁▁▁  polyact ▁▃▄▅▆█
+
+'f8', muted=true, width=22:
+ voice    /voice stop
+   mic ▁▁▁  polyact ▅▆█
+
+'ctrl-x m', muted=false, width=80:
+ voice ● listening                                    ⌃x m mute     /voice stop
+   mic ▆▅▄▃▂▁  polyact ▁▃▄▅▆█
+
+'ctrl-x m', muted=false, width=22:
+ voice    /voice stop
+   mic ▃▂▁  polyact ▅▆█
+
+'ctrl-x m', muted=true, width=80:
+ voice ◌ muted                                        ⌃x m unmute   /voice stop
+   mic ▁▁▁▁▁▁  polyact ▁▃▄▅▆█
+
+'ctrl-x m', muted=true, width=22:
+ voice    /voice stop
+   mic ▁▁▁  polyact ▅▆█
+
+[], muted=false, width=80:
+ voice ● listening                                    /voice mute   /voice stop
+   mic ▆▅▄▃▂▁  polyact ▁▃▄▅▆█
+
+[], muted=false, width=22:
+ voice    /voice stop
+   mic ▃▂▁  polyact ▅▆█
+
+[], muted=true, width=80:
+ voice ◌ muted                                        /voice mute   /voice stop
+   mic ▁▁▁▁▁▁  polyact ▁▃▄▅▆█
+
+[], muted=true, width=22:
+ voice    /voice stop
+   mic ▁▁▁  polyact ▅▆█

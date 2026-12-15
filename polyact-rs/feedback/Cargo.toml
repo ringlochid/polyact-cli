@@ -1,0 +1,39 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+[package]
+name = "polyact-feedback"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+anyhow = { workspace = true }
+bytes = { workspace = true }
+polyact-http-client = { workspace = true }
+polyact-login = { workspace = true }
+polyact-protocol = { workspace = true }
+polyact-rollout = { workspace = true }
+polyact-state = { workspace = true }
+flate2 = { workspace = true }
+http = { workspace = true }
+httpdate = { workspace = true }
+mime_guess = { workspace = true }
+sentry = { version = "0.46", default-features = false }
+serde_json = { workspace = true }
+tar = { workspace = true }
+tempfile = { workspace = true }
+tokio = { workspace = true, features = ["time"] }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+zip = { workspace = true }
+
+[dev-dependencies]
+log = { workspace = true }
+pretty_assertions = { workspace = true }
+tokio = { workspace = true, features = ["macros", "rt"] }
+wiremock = { workspace = true }
+
+[lib]
+doctest = false

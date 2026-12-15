@@ -1,0 +1,12 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+load("//:defs.bzl", "polyact_rust_crate")
+
+polyact_rust_crate(
+    name = "exec",
+    crate_name = "polyact_exec",
+    integration_compile_data_extra = ["tests/fixtures/apply_patch_freeform_final.txt"],
+    test_shard_counts = {
+        "exec-all-test": 8,
+    },
+    test_tags = ["no-sandbox"],
+)

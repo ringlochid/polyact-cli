@@ -1,0 +1,11 @@
+---
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+source: tui/src/bottom_pane/chat_composer/footer_state_tests.rs
+expression: output
+---
+
+› Ask PolyAct
+
+  MODEL STATUS
+  Find: needle
+  Copied selection to clipboard

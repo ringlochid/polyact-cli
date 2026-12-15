@@ -1,0 +1,12 @@
+---
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+source: tui/src/chatwidget/tests/exec_flow.rs
+expression: combined
+---
+$ cargo test -p polyact-core
+
+• Waited for background terminal · cargo test -p polyact-core
+
+• Streaming response.
+
+  Worked for [duration] • [completion time]

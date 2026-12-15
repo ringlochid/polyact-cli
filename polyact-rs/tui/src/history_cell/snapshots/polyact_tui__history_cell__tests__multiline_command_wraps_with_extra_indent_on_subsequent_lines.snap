@@ -1,0 +1,9 @@
+---
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+source: tui/src/history_cell.rs
+expression: rendered
+---
+• Ran set -o pipefail
+  │ cargo test -p polyact-tui
+  │ --quiet
+  └ (no output)

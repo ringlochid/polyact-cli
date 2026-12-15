@@ -1,0 +1,13 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+load("//:defs.bzl", "polyact_rust_crate")
+
+exports_files(
+    ["templates/permissions/approval_policy/on_request_rule_request_permission.md"],
+    visibility = ["//polyact-rs/core:__pkg__"],
+)
+
+polyact_rust_crate(
+    name = "prompts",
+    compile_data = glob(["templates/**"]),
+    crate_name = "polyact_prompts",
+)

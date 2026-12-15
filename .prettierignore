@@ -1,0 +1,13 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+/polyact-cli/dist
+/polyact-cli/node_modules
+pnpm-lock.yaml
+
+prompt.md
+*_prompt.md
+*_instructions.md
+
+/polyact-rs/skills/src/assets/samples/create-statusline/references/statusline.d.ts
+
+# Preserve the upstream font documentation and license.
+/polyact-rs/tui/tools/ui_tree/vendor/

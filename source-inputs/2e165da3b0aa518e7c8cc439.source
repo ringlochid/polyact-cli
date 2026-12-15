@@ -1,0 +1,140 @@
+Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+Build input: .github/dotslash-config.json
+Encoding: utf-8
+
+{
+  "outputs": {
+    "polyact": {
+      "platforms": {
+        "macos-aarch64": {
+          "regex": "^polyact-package-aarch64-apple-darwin\\.tar\\.zst$",
+          "path": "bin/polyact"
+        },
+        "macos-x86_64": {
+          "regex": "^polyact-package-x86_64-apple-darwin\\.tar\\.zst$",
+          "path": "bin/polyact"
+        },
+        "linux-x86_64": {
+          "regex": "^polyact-package-x86_64-unknown-linux-musl\\.tar\\.zst$",
+          "path": "bin/polyact"
+        },
+        "linux-aarch64": {
+          "regex": "^polyact-package-aarch64-unknown-linux-musl\\.tar\\.zst$",
+          "path": "bin/polyact"
+        },
+        "windows-x86_64": {
+          "regex": "^polyact-package-x86_64-pc-windows-msvc\\.tar\\.zst$",
+          "path": "bin/polyact.exe"
+        },
+        "windows-aarch64": {
+          "regex": "^polyact-package-aarch64-pc-windows-msvc\\.tar\\.zst$",
+          "path": "bin/polyact.exe"
+        }
+      }
+    },
+    "polyact-app-server": {
+      "platforms": {
+        "macos-aarch64": {
+          "regex": "^polyact-app-server-package-aarch64-apple-darwin\\.tar\\.zst$",
+          "path": "bin/polyact-app-server"
+        },
+        "macos-x86_64": {
+          "regex": "^polyact-app-server-package-x86_64-apple-darwin\\.tar\\.zst$",
+          "path": "bin/polyact-app-server"
+        },
+        "linux-x86_64": {
+          "regex": "^polyact-app-server-package-x86_64-unknown-linux-musl\\.tar\\.zst$",
+          "path": "bin/polyact-app-server"
+        },
+        "linux-aarch64": {
+          "regex": "^polyact-app-server-package-aarch64-unknown-linux-musl\\.tar\\.zst$",
+          "path": "bin/polyact-app-server"
+        },
+        "windows-x86_64": {
+          "regex": "^polyact-app-server-package-x86_64-pc-windows-msvc\\.tar\\.zst$",
+          "path": "bin/polyact-app-server.exe"
+        },
+        "windows-aarch64": {
+          "regex": "^polyact-app-server-package-aarch64-pc-windows-msvc\\.tar\\.zst$",
+          "path": "bin/polyact-app-server.exe"
+        }
+      }
+    },
+    "polyact-responses-api-proxy": {
+      "platforms": {
+        "macos-aarch64": {
+          "regex": "^polyact-responses-api-proxy-aarch64-apple-darwin\\.zst$",
+          "path": "polyact-responses-api-proxy"
+        },
+        "macos-x86_64": {
+          "regex": "^polyact-responses-api-proxy-x86_64-apple-darwin\\.zst$",
+          "path": "polyact-responses-api-proxy"
+        },
+        "linux-x86_64": {
+          "regex": "^polyact-responses-api-proxy-x86_64-unknown-linux-musl\\.zst$",
+          "path": "polyact-responses-api-proxy"
+        },
+        "linux-aarch64": {
+          "regex": "^polyact-responses-api-proxy-aarch64-unknown-linux-musl\\.zst$",
+          "path": "polyact-responses-api-proxy"
+        },
+        "windows-x86_64": {
+          "regex": "^polyact-responses-api-proxy-x86_64-pc-windows-msvc\\.exe\\.zst$",
+          "path": "polyact-responses-api-proxy.exe"
+        },
+        "windows-aarch64": {
+          "regex": "^polyact-responses-api-proxy-aarch64-pc-windows-msvc\\.exe\\.zst$",
+          "path": "polyact-responses-api-proxy.exe"
+        }
+      }
+    },
+    "bwrap": {
+      "platforms": {
+        "linux-x86_64": {
+          "regex": "^bwrap-x86_64-unknown-linux-musl\\.zst$",
+          "path": "bwrap"
+        },
+        "linux-aarch64": {
+          "regex": "^bwrap-aarch64-unknown-linux-musl\\.zst$",
+          "path": "bwrap"
+        }
+      }
+    },
+    "polyact-command-runner": {
+      "platforms": {
+        "windows-x86_64": {
+          "regex": "^polyact-command-runner-x86_64-pc-windows-msvc\\.exe\\.zst$",
+          "path": "polyact-command-runner.exe"
+        },
+        "windows-aarch64": {
+          "regex": "^polyact-command-runner-aarch64-pc-windows-msvc\\.exe\\.zst$",
+          "path": "polyact-command-runner.exe"
+        }
+      }
+    },
+    "polyact-windows-sandbox-setup": {
+      "platforms": {
+        "windows-x86_64": {
+          "regex": "^polyact-windows-sandbox-setup-x86_64-pc-windows-msvc\\.exe\\.zst$",
+          "path": "polyact-windows-sandbox-setup.exe"
+        },
+        "windows-aarch64": {
+          "regex": "^polyact-windows-sandbox-setup-aarch64-pc-windows-msvc\\.exe\\.zst$",
+          "path": "polyact-windows-sandbox-setup.exe"
+        }
+      }
+    },
+    "polyact-windows-sandbox-service": {
+      "platforms": {
+        "windows-x86_64": {
+          "regex": "^polyact-windows-sandbox-service-x86_64-pc-windows-msvc\\.exe\\.zst$",
+          "path": "polyact-windows-sandbox-service.exe"
+        },
+        "windows-aarch64": {
+          "regex": "^polyact-windows-sandbox-service-aarch64-pc-windows-msvc\\.exe\\.zst$",
+          "path": "polyact-windows-sandbox-service.exe"
+        }
+      }
+    }
+  }
+}

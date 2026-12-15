@@ -1,0 +1,11 @@
+---
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+source: tui/src/bottom_pane/feedback_view.rs
+expression: rendered
+---
+• Feedback uploaded. You can share this in #polyact-feedback:
+
+  http://go/codex-feedback-internal
+
+  Sentry Feedback ID: thread-2
+  Sentry URL: https://go/codex-feedback/thread-2

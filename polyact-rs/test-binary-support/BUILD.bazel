@@ -1,0 +1,8 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+load("//:defs.bzl", "polyact_rust_crate")
+
+polyact_rust_crate(
+    name = "test-binary-support",
+    crate_name = "polyact_test_binary_support",
+    crate_srcs = ["lib.rs"],
+)

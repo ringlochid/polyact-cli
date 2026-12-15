@@ -1,0 +1,18 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+load("//:defs.bzl", "polyact_rust_crate")
+
+polyact_rust_crate(
+    name = "multi-env-copy-file",
+    crate_name = "polyact_multi_env_copy_file",
+    extra_binaries = [
+        "//polyact-rs/bwrap:bwrap",
+        "//polyact-rs/code-mode-host:polyact-code-mode-host",
+        "//polyact-rs/linux-sandbox:polyact-linux-sandbox",
+        "//polyact-rs/cli:polyact",
+        "//polyact-rs/windows-sandbox-rs:polyact-command-runner",
+        "//polyact-rs/windows-sandbox-rs:polyact-windows-managed-deny-probe",
+        "//polyact-rs/windows-sandbox-rs:polyact-windows-sandbox-setup",
+    ],
+    run_tests_with_wine_exec = True,
+    test_tags = ["no-sandbox"],
+)

@@ -1,0 +1,47 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+[package]
+edition.workspace = true
+license.workspace = true
+name = "polyact-thread-store"
+version.workspace = true
+
+[lib]
+name = "polyact_thread_store"
+path = "src/lib.rs"
+doctest = false
+
+[lints]
+workspace = true
+
+[dependencies]
+caseless = { workspace = true }
+chrono = { workspace = true, features = ["serde"] }
+polyact-app-server-protocol = { workspace = true }
+polyact-extension-items = { workspace = true }
+polyact-git-utils = { workspace = true }
+polyact-install-context = { workspace = true }
+polyact-otel = { workspace = true }
+polyact-protocol = { workspace = true }
+polyact-rollout = { workspace = true }
+polyact-state = { workspace = true }
+polyact-utils-absolute-path = { workspace = true }
+polyact-utils-path = { workspace = true }
+polyact-utils-path-uri = { workspace = true }
+futures = { workspace = true }
+pulldown-cmark = { workspace = true }
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+sqlx = { workspace = true }
+sqlx-macros = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+zstd = { workspace = true }
+
+[dev-dependencies]
+polyact-thread-context-ids-test-support = { workspace = true }
+polyact-utils-absolute-path = { workspace = true }
+pretty_assertions = { workspace = true }
+tempfile = { workspace = true }
+tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }
+uuid = { workspace = true }

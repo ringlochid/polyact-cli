@@ -1,0 +1,10 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+[project]
+name = "polyact-scripts"
+version = "0.0.0"
+requires-python = ">=3.10"
+dependencies = ["ruff>=0.15.8"]
+
+[tool.uv]
+exclude-newer = "7 days"
+index-strategy = "first-index"

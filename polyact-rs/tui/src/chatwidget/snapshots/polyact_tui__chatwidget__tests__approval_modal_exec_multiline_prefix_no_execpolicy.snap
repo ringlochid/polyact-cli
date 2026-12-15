@@ -1,0 +1,18 @@
+---
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+source: tui/src/chatwidget/tests/exec_flow.rs
+expression: contents
+---
+
+
+  Would you like to run the following command?
+
+  $ python - <<'PY'
+  print('hello')
+  PY
+
+
+› 1. Yes, proceed (y)                                                                               
+  2. No, and tell PolyAct what to do differently (esc)
+
+  Press enter to confirm or esc to cancel

@@ -1,0 +1,44 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+[package]
+name = "polyact-external-agent-migration"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+doctest = false
+name = "polyact_external_agent_migration"
+path = "src/lib.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+chrono = { workspace = true }
+polyact-analytics = { workspace = true }
+polyact-config = { workspace = true }
+polyact-core = { workspace = true }
+polyact-core-plugins = { workspace = true }
+polyact-hooks = { workspace = true }
+polyact-login = { workspace = true }
+polyact-memories-write = { workspace = true }
+polyact-otel = { workspace = true }
+polyact-plugin = { workspace = true }
+polyact-protocol = { workspace = true }
+polyact-rollout = { workspace = true }
+polyact-thread-store = { workspace = true }
+polyact-utils-output-truncation = { workspace = true }
+linkify = { workspace = true }
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+serde_yaml = { workspace = true }
+sha2 = { workspace = true }
+toml = { workspace = true }
+tokio = { workspace = true, features = ["rt", "sync"] }
+tracing = { workspace = true }
+
+[dev-dependencies]
+polyact-app-server-protocol = { workspace = true }
+pretty_assertions = { workspace = true }
+tempfile = { workspace = true }
+tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }

@@ -1,0 +1,40 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+[package]
+edition.workspace = true
+license.workspace = true
+name = "polyact-history-notes-extension"
+version.workspace = true
+
+[lib]
+name = "polyact_history_notes_extension"
+path = "src/lib.rs"
+doctest = false
+
+[lints]
+workspace = true
+
+[dependencies]
+polyact-analytics = { workspace = true }
+polyact-client = { workspace = true }
+polyact-core = { workspace = true }
+polyact-extension-api = { workspace = true }
+polyact-http-client = { workspace = true }
+polyact-login = { workspace = true }
+polyact-model-provider = { workspace = true }
+polyact-protocol = { workspace = true }
+polyact-tools = { workspace = true }
+polyact-utils-output-truncation = { workspace = true }
+http = { workspace = true }
+schemars = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[dev-dependencies]
+polyact-config = { workspace = true }
+polyact-model-provider-info = { workspace = true }
+core_test_support = { workspace = true }
+insta = { workspace = true }
+pretty_assertions = { workspace = true }
+tempfile = { workspace = true }
+tokio = { workspace = true, features = ["macros", "rt"] }
+wiremock = { workspace = true }

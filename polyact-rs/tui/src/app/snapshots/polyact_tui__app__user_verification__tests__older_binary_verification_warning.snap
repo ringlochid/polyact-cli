@@ -1,0 +1,7 @@
+---
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+source: tui/src/app/user_verification_tests.rs
+assertion_line: 275
+expression: rendered
+---
+⚠ The local PolyAct binary could not complete user verification.

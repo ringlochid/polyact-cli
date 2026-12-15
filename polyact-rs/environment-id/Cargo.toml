@@ -1,0 +1,24 @@
+# Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.
+[package]
+name = "polyact-environment-id"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+doctest = false
+
+[lints]
+workspace = true
+
+[dependencies]
+polyact-utils-model-facing-id.workspace = true
+
+[dev-dependencies]
+anyhow.workspace = true
+polyact-protocol.workspace = true
+polyact-state.workspace = true
+polyact-utils-absolute-path.workspace = true
+pretty_assertions.workspace = true
+tempfile.workspace = true
+tokio = { workspace = true, features = ["macros", "rt"] }
