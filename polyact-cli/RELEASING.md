@@ -2,7 +2,7 @@
 
 Before building or testing from source, run `python prepare_source.py` once at the repository root with Python 3.11+. See [source preparation](../UPSTREAM.md#source-preparation).
 
-The paths below illustrate the older npm release. For a new release, use a fresh version directory
+The paths below illustrate the rc.2 release. For a new release, use a fresh version directory
 and matching native builds. Regenerate dependency notices from the builds
 and review [the additional notices](../NOTICE.addendum.txt) before distribution.
 
@@ -13,9 +13,9 @@ and their trusted SHA256SUMS in the version directory. Keep the inputs and the
 separate source archive out of the registry upload.
 
 ```sh
-python polyact-cli/scripts/build_registry.py dist/0.177.5-rc.1
-python polyact-cli/tests/registry_smoke.py dist/0.177.5-rc.1/npm
-python polyact-cli/scripts/publish_registry.py dist/0.177.5-rc.1/npm
+python polyact-cli/scripts/build_registry.py dist/0.177.5-rc.2
+python polyact-cli/tests/registry_smoke.py dist/0.177.5-rc.2/npm
+python polyact-cli/scripts/publish_registry.py dist/0.177.5-rc.2/npm
 ```
 
 The smoke test uses a loopback registry and fresh home, prefix and npm cache.
@@ -42,7 +42,7 @@ For a local release using a short-lived npm granular token, run this in an
 interactive terminal at the repository root. This command publishes publicly.
 
 ```powershell
-python -B polyact-cli/scripts/publish_registry.py dist/0.177.5-rc.1/npm --publish-with-token
+python -B polyact-cli/scripts/publish_registry.py dist/0.177.5-rc.2/npm --publish-with-token
 ```
 
 Enter the token at the hidden prompt. Use a token scoped to @polyact with

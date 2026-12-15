@@ -10,8 +10,8 @@
   <a href="README.md">English</a> ·
   <a href="docs/zh-CN/getting-started.md">快速上手</a> ·
   <a href="docs/zh-CN/README.md">文档</a> ·
-  <a href="https://ringlochid.github.io/polyact-experiment/polyact_stepper.html">交互回放</a> ·
-  <a href="https://ringlochid.github.io/polyact-experiment/blog/">博客</a> ·
+  <a href="https://ringlochid.github.io/polyact-research/polyact_stepper.html">交互回放</a> ·
+  <a href="https://ringlochid.github.io/polyact-research/blog/">博客</a> ·
   <a href="https://doi.org/10.5281/zenodo.25140842">论文</a>
 </p>
 
@@ -31,12 +31,12 @@ npm install -g @polyact/cli
 
 [npm 包](https://www.npmjs.com/package/@polyact/cli)包含原生 CLI、ripgrep 和 Pi 模型桥接程序。
 需要 Node.js 22.19+ 和 npm，支持 **Windows x64** 和 **Linux x64**（glibc 2.39+、OpenSSL 3）。
-当前为候选版 `0.177.5-rc.1`。沙箱要求、离线安装和升级方法见[安装指南](docs/zh-CN/getting-started.md)。
+当前为候选版 `0.177.5-rc.2`。沙箱要求、离线安装和升级方法见[安装指南](docs/zh-CN/getting-started.md)。
 
 从源码构建或测试前，请在仓库根目录用 Python 3.11+ 运行一次 `python prepare_source.py`。详见[源码准备说明](UPSTREAM.md#source-preparation)。
 
-当前源码已增加 squash 合并后的工作树回收和 MCP 响应大小限制。
-已发布的 npm 候选版尚未包含这些改动，详见[版本差异](UPSTREAM.md#changes-since-the-npm-candidate)。
+rc.2 增加 squash 合并后的工作树回收、MCP 响应大小限制和运行时 Ctrl+C 确认。
+安装后可用 `pa --version` 确认是否已更新，详见[版本差异](UPSTREAM.md#changes-since-the-npm-candidate)。
 
 安装后进入你信任的项目目录。使用 ChatGPT 时，在终端执行以下命令。
 
@@ -103,7 +103,7 @@ pa
 
 [查看实验方法、模型、置信区间与局限](docs/zh-CN/research.md) · [论文引用](docs/zh-CN/research.md#论文与引用)
 
-[实验代码](https://github.com/ringlochid/polyact-experiment) · [数据集](https://huggingface.co/datasets/ringlochid/polyact-runs) · [HF Space](https://huggingface.co/spaces/ringlochid/polyact)
+[实验代码](https://github.com/ringlochid/polyact-research) · [数据集](https://huggingface.co/datasets/ringlochid/polyact-run-metrics) · [HF Space](https://huggingface.co/spaces/ringlochid/polyact)
 
 ## 文档导航
 

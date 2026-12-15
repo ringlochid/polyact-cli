@@ -19,7 +19,7 @@ pa --version
 pa pi list google
 ```
 
-`pa` 和 `polyact` 都能启动应用。若要复现本文示例，可运行 `npm install -g @polyact/cli@0.177.5-rc.1` 固定到这个候选版。PowerShell 限制执行脚本时，可改用 `npm.cmd` 和 `pa.cmd`。如果曾经安装过其他版本，先[检查实际运行的命令](troubleshooting.md#启动和配置)。
+`pa` 和 `polyact` 都能启动应用。若要复现本文示例，可运行 `npm install -g @polyact/cli@0.177.5-rc.2` 固定到这个候选版。PowerShell 限制执行脚本时，可改用 `npm.cmd` 和 `pa.cmd`。如果曾经安装过其他版本，先[检查实际运行的命令](troubleshooting.md#启动和配置)。
 
 **下一步** — [使用 ChatGPT 或 OpenAI API 密钥登录](#原生登录)，也可[选用其他服务商](#使用-pi-模型)。登录后[试试只读任务](#连着问两个问题)。
 

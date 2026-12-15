@@ -12,8 +12,8 @@
   <a href="README.zh-CN.md">简体中文</a> ·
   <a href="docs/en/getting-started.md">Quickstart</a> ·
   <a href="docs/en/README.md">Docs</a> ·
-  <a href="https://ringlochid.github.io/polyact-experiment/polyact_stepper.html">Replay</a> ·
-  <a href="https://ringlochid.github.io/polyact-experiment/blog/">Blog</a> ·
+  <a href="https://ringlochid.github.io/polyact-research/polyact_stepper.html">Replay</a> ·
+  <a href="https://ringlochid.github.io/polyact-research/blog/">Blog</a> ·
   <a href="https://doi.org/10.5281/zenodo.25140842">Paper</a>
 </p>
 
@@ -35,14 +35,14 @@ npm install -g @polyact/cli
 The [npm package](https://www.npmjs.com/package/@polyact/cli) includes the native
 CLI, ripgrep and the Pi model bridge. Use Node.js 22.19+ and npm on **Windows x64**
 or **Linux x64** with glibc 2.39+ and OpenSSL 3. This release is a candidate
-(`0.177.5-rc.1`). See the [installation guide](docs/en/getting-started.md)
+(`0.177.5-rc.2`). See the [installation guide](docs/en/getting-started.md)
 for sandbox requirements, offline packages and updates.
 
 Before building or testing from source, run `python prepare_source.py` once at the repository root with Python 3.11+. See [source preparation](UPSTREAM.md#source-preparation).
 
-The [development changes](UPSTREAM.md#changes-since-the-npm-candidate)
-include squash-aware worktree cleanup and additional MCP response limits.
-The published npm candidate predates those changes.
+The [rc.2 changes](UPSTREAM.md#changes-since-the-npm-candidate)
+include squash-aware cleanup, MCP response limits and confirmation for Ctrl+C during a running process.
+Check `pa --version` after installing. Versions before rc.2 predate these changes.
 
 After installing, open a trusted project directory. Run these commands to sign in with ChatGPT and start a session.
 
@@ -123,7 +123,7 @@ followed all three every time.
 
 [Methods, models, confidence intervals and limitations](docs/en/research.md) · [Paper citation](docs/en/research.md#paper-and-sources)
 
-[Experiment code](https://github.com/ringlochid/polyact-experiment) · [Dataset](https://huggingface.co/datasets/ringlochid/polyact-runs) · [HF Space](https://huggingface.co/spaces/ringlochid/polyact)
+[Experiment code](https://github.com/ringlochid/polyact-research) · [Dataset](https://huggingface.co/datasets/ringlochid/polyact-run-metrics) · [HF Space](https://huggingface.co/spaces/ringlochid/polyact)
 
 ## Documentation
 

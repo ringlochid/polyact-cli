@@ -37,7 +37,7 @@ Use `git worktree list` to locate a separate checkout and `git status --short` i
 
 ### After a squash merge
 
-**Development builds only.** The npm release `0.177.5-rc.1` can leave the checkout in place after a squash. In the newer source build the scheduler checks idle worktrees belonging to the current process. Commit the squash first. If every path changed by the worker matches the committed result, PolyAct can reclaim the clean checkout. It keeps the original commits on a local `polyact-archive/…` branch. Pending work, local edits, ignored files and unfinished Git operations block removal.
+**From rc.2.** The npm release `0.177.5-rc.1` can leave the checkout in place after a squash. In the newer source build the scheduler checks idle worktrees belonging to the current process. Commit the squash first. If every path changed by the worker matches the committed result, PolyAct can reclaim the clean checkout. It keeps the original commits on a local `polyact-archive/…` branch. Pending work, local edits, ignored files and unfinished Git operations block removal.
 
 If you edited the result during integration, review the worker's entire change and the final commit. Only after confirming that all intended work was incorporated, you can record that decision locally from the shared repository. Replace the placeholders with the worker branch name (without `refs/heads/`), its full reviewed commit ID and the full integration commit ID.
 
@@ -66,7 +66,7 @@ Use `/goal` to check progress, `/goal edit` to revise the objective, `/goal paus
 | I want to… | Action in P mode |
 | --- | --- |
 | Interrupt one running question | In that thread's detail view, use Esc when **Stop this node** is shown. |
-| Interrupt the process | Press Esc in the main conversation. This also pauses the active goal. |
+| Interrupt the process | Press Esc or Ctrl+C (rc.2+) in the main conversation. Choose **Interrupt all work** and confirm to pause the goal and stop the process. |
 | Stop all background terminals | Check `/ps`, then use `/stop`. This affects every thread. |
 | Discard a completed result | Use `/abandon #3 The fixture used the wrong version`. The reason stays in the log and that thread closes to new questions. **File edits remain.** |
 

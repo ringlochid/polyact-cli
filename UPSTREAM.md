@@ -21,17 +21,17 @@ Some generators compare files byte for byte. Some formats reject comments. 114 i
 
 The published npm release `0.177.5-rc.1` predates this snapshot.
 
-The development tree uses `0.177.5-rc.1.dev.1`. Its changes include the
+This candidate uses `0.177.5-rc.2`. In a running process, Ctrl+C and Esc open the same confirmation menu. Changes also include the
 [worktree cleanup checks](docs/en/usage.md#after-a-squash-merge), local
 branch archives after squash merges, and response limits for legacy MCP
 HTTP clients. Standard JSON responses are limited to 16 MiB and diagnostics
 to 64 KiB where the protocol has no configured limit. This standalone snapshot excludes private Git history.
 
-Development builds pin [rmcp and rmcp-macros 3.9.0](https://github.com/modelcontextprotocol/rust-sdk/tree/5596a8a0bba2a1ec5519cc855cdadf23e4dcecdc),
+Release candidate builds pin [rmcp and rmcp-macros 3.9.0](https://github.com/modelcontextprotocol/rust-sdk/tree/5596a8a0bba2a1ec5519cc855cdadf23e4dcecdc),
 [aws-config 1.8.18](https://crates.io/crates/aws-config/1.8.18) and
 [aws-smithy-json 0.62.7](https://crates.io/crates/aws-smithy-json/0.62.7).
 See [Cargo.lock](polyact-rs/Cargo.lock) for the resolved dependency graph.
-The source notices refer to this development tree.
+The source notices refer to this candidate.
 
 ## Redistribution materials
 
@@ -39,4 +39,4 @@ The source notices refer to this development tree.
 - [Additional notices](NOTICE.addendum.txt) identify sources for native dependencies and include further MIT attributions. Distribute these notices alongside the release files.
 - The optional Pi model bridge uses [Pi](https://github.com/earendil-works/pi). See its [notices](polyact-cli/pi/NOTICE), [pinned dependency graph](polyact-cli/pi/package-lock.json) and the licence files included with bundled modules.
 - Native packages include their own assembled NOTICE and the ripgrep binary from the [release manifest](scripts/polyact_package/rg). Linux packages include `bwrap-source.zip` with the bubblewrap sources, wrapper and rebuild instructions.
-- The study uses a [separate pi research implementation](https://github.com/ringlochid/polyact-experiment). Its experiments measure that implementation. The CLI in this repository uses Rust and the Codex codebase.
+- The study uses a [separate pi research implementation](https://github.com/ringlochid/polyact-research). Its experiments measure that implementation. The CLI in this repository uses Rust and the Codex codebase.
