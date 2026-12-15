@@ -11,7 +11,7 @@ the steps behind an answer when they need them.
 The experiments below used the **pi research prototype**. The current Rust CLI
 implements the same idea on a different base. Its performance can differ.
 
-[Interactive replay](https://ringlochid.github.io/polyact-experiment/polyact_stepper.html) · [HF Space](https://huggingface.co/spaces/ringlochid/polyact) · [Blog](https://ringlochid.github.io/polyact-experiment/blog/)
+[Interactive replay](https://ringlochid.github.io/polyact-research/polyact_stepper.html) · [HF Space](https://huggingface.co/spaces/ringlochid/polyact) · [Blog](https://ringlochid.github.io/polyact-research/blog/)
 
 ## What was compared?
 
@@ -125,8 +125,8 @@ that more follow-up questions improve long tasks.
 
 Yunan Zhang (2026). [*PolyAct: Organising Many Agent Loops Around a Shared Log*](https://doi.org/10.5281/zenodo.25140842). Zenodo preprint.
 
-To reproduce the results, record the revision of the [research implementation](https://github.com/ringlochid/polyact-experiment)
-and the [dataset](https://huggingface.co/datasets/ringlochid/polyact-runs) version you use.
+To reproduce the results, record the revision of the [research implementation](https://github.com/ringlochid/polyact-research)
+and the [dataset](https://huggingface.co/datasets/ringlochid/polyact-run-metrics) version you use.
 The [walkthrough](#replay-a-change-of-requirements) and [results](#what-changed-across-benchmarks)
 use Figures 5 and 3 from the paper. The dataset provides structured metrics and call timing. For Terminal-Bench-Science
 it provides condition-level aggregates only. Full session transcripts are excluded.

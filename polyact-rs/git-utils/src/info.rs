@@ -885,7 +885,7 @@ mod tests {
     #[test]
     fn canonicalize_git_remote_url_normalizes_github_variants() {
         for remote in [
-            "git@github.com:OpenAI/PolyAct.git",
+            "git@github.com:OpenAI/Codex.git",
             "ssh://git@github.com/openai/codex.git",
             "ssh://git@github.com:22/OpenAI/Codex.git",
             "https://github.com/openai/codex.git",

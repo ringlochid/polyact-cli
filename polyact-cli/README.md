@@ -4,6 +4,8 @@ PolyAct is a terminal coding assistant. A scheduler coordinates agents with
 separate contexts and a shared log. Start in a project directory, describe
 a task, then follow the work or ask a follow-up in the same session.
 
+[Source and guides](https://github.com/ringlochid/polyact-cli) · [Research](https://github.com/ringlochid/polyact-research)
+
 ## Install the release candidate
 
 Use Node.js 22.19.0 or newer and npm. Keep optional dependencies enabled.
@@ -15,6 +17,8 @@ npm install -g @polyact/cli@next
 pa --version
 pa
 ```
+
+In rc.2, Ctrl+C or Esc during a running process opens a confirmation menu. The default keeps work running.
 
 Sign in with ChatGPT when prompted. For other providers, run
 `pa pi list` to see model IDs and supported API key environment variables.

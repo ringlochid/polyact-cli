@@ -10,7 +10,7 @@
 下面的实验使用的是**基于 pi 的研究原型**。当前的 Rust CLI 在另一套代码上实现了同样的思路，
 实际表现可能不同。
 
-[交互回放](https://ringlochid.github.io/polyact-experiment/polyact_stepper.html) · [HF Space](https://huggingface.co/spaces/ringlochid/polyact) · [博客](https://ringlochid.github.io/polyact-experiment/blog/)
+[交互回放](https://ringlochid.github.io/polyact-research/polyact_stepper.html) · [HF Space](https://huggingface.co/spaces/ringlochid/polyact) · [博客](https://ringlochid.github.io/polyact-research/blog/)
 
 ## 实验比较了什么？
 
@@ -108,7 +108,7 @@ C 还保留着搭建环境的过程，可以开始按更正后的要求重测。
 
 Yunan Zhang（2026），[*PolyAct: Organising Many Agent Loops Around a Shared Log*](https://doi.org/10.5281/zenodo.25140842)，Zenodo 预印本。
 
-复现实验时，请记录实际使用的[研究实现](https://github.com/ringlochid/polyact-experiment)提交号与[数据集](https://huggingface.co/datasets/ringlochid/polyact-runs)版本。
+复现实验时，请记录实际使用的[研究实现](https://github.com/ringlochid/polyact-research)提交号与[数据集](https://huggingface.co/datasets/ringlochid/polyact-run-metrics)版本。
 本页的[会话回放](#回看一次中途更正)和[实验结果](#换一批任务效果如何)分别采用论文图 5 和图 3。项目首页展示的终端会话来自 Rust CLI。
 
 数据集提供结构化指标和调用时序。Terminal-Bench-Science 只提供各实验条件的汇总数据。完整会话原文未纳入公开数据集。

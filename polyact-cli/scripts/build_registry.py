@@ -46,6 +46,7 @@ def manifests():
     packages["cli"] = dict(
         base,
         name=source["name"],
+        repository=source["repository"],
         description=source["description"],
         type="module",
         bin=source["bin"],

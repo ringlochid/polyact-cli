@@ -20,7 +20,7 @@ from typing import Sequence
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 BUILD_SCRIPT = REPO_ROOT / "polyact-cli" / "scripts" / "build_npm_package.py"
-GITHUB_REPO = "ringlochid/polyact"
+GITHUB_REPO = "ringlochid/polyact-cli"
 BINARY_TARGETS = (
     "x86_64-unknown-linux-musl",
     "aarch64-unknown-linux-musl",

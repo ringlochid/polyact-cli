@@ -42,7 +42,7 @@ class NpmPackageTest(unittest.TestCase):
                 )
             self.assertEqual(
                 staging.workflow_id_from_url(
-                    "https://github.com/ringlochid/polyact/actions/runs/123"
+                    "https://github.com/ringlochid/polyact-cli/actions/runs/123"
                 ),
                 "123",
             )
