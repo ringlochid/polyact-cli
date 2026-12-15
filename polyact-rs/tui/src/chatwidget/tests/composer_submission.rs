@@ -3166,7 +3166,8 @@ async fn default_shortcuts_edit_most_recent_queued_message() {
 async fn unbound_queued_message_edit_does_not_fall_back_to_alt_up() {
     let (mut chat, _rx, _op_rx) = make_chatwidget_manual(/*model_override*/ None).await;
     let mut config = polyact_config::types::TuiKeymap::default();
-    config.chat.edit_queued_message = Some(polyact_config::types::KeybindingsSpec::Many(Vec::new()));
+    config.chat.edit_queued_message =
+        Some(polyact_config::types::KeybindingsSpec::Many(Vec::new()));
     let keymap = RuntimeKeymap::from_config(&config).expect("valid unbound queued edit");
     chat.apply_keymap_update(config, &keymap);
     chat.bottom_pane.set_task_running(/*running*/ true);
@@ -3511,8 +3512,7 @@ async fn task_mention_submission_and_transcript_preserve_the_visible_title() {
 async fn committed_user_message_with_hidden_prompt_context_renders_local_images() {
     let (mut chat, mut rx, _op_rx) = make_chatwidget_manual(/*model_override*/ None).await;
     let local_image = PathBuf::from("/tmp/context-image.png");
-    let raw_message =
-        "# Context from my IDE setup:\n\n## Active file: src/lib.rs\n\n## My request for PolyAct:\n";
+    let raw_message = "# Context from my IDE setup:\n\n## Active file: src/lib.rs\n\n## My request for PolyAct:\n";
 
     complete_user_message_for_inputs(
         &mut chat,
@@ -4323,4 +4323,78 @@ async fn polyact_esc_requires_confirmation_for_the_original_turn() {
         matches!(action, Some(Action::Stop { owner: id, turn, step: StopStep::ConfirmAll }) if id == owner && turn == "turn-1")
     );
     assert!(ops.try_recv().is_err());
+}
+
+#[tokio::test]
+async fn polyact_ctrl_c_prompts_for_the_original_turn_and_preserves_input() {
+    use crate::app::polyact_threads::Action;
+    use crate::app::polyact_threads::StopStep;
+    let (mut chat, mut rx, mut ops) = make_chatwidget_manual(None).await;
+    let owner = ThreadId::new();
+    chat.thread_id = Some(owner);
+    chat.bind_process_mode(owner, true);
+    handle_turn_started(&mut chat, "turn-1");
+    chat.bottom_pane.insert_str("draft");
+    chat.input_queue
+        .pending_steers
+        .push_back(pending_steer("correction"));
+    let key = KeyEvent::new(KeyCode::Char('c'), KeyModifiers::CONTROL);
+    chat.handle_key_event(key);
+    assert!(!chat.no_modal_or_popup_active());
+    chat.handle_key_event(KeyEvent {
+        kind: crossterm::event::KeyEventKind::Repeat,
+        ..key
+    });
+    chat.handle_key_event(key);
+    assert!(chat.no_modal_or_popup_active());
+    for cancel in [KeyCode::Esc, KeyCode::Enter] {
+        chat.handle_key_event(key);
+        assert!(!chat.no_modal_or_popup_active());
+        chat.handle_key_event(cancel.into());
+        assert!(chat.no_modal_or_popup_active());
+    }
+    assert_eq!(chat.bottom_pane.composer_text(), "draft");
+    assert_eq!(chat.input_queue.pending_steers.len(), 1);
+    assert!(chat.is_agent_turn_running());
+    assert!(ops.try_recv().is_err());
+    assert!(
+        !std::iter::from_fn(|| rx.try_recv().ok())
+            .any(|e| matches!(e, AppEvent::PolyActThread(_) | AppEvent::Exit(_)))
+    );
+    chat.handle_key_event(KeyEvent::new(KeyCode::Char('C'), KeyModifiers::CONTROL));
+    for code in [KeyCode::Down, KeyCode::Down, KeyCode::Enter] {
+        chat.handle_key_event(code.into());
+    }
+    let action = std::iter::from_fn(|| rx.try_recv().ok()).find_map(|event| match event {
+        AppEvent::PolyActThread(action) => Some(action),
+        _ => None,
+    });
+    assert!(
+        matches!(action, Some(Action::Stop { owner: id, turn, step: StopStep::ConfirmAll }) if id == owner && turn == "turn-1")
+    );
+    assert!(ops.try_recv().is_err());
+}
+
+#[tokio::test]
+async fn polyact_ctrl_c_keeps_idle_and_history_search_behavior() {
+    let (mut chat, mut rx, mut ops) = make_chatwidget_manual(None).await;
+    let owner = ThreadId::new();
+    chat.thread_id = Some(owner);
+    chat.bind_process_mode(owner, true);
+    let key = KeyEvent::new(KeyCode::Char('c'), KeyModifiers::CONTROL);
+    chat.bottom_pane.insert_str("draft");
+    chat.handle_key_event(key);
+    assert!(chat.bottom_pane.composer_text().is_empty());
+    assert!(chat.no_modal_or_popup_active());
+    handle_turn_started(&mut chat, "turn-1");
+    chat.handle_key_event(KeyEvent::new(KeyCode::Char('r'), KeyModifiers::CONTROL));
+    assert!(!chat.no_modal_or_popup_active());
+    chat.handle_key_event(key);
+    assert!(chat.no_modal_or_popup_active());
+    assert!(chat.is_agent_turn_running());
+    assert!(ops.try_recv().is_err());
+    assert!(
+        !std::iter::from_fn(|| rx.try_recv().ok())
+            .any(|e| matches!(e, AppEvent::PolyActThread(_) | AppEvent::Exit(_)))
+    );
 }

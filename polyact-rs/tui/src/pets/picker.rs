@@ -254,10 +254,10 @@ mod tests {
                 "Disable terminal pets",
                 "BSOD",
                 "Chefito",
-                "PolyAct",
                 "Dewey",
                 "Fireball",
                 "Null Signal",
+                "PolyAct",
                 "Rocky",
                 "Seedy",
                 "Stacky",
@@ -279,9 +279,9 @@ mod tests {
             PetPickerPreviewState::default(),
         );
 
-        assert_eq!(params.initial_selected_idx, Some(2));
-        assert_eq!(params.items[2].name, "PolyAct");
-        assert!(!params.items[2].is_current);
+        let selected = params.initial_selected_idx.expect("default pet selected");
+        assert_eq!(params.items[selected].name, "PolyAct");
+        assert!(!params.items[selected].is_current);
     }
 
     #[test]

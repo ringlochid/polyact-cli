@@ -292,7 +292,19 @@ impl ChatWidget {
 
         // Intercept before the image and pending-steer shortcuts. Keep
         // uncommitted input intact for normal abort recovery.
-        if self.is_polyact() && self.bottom_pane.should_interrupt_running_task(key_event) {
+        // Ctrl+C has a separate quit/clear handler. In a running process,
+        // route it through the same turn-bound confirmation as Esc. Keep
+        // searches, other popups and explicitly remapped copy keys in charge.
+        let process_ctrl_c = matches!(
+            key_event.code,
+            KeyCode::Char(c) if c.eq_ignore_ascii_case(&'c')
+        ) && key_event.modifiers == KeyModifiers::CONTROL
+            && self.is_agent_turn_running()
+            && self.bottom_pane.no_modal_or_popup_active()
+            && !self.copy_last_response_binding.is_pressed(key_event);
+        if self.is_polyact()
+            && (process_ctrl_c || self.bottom_pane.should_interrupt_running_task(key_event))
+        {
             if key_event.kind == KeyEventKind::Press
                 && !self.ignore_late_interrupt(key_event, activation_key)
             {
@@ -300,9 +312,11 @@ impl ChatWidget {
                     && self.is_agent_turn_running()
                     && !turn.is_empty()
                 {
-                    self.show_selection_view(crate::app::polyact_threads::interrupt_menu(
-                        owner, turn,
-                    ));
+                    let menu = crate::app::polyact_threads::interrupt_menu(owner, turn);
+                    self.quit_shortcut_expires_at = None;
+                    self.quit_shortcut_key = None;
+                    self.bottom_pane.clear_quit_shortcut_hint();
+                    self.show_selection_view(menu);
                 } else {
                     self.add_info_message("Try again once the process starts.".into(), None);
                 }
@@ -840,6 +854,12 @@ impl ChatWidget {
             .is_some()
         {
             self.request_quit_without_confirmation();
+            return;
+        }
+
+        // A view that declines Ctrl+C must not let it interrupt a running
+        // process via the generic cancellation or double-quit path.
+        if self.is_polyact() && self.is_agent_turn_running() {
             return;
         }
 

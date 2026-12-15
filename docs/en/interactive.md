@@ -153,7 +153,7 @@ These are [default bindings](../../polyact-rs/tui/src/keymap.rs). Keys depend on
 | `Ctrl+O` · `Alt+R` · `Ctrl+L` | Copy the last response · toggle raw scrollback · clear the display when idle. |
 | `F2` · `F8` · `F9` | Open warnings · toggle voice · toggle microphone mute when available. |
 | `Esc` | In P, choose **Continue running** (default), stop a specific worker node, or confirm interrupting all work. Esc dismisses the menu. Interrupting all work cancels queued nodes and pauses the active goal. Pending follow-ups return to the composer if uncommitted. In S, interrupt active work. In running thread details, **Stop this node…** asks for confirmation. Enter or Esc keeps it running by default. Use **q** to leave it running. |
-| `Ctrl+C` · `Ctrl+D` | Ctrl+C can dismiss input or interrupt work. At an empty idle prompt follow the quit hint and repeat the same key if requested. |
+| `Ctrl+C` · `Ctrl+D` | From rc.2, Ctrl+C in the main prompt during a running P turn opens the same menu as Esc. Pressing Ctrl+C again dismisses it without stopping work. Your draft stays in place. Search and other dialogs keep their own shortcuts. At an empty idle prompt follow the quit hint if shown. |
 
 ### Sidebar and panes
 
