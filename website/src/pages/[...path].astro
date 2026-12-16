@@ -1,0 +1,147 @@
+---
+import {base,repo,blog,replay,research,paper,space,dataset,routes,docs,article} from '../site'
+import Icon from '../components/Icon.astro'
+import Install from '../components/Install.astro'
+import Replay from '../components/Replay.astro'
+import '../style.css'
+export function getStaticPaths(){
+ return routes.flatMap(page=>[false,true].map(zh=>({params:{path:((zh?'zh/':'')+page).slice(0,-1)||undefined},props:{page,zh}})))
+}
+const {page,zh}=Astro.props
+const lang=zh?'zh-CN':'en'
+const t=(a,b)=>zh?b:a
+const origin=Astro.site!,u=base+(zh?'zh/':''),other=base+(zh?'':'zh/')+page
+const canonical=new URL(u+page,origin).href
+const en=new URL(base+page,origin).href,cn=new URL(base+'zh/'+page,origin).href
+const isDocs=page.startsWith('docs/'),isDemo=page==='demo/',isResearch=page==='research/'
+const slug=page.split('/')[1]
+const current=docs.find(d=>d[0]===slug)
+const [title,description]=current?[current[zh?2:1]+' | PolyAct CLI',current[zh?4:3]]:
+ isDocs?[t('Documentation','使用文档')+' | PolyAct CLI',t('Install PolyAct CLI, work with threads, connect models and manage permissions.','安装 PolyAct CLI、使用多线程、接入模型并管理权限。')]:
+ isDemo?[t('Interactive replay of coding agents','编程智能体交互回放')+' | PolyAct',t('Compare handoffs and follow a user correction in two recorded coding sessions.','在两场真实实验中对比任务交接，跟进用户更正。')]:
+ isResearch?[t('How coding agents share context','编程智能体如何共享上下文')+' | PolyAct Research',t('Explore a shared log for multiple agent loops, with recorded experiments, model costs, code and data.','了解如何用共享日志组织多个智能体循环，查看实验、模型成本、代码和数据。')]:
+ [t('PolyAct CLI — Parallel coding tasks in one conversation','PolyAct CLI — 在一个对话里并行处理多项编程任务'),t('PolyAct CLI is an open-source terminal coding agent. Run tasks in parallel, follow threads and change requirements as work progresses.','PolyAct CLI 是开源终端编程助手。你可以在一个对话里并行处理多个任务，查看线程进展，随时补充要求。')]
+const screenshot=base+'images/polyact-parallel-'+lang+'.png'
+const card=new URL(screenshot,origin).href
+const home=new URL(base,origin).href
+const intro=t('The scheduler assigns work and reviews the answers. Threads share a log and read details on demand.','调度器分配任务、审核回答。线程共享一份日志，按需查阅细节。')
+const links=[[paper,t('Paper','论文')],[research,t('Research code','研究代码')],[dataset,t('Dataset','数据集')],[space,'HF Space'],[blog,t('Blog','博客')]]
+const heading=t('How should agents share context?','智能体应该怎样共享上下文？')
+const xml={'@context':'https://schema.org','@type':page?'WebPage':'WebSite',name:page?title:'PolyAct CLI',url:page?canonical:home,description,inLanguage:lang}
+---
+<!DOCTYPE html><html lang={lang}>
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>{title}</title><meta name="description" content={description}/>
+<link rel="canonical" href={canonical}/><link rel="alternate" hreflang="en" href={en}/><link rel="alternate" hreflang="zh-CN" href={cn}/><link rel="alternate" hreflang="x-default" href={en}/>
+<meta property="og:type" content="website"/><meta property="og:url" content={canonical}/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:site_name" content="PolyAct CLI"/><meta property="og:image" content={card}/><meta property="og:image:alt" content={t('PolyAct CLI running three threads','PolyAct CLI 三个线程的运行记录')}/>
+<meta name="twitter:card" content="summary_large_image"/><meta name="twitter:image" content={card}/><meta name="twitter:title" content={title}/><meta name="twitter:description" content={description}/>
+<link rel="icon" type="image/svg+xml" href={base+'favicon.svg'}/>
+<script is:inline type="application/ld+json" set:html={JSON.stringify(xml)}/>
+<script is:inline>
+try { document.documentElement.dataset.theme=localStorage.getItem('polyact-theme')||'' }catch{}
+document.documentElement.classList.add('js')
+</script>
+</head>
+<body>
+<a class="skip" href="#main">{t('Skip to content','跳到正文')}</a>
+<header><div class="wrap">
+<a class="brand" href={u} aria-label={t('PolyAct home','PolyAct 首页')}>
+{['light','dark'].map(mode=><img class={mode} width="116" height="27" src={base+'images/polyact-wordmark-'+mode+'.svg'} alt="PolyAct"/>)}</a>
+<nav id="nav" aria-label={t('Main','主导航')}>
+<a class:list={{active:isDocs}} href={u+'docs/'}>{t('Docs','文档')}</a>
+<a class:list={{active:isResearch||isDemo}} href={u+'research/'}>{t('Research','研究')}</a>
+<a href={blog}>{t('Blog','博客')} <Icon name="ext"/></a>
+<a href={repo}>GitHub <Icon name="ext"/></a>
+</nav>
+<div class="actions"><a class="language" href={other} lang={zh?'en':'zh-CN'}>{t('中文','English')}</a>
+<button class="theme" aria-label={t('Toggle color theme','切换明暗主题')}><Icon name="theme"/><Icon name="sun"/></button>
+<button class="menu" aria-controls="nav" aria-expanded="false" aria-label={t('Menu','菜单')}><Icon name="menu"/><Icon name="close"/></button></div>
+</div></header>
+<main id="main">
+{!page&&<>
+<div class="hero">
+<h1>PolyAct CLI</h1>
+<p>{t('Parallel coding tasks in one conversation.','一个对话，并行处理多项编程任务。')}</p>
+<p>{t('Ask questions or change requirements while it works.','任务进行时，随时追问或修改要求。')}</p>
+<Install zh={zh}/>
+<a class="start" href={u+'docs/getting-started/'}>{t('Quickstart','快速上手')} <Icon name="next"/></a>
+</div>
+<div class="terminal">
+<div class="frame"><i></i><i></i><i></i><span>pa</span><a aria-label={t('Open full terminal image','查看完整终端图')} href={screenshot}><Icon name="expand"/></a></div>
+<a class="capture" href={screenshot}><img fetchpriority="high" width="1834" height="1216" src={screenshot} alt={t('PolyAct sets up CI and reviews two pull requests in three threads. The user asks about running tests in Chrome.','PolyAct 在三个线程中配置 CI 并审查两个 PR，用户在主对话追问 Chrome 测试。')}/></a>
+</div>
+<section class="wrap split">
+<div><h2>{t('How it works','工作原理')}</h2><p>{intro}</p>
+<a href={u+'docs/usage/'}>{t('Work with threads','使用线程')} <Icon name="next"/></a></div>
+<a class="figure" href={base+'images/overview.png'}><img src={base+'images/overview.png'} loading="lazy" alt={t('PolyAct shared log, scheduler and threads. Figure 2 from the paper.','论文图 2 展示共享日志、调度器和工作线程。')}/></a>
+</section>
+<section class="wrap split">
+<div><h2>{t('Research','研究')}</h2><p>{heading}</p>
+<a href={u+'research/'}>{t('Explore the experiments','查看实验')} <Icon name="next"/></a></div>
+<Replay zh={zh}/>
+</section>
+</>}
+{isDocs&&<div class="wrap docs">
+<aside><details open><summary>{t('Documentation','使用文档')}</summary>
+<nav aria-label={t('Documentation','文档导航')}>{docs.map(d=><a aria-current={d===current?'page':undefined} href={u+'docs/'+d[0]+'/'}>{d[zh?2:1]}</a>)}</nav></details></aside>
+{current?<article>
+<div class="crumb"><a href={u+'docs/'}>{t('Docs','文档')}</a> / {current[zh?2:1]}</div>
+
+<div set:html={article(slug,lang,u)}/>
+<a class="source" href={repo+'/blob/main/docs/'+lang+'/'+(slug==='models'?'configuration':slug)+'.md'}>{t('View source on GitHub','查看 GitHub 源文档')} <Icon name="ext"/></a>
+</article>:<article><h1>{t('Documentation','使用文档')}</h1>
+{docs.map(d=><a class="docitem" href={u+'docs/'+d[0]+'/'}><b>{d[zh?2:1]} <Icon name="next"/></b><span>{d[zh?4:3]}</span></a>)}</article>}
+</div>}
+{(isResearch||isDemo)&&<article class="standalone">
+<p class="mono">{isDemo?t('Interactive replay','交互回放'):'PolyAct Research'}</p>
+<h1>{isDemo?t('Step through two coding sessions','逐步查看两场编程会话'):heading}</h1>
+<p>{t('PolyAct is a structure for organising multiple agent loops around a shared log. These experiments used pi as the base harness. PolyAct CLI is a separate Rust implementation.','PolyAct 是围绕共享日志组织多个智能体循环的结构。实验使用 pi 作为共同的运行框架，同名的 PolyAct CLI 是独立的 Rust 实现。')}</p>
+{isResearch&&<><div class="resources">{links.map(([url,name])=><a href={url}>{name} <Icon name="ext"/></a>)}</div>
+<h2>{t('A shared log','共享日志')}</h2>
+<p>{intro} {t('When a thread needs more than a previous answer, it can use','当先前的回答不足以解决问题时，线程可以使用')} <code>mount</code> {t('to inspect the steps and tool output behind that answer.','查阅回答背后的执行步骤和工具输出。')}</p>
+<a class="figure" href={base+'images/overview.png'}><img src={base+'images/overview.png'} alt={t('Figure 2. Shared log and the four levels of a record.','图 2 共享日志与四级记录。')}/></a>
+<h2>{t('The same 240 tasks','同一批 240 道题')}</h2>
+<p>{t('On SWE-bench Pro, the same model and tools ran with a 60k context window. Both the session size and the way tasks arrived changed.','在 SWE-bench Pro 中，三种结构使用相同的模型和工具，上下文窗口均为 60k。两组设置同时改变了每场会话的题数和投递方式。')}</p>
+<table class="results">
+<thead><tr><th scope="col">{t('Structure','结构')}</th><th scope="col">{t('10 tasks, together','10 题整组发')}</th><th scope="col">{t('40 tasks, one-by-one','40 题逐题发')}</th></tr></thead>
+<tbody>{[['Single',78,196],['+Subagent',89,200],['PolyAct',206,206]].map(([name,a,b])=><tr><th scope="row">{name}</th><td>{a}</td><td>{b}</td></tr>)}</tbody>
+</table>
+<p>{t('Each value counts tasks solved. With ten tasks together, PolyAct cost 6.57 times as much as Single and took 2.38 times as long. With forty sent one by one, those ratios were 2.07 and 0.21.','表中为解决的任务数。十题整组发时，PolyAct 的模型成本是 Single 的 6.57 倍，耗时是 2.38 倍。四十题逐题发时，两项分别为 2.07 倍和 0.21 倍。')}</p>
+<p>{t('Single runs one agent. +Subagent gives it a subagent tool. The experiment compares complete systems, so it cannot isolate the effect of the shared log.','Single 是单智能体，+Subagent 为它提供子智能体工具。这项实验比较完整系统，无法单独确定共享日志的贡献。')}</p>
+<a href={u+'demo/'}>{t('Explore the interactive replay','查看交互回放')} <Icon name="next"/></a>
+</>}
+{isDemo&&<><h2>{t('What changed between requests?','两次请求之间发生了什么？')}</h2>
+<p>{t('In SWE-bench Pro, compare the instructions each worker received for the second task. In SFTPGo, see what happened when the user corrected a request while all four threads were busy.','在 SWE-bench Pro 对比第二题交接时各工作线程收到的信息。切到 SFTPGo，查看四个线程都在忙时，调度器怎样处理用户更正。')}</p>
+<Replay zh={zh}/>
+<p>{t('Times follow PolyAct. Each step summarises a selected event from the experiment.','时间点沿用 PolyAct 的实验记录。每一步概括一次选定的实验事件。')}</p>
+<div class="resources"><a href={u+'research/'}>{t('Research','研究')}</a>{links.map(([url,name])=><a href={url}>{name} <Icon name="ext"/></a>)}</div></>}
+</article>}
+</main>
+<footer class="wrap"><span>PolyAct CLI</span><a href={u+'docs/'}>{t('Docs','文档')}</a><a href={u+'demo/'}>{t('Replay','回放')}</a><a href={repo+'/releases'}>{t('Releases','发行版')}</a><a href={base+'notices.txt'}>Apache-2.0</a></footer>
+<script>
+const root=document.documentElement
+const dark=()=>getComputedStyle(root).colorScheme==='dark'
+document.querySelector('.theme')?.addEventListener('click',()=>{
+ root.dataset.theme=dark()?'light':'dark'
+ try{localStorage.setItem('polyact-theme',root.dataset.theme)}catch{}
+})
+const menu=document.querySelector('.menu')!
+const toggle=(show:boolean)=>{
+ menu.setAttribute('aria-expanded',String(show))
+ if(show) document.querySelector<HTMLAnchorElement>('#nav a')?.focus()
+ else menu.focus()
+}
+menu.addEventListener('click',()=>toggle(menu.getAttribute('aria-expanded')!=='true'))
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&menu.getAttribute('aria-expanded')==='true')toggle(false)})
+const sidebar=document.querySelector('aside details')
+if(sidebar&&innerWidth<830)sidebar.removeAttribute('open')
+function reveal(){
+ let id
+ try{id=decodeURIComponent(location.hash.slice(1))}catch{return}
+ const el=document.getElementById(id)
+ if(el?.closest('details:not([open])')){el.closest('details')?.setAttribute('open','');el.scrollIntoView()}
+}
+window.addEventListener('hashchange',reveal);reveal()
+</script>
+</body></html>

@@ -1,0 +1,77 @@
+---
+import Icon from './Icon.astro'
+import {replay} from '../site'
+const {zh}=Astro.props
+const t=(a,b)=>zh?b:a
+const sessions=[
+['SWE-bench Pro','pro-3',2,t('Compare a handoff','对比任务交接'),[
+ ['0:00','User',t('Five tasks arrive together','一次收到五道题'),t('One message contains five independent tasks. Each task has its own container.','用户发来一条消息，包含五个独立任务，每个任务有自己的容器。')],
+ ['0:15','Scheduler',t('One thread per task','每个任务分给一个线程'),t('The scheduler opens five threads and assigns the second task, t2, to thread B.','调度器创建五个线程，把第二个任务 t2 分给线程 B。')],
+ ['0:21','Thread B',t('What does the worker see?','工作线程看到了什么？'),t('Compare the first request in each run. The subagent gets the label “t2” without its requirements. Thread B can read the original message.','对比两次实验中收到的首个请求。子智能体只知道任务编号 t2，没有具体要求。线程 B 可以看到用户原话。'),['+Subagent',t('Assignment only','仅有交接指令'),'PolyAct · B',t('Shared log + assignment','共享日志和分配的问题')]],
+ ['1:57','Scheduler',t('The answer enters the log','回答写入共享日志'),t('B finished at 1:49. Eight seconds later the scheduler adds its answer to the log. Other threads can inspect the work behind it.','B 在 1:49 交回答案。八秒后，调度器把回答写入日志。其他线程可以回查执行细节。')]
+]],
+['SFTPGo','dep-4',0,t('Follow a correction','跟进一次更正'),[
+ ['3:20','User',t('The user corrects a request','用户更正了要求'),t('Four threads are busy. The user changes the permissions for a database migration test that thread C is running.','四个线程都在工作。用户更正了线程 C 正在执行的数据库迁移测试中的权限设置。')],
+ ['3:23','Thread C',t('The old answer arrives','旧答案返回'),t('C reports its result three seconds after the correction. The next task depends on the database C just tested.','更正发出三秒后，C 返回了结果。下一个任务需要用到 C 刚刚测试过的数据库。'),['Thread C',t('Original permissions','旧权限'),'Scheduler',t('Corrected permissions','更正后的权限')]],
+ ['3:34','Scheduler',t('Should the next task start?','下一题能开始吗？'),t('The scheduler starts reviewing C’s answer. It sends the task back to C and keeps the dependent work on hold.','调度器开始审核 C 的答案，随后把任务交还 C，暂缓后续依赖任务。')],
+ ['3:44','Thread C',t('C starts the revision','C 开始修改'),t('The same thread now sees the correction alongside its previous work and can rerun the affected checks.','原线程同时看到了用户的更正和之前的工作，可以重跑受影响的检查。')],
+ ['5:04','Scheduler',t('The next task starts','下一题开始'),t('The next task can now use the updated database. Both tasks passed their checks.','后续任务开始使用更新后的数据库。这两个任务都通过了检查。')]
+]]]
+---
+<div class="replay" id="replay">
+ <div class="choose">
+ {sessions.map((s,i)=><button aria-pressed={String(!i)}>{s[3]}</button>)}
+ </div>
+ {sessions.map(([name,hash,start,label,steps],i)=>
+ <section class="session" hidden={!!i} data-step={start}>
+ <div class="session-top"><b>{name}</b><span>{zh?'实验回放 · pi 实现':'Recorded session · pi implementation'}</span></div>
+ <div class="track">{steps.map(([time],j)=><button aria-current={start===j?'step':undefined}>{time}</button>)}</div>
+ <div class="step" aria-live="polite">
+ {steps.map(([,agent,title,desc,compare],j)=><div hidden={j!==start}>
+ <span class="mono">{agent}</span><h3>{title}</h3><p>{desc}</p>
+ {compare&&<dl><dt>{compare[0]}</dt><dd>{compare[1]}</dd><dt>{compare[2]}</dt><dd>{compare[3]}</dd></dl>}
+ </div>)}
+ </div>
+ <div class="controls"><a href={replay+'#'+(zh?'zh-':'')+hash}>{t('Full replay','完整回放')} <Icon name="ext"/></a>
+ <button disabled={!start} aria-label={t('Previous step','上一步')}><Icon name="prev"/></button>
+ <button aria-label={t('Next step','下一步')}><Icon name="next"/></button></div>
+ </section>)}
+ <noscript><a href={replay+'#'+(zh?'zh-':'')+'dep-4'}>SFTPGo ↗</a></noscript>
+</div>
+<script>
+for (const box of document.querySelectorAll('.replay')){
+ const tabs=box.querySelectorAll<HTMLButtonElement>('.choose button')
+ const sessions=box.querySelectorAll<HTMLElement>('.session')
+ const language=document.querySelector<HTMLAnchorElement>('.language')!
+ function remember(i:number){
+  language.hash='replay-'+i+'-'+sessions[i].dataset.step
+ }
+ tabs.forEach((tab,i)=>tab.addEventListener('click',()=>{
+  remember(i)
+  sessions.forEach((s,n)=>{s.hidden=n!==i;tabs[n].setAttribute('aria-pressed',String(n===i))})
+ }))
+ sessions.forEach((s,i)=>{
+  let current=Number(s.dataset.step)
+  const times=s.querySelectorAll('button.track,.track button'),cards=s.querySelectorAll<HTMLElement>('.step>div')
+  const [prev,next]=s.querySelectorAll('button.controls,.controls button')
+  function change(n:number){
+   if(n<0||n>=times.length)return
+   current=n
+   s.dataset.step=String(n)
+   remember(i)
+   times.forEach((el,i)=>{cards[i].hidden=i!==current;el.setAttribute('aria-current',i===current?'step':'false')})
+   prev.toggleAttribute('disabled',n===0);next.toggleAttribute('disabled',n===times.length-1)
+  }
+  times.forEach((btn,i)=>btn.addEventListener('click',()=>change(i)))
+  prev.addEventListener('click',()=>change(current-1))
+  next.addEventListener('click',()=>change(current+1))
+ })
+ const saved=location.hash.match(/^#replay-([01])-([0-4])$/)
+ if(saved){
+  const i=Number(saved[1])
+  tabs[i].click()
+  sessions[i].querySelectorAll<HTMLButtonElement>('.track button')[Number(saved[2])]?.click()
+  box.scrollIntoView({block:'center'})
+ }
+}
+</script>

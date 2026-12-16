@@ -1,0 +1,9 @@
+node_modules/
+.astro/
+dist/
+*.log
+.preview/
+.env
+public/images/
+public/*-license.txt
+public/notices.txt

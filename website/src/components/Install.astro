@@ -1,0 +1,35 @@
+---
+import Icon from './Icon.astro'
+const {zh}=Astro.props
+---
+<div class="install" id="install">
+<div class="choose" role="group" aria-label={zh?'选择安装方式':'Installation method'}>
+{['npm','Linux','Windows'].map((name,i)=><button aria-pressed={i===0?'true':'false'}>{name}</button>)}
+</div>
+<div class="command"><code>npm install -g @polyact/cli</code><button class="copy" aria-label={zh?'复制安装命令':'Copy install command'}><Icon name="copy"/><Icon name="ok"/></button></div>
+<div class="caption" aria-live="polite">{zh?'Windows / Linux x64 · Node.js 22.19+ · 支持 Pi':'Windows / Linux x64 · Node.js 22.19+ · Includes Pi'}</div>
+</div>
+<script>
+const zh=document.documentElement.lang==='zh-CN'
+const root='https://raw.githubusercontent.com/ringlochid/polyact-cli/main/'
+for(const box of document.querySelectorAll('.install')){
+ const cmd=box.querySelector('code')!, info=box.querySelector('.caption')!, buttons=box.querySelectorAll('.choose button'),copy=box.querySelector('.copy')!
+ const commands=[cmd.textContent!, 'curl -fsSL '+root+'install.sh | sh','irm '+root+'install.ps1 | iex']
+ const native=zh?' · 仅原生功能，Pi 需 npm 版':' · Native only. Pi requires npm.'
+ const quick=document.querySelector<HTMLAnchorElement>('a.start')!
+ const notes=[info.textContent!, 'Linux x64 · glibc 2.39+ · OpenSSL 3'+native,'Windows x64 · PowerShell'+native]
+ let index=0,timer=0
+ function reset(){clearTimeout(timer);copy.classList.remove('success');info.textContent=notes[index]}
+ buttons.forEach((button,i)=>button.addEventListener('click',()=>{
+  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)))
+  index=i;cmd.textContent=commands[i];reset()
+  quick.hash=i?(zh?'原生登录':'native-sign-in'):''
+  quick.firstChild!.textContent=i?(zh?'登录并启动 ':'Sign in and start '):(zh?'快速上手 ':'Quickstart ')
+ }))
+ copy.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(commands[index]);copy.classList.add('success');info.textContent=zh?'已复制':'Copied'}
+  catch{const range=document.createRange();range.selectNodeContents(cmd);getSelection()?.removeAllRanges();getSelection()?.addRange(range);info.textContent=zh?'请手动复制':'Select and copy manually'}
+  clearTimeout(timer);timer=window.setTimeout(reset,2200)
+ })
+}
+</script>

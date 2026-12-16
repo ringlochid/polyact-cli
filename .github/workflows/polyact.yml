@@ -2,7 +2,9 @@ name: PolyAct CI
 
 on:
   pull_request:
+    paths-ignore: ['website/**', '.github/workflows/pages.yml', 'docs/**']
   push:
+    paths-ignore: ['website/**', '.github/workflows/pages.yml', 'docs/**']
     branches: [main]
     tags: ['v*']
   workflow_dispatch:
