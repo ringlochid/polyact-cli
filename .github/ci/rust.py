@@ -60,9 +60,10 @@ def configure(target):
 def test():
     cargo = ("cargo", "test", "--locked")
     run(*cargo, "-p", "polyact-git-utils", "-p", "polyact-worktree",
-        "--features", "futures/std", "--lib", "--test", "settings", "--test", "worktree")
+        "--features", "futures/std,futures/async-await", "--lib", "--test", "settings", "--test", "worktree")
     run(*cargo, "-p", "polyact-core", "--lib", "--", "polyact::", "polyact_")
-    run(*cargo, "-p", "polyact-tui", "--lib", "polyact_")
+    run(*cargo, "-p", "polyact-tui", "--lib", "--", "polyact_", "polyact::", "ctrl_c",
+        "activation_key_guard", "pets::picker::tests")
     if os.environ["GITHUB_EVENT_NAME"] != "pull_request":
         run(*cargo, "-p", "polyact-aws-auth", "-p", "polyact-rmcp-client", "--lib")
         run(*cargo, "-p", "polyact-rmcp-client", "--test", "mcp_2026_message_limits",
