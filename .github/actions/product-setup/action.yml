@@ -1,0 +1,45 @@
+name: Product setup
+description: Prepare the annotated source, pinned Pi dependencies and optional Rust inputs
+inputs:
+  arch:
+    required: true
+    description: Native Node architecture
+  target:
+    required: false
+    default: ''
+    description: Rust target for jobs compiling Rust
+runs:
+  using: composite
+  steps:
+    - if: runner.os != 'Windows'
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      with:
+        python-version: '3.13'
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version: '22.19.0'
+        architecture: ${{ inputs.arch }}
+        package-manager-cache: false
+    - shell: bash
+      env:
+        EXPECTED_ARCH: ${{ inputs.arch }}
+      run: |
+        node -e 'if (process.arch !== process.env.EXPECTED_ARCH) process.exit(1)'
+        python -c 'import sys; assert sys.version_info >= (3, 11)'
+        python prepare_source.py
+        python prepare_source.py --check
+        npm ci --prefix polyact-cli/pi --ignore-scripts --no-fund --no-audit
+    - if: runner.os == 'Windows' && inputs.target != ''
+      uses: ./.github/actions/setup-msvc-env
+      with:
+        target: ${{ inputs.target }}
+    - if: runner.os == 'Linux' && inputs.target != ''
+      shell: bash
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y libcap-dev libssl-dev libasound2-dev clang pkg-config
+    - if: inputs.target != ''
+      shell: bash
+      env:
+        CI_TARGET: ${{ inputs.target }}
+      run: python .github/ci/rust.py "$CI_TARGET"

@@ -87,7 +87,7 @@ def fixture(root):
     return file
 
 
-def smoke(folder, root, online=False):
+def smoke(folder, root, online=False, six_platforms=False):
     metadata, files, fetched = {}, {}, set()
 
     class Registry(http.server.BaseHTTPRequestHandler):
@@ -144,7 +144,21 @@ def smoke(folder, root, online=False):
                 "versions": {version: pkg},
             }
             files[filename] = path
-        assert len(metadata) == 3
+        entry = metadata["@polyact/cli"]["versions"][version]
+        deps = entry["optionalDependencies"]
+        platforms = {"win32-x64", "linux-x64"}
+        if six_platforms:
+            platforms |= {"win32-arm64", "linux-arm64", "darwin-x64", "darwin-arm64"}
+        assert set(deps) == {f"@polyact/cli-{item}" for item in platforms}
+        assert set(metadata) == {"@polyact/cli", *deps}
+        assert all(pin == version for pin in deps.values())
+        arch = subprocess.check_output(
+            [shutil.which("node"), "-p", "process.arch"], text=True
+        ).strip()
+        selected = f"@polyact/cli-{sys.platform}-{arch}"
+        assert selected in deps
+        runtime = metadata[selected]["versions"][version]
+        assert runtime["os"] == [sys.platform] and runtime["cpu"] == [arch]
         threading.Thread(target=server.serve_forever, daemon=True).start()
         try:
             prefix = root / "prefix"
@@ -214,7 +228,7 @@ def smoke(folder, root, online=False):
                 assert version in output
             if not online:
                 assert len(fetched) == 2 and any(
-                    sys.platform + "-x64" in f for f in fetched
+                    f"{sys.platform}-{arch}-" in f for f in fetched
                 ), fetched
             models = subprocess.check_output(
                 [commands[0], "pi", "list"], cwd=root, env=env
@@ -246,9 +260,12 @@ if __name__ == "__main__":
     parser.add_argument(
         "--online", action="store_true", help="Verify and install from npmjs.org"
     )
+    parser.add_argument(
+        "--six-platforms", action="store_true", help="Require all six native packages"
+    )
     args = parser.parse_args()
     # The native CLI refuses to create helper aliases under the system temp path.
     with tempfile.TemporaryDirectory(
         dir=Path.home(), prefix=".polyact-npm-test-"
     ) as tmp:
-        smoke(args.folder.resolve(), Path(tmp), args.online)
+        smoke(args.folder.resolve(), Path(tmp), args.online, args.six_platforms)

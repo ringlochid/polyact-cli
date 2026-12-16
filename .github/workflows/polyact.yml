@@ -1,0 +1,271 @@
+name: PolyAct CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: polyact-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CARGO_INCREMENTAL: '0'
+  CARGO_NET_GIT_FETCH_WITH_CLI: 'true'
+  CARGO_BUILD_JOBS: '2'
+  CARGO_PROFILE_DEV_DEBUG: '0'
+  CARGO_PROFILE_TEST_DEBUG: '0'
+  CARGO_PROFILE_RELEASE_DEBUG: '0'
+  RUST_MIN_STACK: '8388608'
+  PYTHONUTF8: '1'
+  PYTHONDONTWRITEBYTECODE: '1'
+
+jobs:
+  published:
+    name: Published installers (${{ matrix.runner }})
+    if: github.event_name != 'pull_request'
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, windows-2025]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    steps:
+      - if: runner.os == 'Windows'
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            polyact-cli/tests
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '22.19.0'
+          package-manager-cache: false
+      - name: Test the public Linux installer
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          export SHELL=/bin/bash
+          curl -fsSL https://raw.githubusercontent.com/ringlochid/polyact-cli/main/install.sh | sh
+          for file in "$HOME/.bash_profile" "$HOME/.bash_login" "$HOME/.profile"; do
+            if [[ -f "$file" ]]; then source "$file"; break; fi
+          done
+          root="$HOME/.local/share/polyact-native/0.177.5"
+          test "$(command -v pa)" = "$root/bin/pa"
+          pa --version | grep -F 0.177.5
+          polyact --version | grep -F 0.177.5
+          "$root/polyact-path/rg" --version | grep -F 'ripgrep 16.0.0'
+          "$root/polyact-path/rg" -F 'PolyAct' README.md
+      - name: Test the public PowerShell installer
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          irm https://raw.githubusercontent.com/ringlochid/polyact-cli/main/install.ps1 | iex
+          $root = Join-Path $env:LOCALAPPDATA 'Programs\PolyActNative\0.177.5'
+          if ((Get-Command pa.cmd).Source -ne "$root\bin\pa.cmd") { throw 'Unexpected installation path' }
+          foreach ($exe in 'pa.cmd','polyact.exe') {
+            $output = & $exe --version
+            if ($LASTEXITCODE -or $output -notmatch '0\.177\.5') { throw "$exe failed" }
+            Write-Output $output
+          }
+          & "$root\polyact-path\rg.exe" --version
+          if ($LASTEXITCODE) { throw 'Bundled ripgrep failed' }
+          & "$root\polyact-path\rg.exe" -F 'PolyAct' README.md
+      - name: Verify the public npm package in a clean prefix
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import os, sys, shutil, tempfile, subprocess
+          sys.path.insert(0, "polyact-cli/tests")
+          from registry_smoke import check_rg, WIN
+          with tempfile.TemporaryDirectory(dir=Path.home()) as home:
+              root = Path(home)
+              prefix = root / "npm"
+              env = dict(os.environ, npm_config_prefix=str(prefix),
+                         npm_config_cache=str(root / "cache"), POLYACT_HOME=str(root / "pa"))
+              subprocess.run([shutil.which("npm.cmd" if WIN else "npm"), "install", "-g",
+                              "@polyact/cli"], check=True, env=env, cwd=root)
+              for cmd in ("pa", "polyact"):
+                  exe = prefix / (cmd + ".cmd") if WIN else prefix / "bin" / cmd
+                  version = subprocess.check_output([exe, "--version"], env=env, text=True)
+                  print(cmd, version)
+                  assert "0.177.5" in version
+              modules = (prefix if WIN else prefix / "lib") / "node_modules"
+              check_rg(modules / "@polyact/cli/bin/polyact.js", root, env)
+          PY
+
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    outputs:
+      test: ${{ steps.plan.outputs.test }}
+      release: ${{ steps.plan.outputs.release }}
+    steps:
+      - uses: &checkout actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: &checkout-options
+          persist-credentials: false
+      - uses: ./.github/actions/product-setup
+        with:
+          arch: x64
+      - id: plan
+        run: python .github/ci/platforms.py
+      - name: Verify local packaging and bridge
+        run: |
+          python -m unittest discover -s polyact-cli/tests -p test_build_npm_package.py
+          node --check polyact-cli/bin/polyact.js
+          npm test --prefix polyact-cli/pi
+          python .github/ci/stage.py cli
+      - if: github.event_name != 'pull_request'
+        uses: &upload actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: npm-cli
+          path: ci-out/
+          if-no-files-found: error
+          retention-days: 3
+          compression-level: 0
+
+  test:
+    needs: plan
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.test) }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 180
+    steps:
+      - &long-paths
+        if: runner.os == 'Windows'
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: *checkout
+        with: *checkout-options
+      - uses: ./.github/actions/product-setup
+        with:
+          arch: ${{ matrix.arch }}
+          target: ${{ matrix.target }}
+      - name: Check formatting of interruption and worktree code
+        if: matrix.key == 'linux-x64'
+        working-directory: polyact-rs
+        run: |
+          rustfmt --check --edition 2024 --config skip_children=true \
+            core/src/polyact/workspace{,/git,/tests}.rs \
+            tui/src/chatwidget/{interaction,tests/composer_submission}.rs
+      - name: Run product regressions
+        run: python .github/ci/rust.py
+
+  native:
+    if: github.event_name != 'pull_request'
+    needs: plan
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.release) }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 240
+    env:
+      TARGET: ${{ matrix.target }}
+      POLYACT_MUSL_RELEASE_LINK_FLAGS: '1'
+    steps:
+      - *long-paths
+      - uses: *checkout
+        with: *checkout-options
+      - uses: ./.github/actions/product-setup
+        with:
+          arch: ${{ matrix.arch }}
+          target: ${{ matrix.target }}
+      - name: Install Zig for musl
+        if: runner.os == 'Linux'
+        uses: mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29 # v2.2.1
+        with:
+          version: 0.14.0
+          use-cache: false
+      - if: runner.os == 'Linux'
+        run: |
+          bash .github/scripts/install-musl-build-tools.sh
+          echo "AWS_LC_SYS_NO_JITTER_ENTROPY=1" >> "$GITHUB_ENV"
+      - name: Build the optimized CLI and helpers, then stage native packages
+        run: python .github/ci/stage.py ${{ matrix.key }}
+      - name: Exercise the launcher and mixed Pi sessions
+        shell: bash
+        env:
+          POLYACT_TEST_BINARY: ${{ github.workspace }}/ci-native/bin/polyact${{ runner.os == 'Windows' && '.exe' || '' }}
+          POLYACT_PI_TEST_CLI: ${{ github.workspace }}/ci-native/bin/polyact${{ runner.os == 'Windows' && '.exe' || '' }}
+        run: node --test polyact-cli/tests/exit-status.test.mjs polyact-cli/pi/test/mixed.test.mjs
+      - uses: *upload
+        with:
+          name: npm-${{ matrix.key }}
+          path: ci-out/
+          retention-days: 3
+          if-no-files-found: error
+          compression-level: 0
+      - uses: *upload
+        with:
+          name: runtime-${{ matrix.target }}
+          path: ci-assets/
+          retention-days: 3
+          if-no-files-found: error
+          compression-level: 0
+
+  install:
+    needs: [plan, native]
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.release) }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    steps:
+      - *long-paths
+      - uses: *checkout
+        with: *checkout-options
+      - uses: ./.github/actions/product-setup
+        with:
+          arch: ${{ matrix.arch }}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: npm-*
+          merge-multiple: true
+          path: ci-out
+      - name: Verify all seven archives and install from the loopback registry
+        shell: bash
+        run: |
+          python .github/ci/stage.py verify
+          python polyact-cli/tests/registry_smoke.py ci-out --six-platforms
+      - name: Also exercise the Linux release with a musl Node runtime
+        if: runner.os == 'Linux'
+        run: |
+          docker run --rm -v "$PWD:/repo:ro" -w /repo node:22-alpine \
+            sh -ec 'apk add --no-cache python3 git && python3 polyact-cli/tests/registry_smoke.py ci-out --six-platforms'
+      - if: matrix.key == 'linux-x64'
+        uses: *upload
+        with:
+          name: candidate-checksums
+          path: ci-out/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 3
+
+  result:
+    name: PolyAct checks
+    if: always()
+    needs: [plan, test, native, install, published]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Require the expected jobs for this event
+        env:
+          PLAN: ${{ needs.plan.result }}
+          TEST: ${{ needs.test.result }}
+          PUBLISHED: ${{ needs.published.result }}
+          NATIVE: ${{ needs.native.result }}
+          INSTALL: ${{ needs.install.result }}
+        run: |
+          required=success
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then required=skipped; fi
+          [[ "$PLAN" == success && "$TEST" == success ]]
+          [[ "$PUBLISHED" == "$required" ]]
+          [[ "$NATIVE" == "$required" && "$INSTALL" == "$required" ]]
