@@ -30,5 +30,5 @@ In a terminal, run `pa --help`. Inside PolyAct, type `/` to see available comman
 ## Understand or contribute
 
 - [Introduction](introduction.md) explains how the scheduler, threads and shared log work together.
-- [Research](research.md) covers the pi prototype, a session walkthrough, results, costs and the [paper citation](research.md#paper-and-sources).
+- [Research](research.md) covers the pi research implementation, a session walkthrough, results, costs and the [paper citation](research.md#paper-and-sources).
 - [Development](development.md) shows how to build the Rust CLI, trace a request, run tests and propose a change.

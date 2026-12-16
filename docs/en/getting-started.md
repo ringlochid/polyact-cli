@@ -2,11 +2,10 @@
 
 # Get started with PolyAct
 
-Try two related questions in a project you know. You can follow the investigation, then ask for a test without repeating what PolyAct found.
-
 ## Install the CLI
 
-Install [@polyact/cli](https://www.npmjs.com/package/@polyact/cli) with Node.js 22.19+ and npm. Choose a writable global prefix with its command directory on PATH. Keep optional dependencies enabled so npm can select the matching native runtime.
+Install [@polyact/cli](https://www.npmjs.com/package/@polyact/cli) with Node.js 22.19+ and npm.
+Keep optional dependencies enabled so npm can select the native package for your platform.
 
 | Supported host | Requirements for this release |
 | --- | --- |
@@ -16,12 +15,89 @@ Install [@polyact/cli](https://www.npmjs.com/package/@polyact/cli) with Node.js 
 ```sh
 npm install -g @polyact/cli
 pa --version
-pa pi list google
 ```
 
-Both `pa` and `polyact` launch the same application. Pin this version with `npm install -g @polyact/cli@0.177.5` to reproduce the examples. On PowerShell, use `npm.cmd` and `pa.cmd` if script execution is restricted. If you have an earlier installation, [check which command the shell runs](troubleshooting.md#startup-and-configuration).
+Both `pa` and `polyact` start the app. For another provider, [start with a Pi model](#start-with-a-pi-model).
 
-**Next step** — [Sign in with ChatGPT or an OpenAI API key](#native-sign-in), or [start with another provider](#start-with-a-pi-model). After sign-in, [try a read-only task](#ask-two-connected-questions).
+<details>
+<summary>PowerShell restrictions, older versions and PATH</summary>
+
+Choose a writable global prefix with its command directory on PATH. If PowerShell restricts scripts, use `npm.cmd` and `pa.cmd`. If you installed another version, [check which command the shell runs](troubleshooting.md#startup-and-configuration).
+
+</details>
+
+## Native sign-in
+
+From a project you trust, sign in with ChatGPT in the browser before running `pa`.
+
+```sh
+pa login
+pa
+```
+
+<details>
+<summary>Device login, API keys and sign-in status</summary>
+
+Check the result with `pa login status`. Expect `Logged in using ChatGPT` for a browser login. If there is no local browser, use `pa login --device-auth` to sign in on another device. To use an API key instead, pass an existing secret through standard input.
+
+- Bash — `printenv OPENAI_API_KEY | pa login --with-api-key`
+- PowerShell — `$env:OPENAI_API_KEY | pa login --with-api-key`
+
+For access token login, use `printenv POLYACT_ACCESS_TOKEN | pa login --with-access-token` in Bash or `$env:POLYACT_ACCESS_TOKEN | pa login --with-access-token` in PowerShell. Run `pa login status` to confirm which method is active.
+
+Here `OPENAI_API_KEY` is just the source for the pipe. For unattended runs, [`pa exec`](automation.md) reads `POLYACT_API_KEY` directly. If the status says `Not logged in`, check that both commands use the same `POLYACT_HOME`. Use `pa logout` to sign out.
+
+</details>
+
+## Ask two connected questions
+
+Review the trust and permission prompts. Try a read-only request in the main conversation.
+
+> Find where this project parses command-line arguments. Show how it handles an unknown option. Cite the files and leave the code unchanged.
+
+Look for the parser file and its handling of unknown options. If the scheduler assigns work, open `/threads`, select a thread and press Enter. Press **q** to return and ask a follow-up.
+
+> Which existing test covers that case? If there is none, propose a test in the same style. Don't edit files.
+
+Type `/exit` to quit. Run `pa resume --last` in the same directory to continue. See [Working in a session](usage.md).
+
+## Start with a Pi model
+
+Run `pa pi list` for model IDs and key names. Check that you can share project instructions, conversation history and tool results with the provider. Hosted models may incur charges.
+
+Use a secret manager to set the provider variable, such as `GEMINI_API_KEY`, in the launching shell. In a trusted project directory, start with a model your account can use.
+
+```sh
+pa --model pi/google/gemini-2.5-flash
+```
+
+For the Gemini API, skip native sign-in and [ask a question](#ask-two-connected-questions). See [model configuration](configuration.md#use-a-pi-model) for more providers and OpenRouter login.
+
+## Update or roll back
+
+For a registry installation, run `npm install -g @polyact/cli@latest` to update or specify the exact published version to roll back. Confirm with `pa --version`. Run `npm uninstall -g @polyact/cli` to remove the global commands. The profile and session files in your PolyAct home are separate.
+
+To pin this release, use `npm install -g @polyact/cli@0.177.5`.
+
+<details>
+<summary>Update or roll back an offline package</summary>
+
+For the local npm package, keep the previous tarball. To upgrade or roll back, verify the desired version and rerun the npm install command with that file and the same `--prefix`. Check `pa --version` and `pa pi list`.
+
+For native archives, run the installer again with a new archive and the same installation directory. To switch back to the previous package, run `sh scripts/install/install.sh --rollback` on Linux or `.\scripts\install\install.ps1 -Rollback` in PowerShell. Older builds may be unable to read newer session records. See the [installer guide](../../scripts/install/README.md) for custom paths and checksum verification.
+
+</details>
+
+## Coming from Codex or the pi experiment
+
+<details>
+<summary>Migrate settings and choose a home directory</summary>
+
+- **Codex** — Keep your existing installation. Sign in separately and bring over settings selectively from `~/.codex/config.toml` to `~/.polyact/config.toml`. Start with `pa --no-scheduler` for a single conversation (**S**). Resuming a PolyAct session keeps its saved mode.
+- **pi** — If `~/.polyact` contains both `settings.json` and `models-store.json`, PolyAct defaults to `~/.polyact-cli`. The old `auth.json` is incompatible. Sign in again.
+- **Custom location** — Set `POLYACT_HOME` to an existing private directory before login to override either default. It can hold credentials, conversations and command output.
+
+</details>
 
 ## Offline alternatives
 
@@ -86,57 +162,3 @@ pa.cmd pi list google
 ```
 
 If PowerShell blocks npm's script launcher, use `pa.cmd` for subsequent commands too. The offline catalog shows model IDs, protocols, context windows and key variable names. Hosted model calls need network access and may incur charges.
-
-## Start with a Pi model
-
-Use a secret manager to set the provider variable, such as `GEMINI_API_KEY`, in the launching shell. In a trusted project directory, start with a model your account can use.
-
-```sh
-pa --model pi/google/gemini-2.5-flash
-```
-
-For a Gemini API session, skip native sign-in and [try a request](#ask-two-connected-questions). Check that you can share project instructions, history and tool results with the selected provider. See [model configuration](configuration.md#use-a-pi-model) for other models, OpenRouter login and custom endpoints.
-
-## Native sign-in
-
-From your project directory, run these commands in the terminal. Complete the browser sign-in before checking the result.
-
-```sh
-pa login
-pa login status
-```
-
-Expect `Logged in using ChatGPT` for a browser login. If there is no local browser, use `pa login --device-auth` to sign in on another device. To use an API key instead, pass an existing secret through standard input.
-
-- Bash — `printenv OPENAI_API_KEY | pa login --with-api-key`
-- PowerShell — `$env:OPENAI_API_KEY | pa login --with-api-key`
-
-For access token login, use `printenv POLYACT_ACCESS_TOKEN | pa login --with-access-token` in Bash or `$env:POLYACT_ACCESS_TOKEN | pa login --with-access-token` in PowerShell. Run `pa login status` to confirm which method is active.
-
-Here `OPENAI_API_KEY` is just the source for the pipe. For unattended runs, [`pa exec`](automation.md) reads `POLYACT_API_KEY` directly. If the status says `Not logged in`, check that both commands use the same `POLYACT_HOME`. Use `pa logout` to sign out.
-
-## Ask two connected questions
-
-If you haven't started a session yet, run `pa` in a repository you trust after native sign-in. Review any trust and permission prompts. Enter the first request in the conversation.
-
-> Find where this project parses command-line arguments. Show how it handles an unknown option. Cite the files and leave the code unchanged.
-
-In the default **P** mode, `S1` marks the scheduler's first turn. If it delegates work, you might see `A #1`, the first question assigned to thread A. Open `/threads`, select a thread and press Enter. Press **q** to leave the thread running and return to the main conversation. Once you have the answer, ask a follow-up.
-
-> Which existing test covers that case? If there is none, propose a test in the same style. Don't edit files.
-
-Check the cited test or proposed assertion against the parser. The scheduler can reuse a thread or start a new one with access to earlier findings. Type `/exit`, then run `pa resume --last` in the same directory to see the conversation again.
-
-## Coming from Codex or the pi experiment
-
-- **Codex** — Keep your existing installation. Sign in separately and bring over settings selectively from `~/.codex/config.toml` to `~/.polyact/config.toml`. Start with `pa --no-scheduler` for a single conversation (**S**). Resuming a PolyAct session keeps its saved mode.
-- **pi** — If `~/.polyact` contains both `settings.json` and `models-store.json`, PolyAct defaults to `~/.polyact-cli`. The old `auth.json` is incompatible. Sign in again.
-- **Custom location** — Set `POLYACT_HOME` to an existing private directory before login to override either default. It can hold credentials, conversations and command output.
-
-## Update or roll back
-
-For a registry installation, run `npm install -g @polyact/cli@latest` to update or specify the exact published version to roll back. Confirm with `pa --version`. Run `npm uninstall -g @polyact/cli` to remove the global commands. The profile and session files in your PolyAct home are separate.
-
-For the local npm package, keep the previous tarball. To upgrade or roll back, verify the desired version and rerun the npm install command with that file and the same `--prefix`. Check `pa --version` and `pa pi list`.
-
-For native archives, run the installer again with a new archive and the same installation directory. To switch back to the previous package, run `sh scripts/install/install.sh --rollback` on Linux or `.\scripts\install\install.ps1 -Rollback` in PowerShell. Older builds may be unable to read newer session records. See the [installer guide](../../scripts/install/README.md) for custom paths and checksum verification.

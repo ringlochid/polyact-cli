@@ -2,11 +2,9 @@
 
 # 上手 PolyAct
 
-选一个熟悉的项目，先请 PolyAct 查清一段代码的行为，再追问怎么测试。第二次提问时，可以直接接着上次的结论往下问。
-
 ## 安装命令行工具
 
-推荐使用 Node.js 22.19+ 和 npm 安装 [@polyact/cli](https://www.npmjs.com/package/@polyact/cli)。请确保全局安装目录可写、命令目录在 PATH 中。保留可选依赖，npm 会自动选择对应的原生程序。
+使用 Node.js 22.19+ 和 npm 安装 [@polyact/cli](https://www.npmjs.com/package/@polyact/cli)。保留可选依赖，npm 会自动选择适合本机的程序。
 
 | 支持的平台 | 本版要求 |
 | --- | --- |
@@ -16,12 +14,89 @@
 ```sh
 npm install -g @polyact/cli
 pa --version
-pa pi list google
 ```
 
-`pa` 和 `polyact` 都能启动应用。若要复现本文示例，可运行 `npm install -g @polyact/cli@0.177.5` 固定到本版。PowerShell 限制执行脚本时，可改用 `npm.cmd` 和 `pa.cmd`。如果曾经安装过其他版本，先[检查实际运行的命令](troubleshooting.md#启动和配置)。
+`pa` 和 `polyact` 都能启动应用。其他服务商可直接看[使用 Pi 模型](#使用-pi-模型)。
 
-**下一步** — [使用 ChatGPT 或 OpenAI API 密钥登录](#原生登录)，也可[选用其他服务商](#使用-pi-模型)。登录后[试试只读任务](#连着问两个问题)。
+<details>
+<summary>PowerShell 限制、旧版本与命令路径</summary>
+
+请确认全局安装目录可写，命令目录在 PATH 中。PowerShell 限制执行脚本时，改用 `npm.cmd` 和 `pa.cmd`。如果曾经安装过其他版本，先[检查实际运行的命令](troubleshooting.md#启动和配置)。
+
+</details>
+
+## 原生登录
+
+在信任的项目目录中执行第一条命令，在浏览器里登录 ChatGPT 后再启动 `pa`。
+
+```sh
+pa login
+pa
+```
+
+<details>
+<summary>无浏览器登录、API 密钥和登录状态</summary>
+
+用 `pa login status` 查看状态。浏览器登录成功后会显示 `Logged in using ChatGPT`。本机没有浏览器时，可用 `pa login --device-auth` 在另一台设备上登录。如果想改用 API 密钥，可从已有的环境变量经标准输入传入。
+
+- Bash — `printenv OPENAI_API_KEY | pa login --with-api-key`
+- PowerShell — `$env:OPENAI_API_KEY | pa login --with-api-key`
+
+如果使用访问令牌，在 Bash 运行 `printenv POLYACT_ACCESS_TOKEN | pa login --with-access-token`，在 PowerShell 运行 `$env:POLYACT_ACCESS_TOKEN | pa login --with-access-token`。用 `pa login status` 确认当前登录方式。
+
+这里的 `OPENAI_API_KEY` 只是管道输入的来源。无人值守时，[`pa exec`](automation.md) 可直接读取 `POLYACT_API_KEY`。如果看到 `Not logged in`，先检查两次执行时的 `POLYACT_HOME` 是否一致。退出登录用 `pa logout`。
+
+</details>
+
+## 连着问两个问题
+
+检查项目信任和权限提示，再在主对话中提出只读请求。
+
+> 找到这个项目解析命令行参数的位置。遇到未知选项时，程序会怎么处理？请给出文件路径，保持代码不变。
+
+回答应指出解析参数的位置和遇到未知选项时的行为。若调度器分派了任务，输入 `/threads`，选中线程后按 Enter 查看，按 **q** 返回主对话。可以接着问。
+
+> 哪个现有测试覆盖了这种情况？如果没有，参照已有风格给个测试方案。不要修改文件。
+
+用 `/exit` 退出，在同一目录运行 `pa resume --last` 继续。详见[日常使用](usage.md)。
+
+## 使用 Pi 模型
+
+在终端运行 `pa pi list` 查看模型 ID 和密钥变量名。请先确认服务商可以接收项目指令、对话历史和工具结果。托管模型可能产生费用。
+
+在启动终端通过密钥管理工具设置服务商要求的变量，例如 `GEMINI_API_KEY`。进入信任的项目目录，用账号有权访问的模型启动。
+
+```sh
+pa --model pi/google/gemini-2.5-flash
+```
+
+Gemini API 无需原生登录。启动后可[直接提问](#连着问两个问题)。其他模型和 OpenRouter 登录见[模型配置](configuration.md#使用-pi-模型)。
+
+## 更新与回滚
+
+通过 npm 仓库安装时，用 `npm install -g @polyact/cli@latest` 更新，或指定已发布的完整版本号回退。再用 `pa --version` 核实。运行 `npm uninstall -g @polyact/cli` 卸载全局命令，个人配置和会话仍保存在 PolyAct 主目录中。
+
+固定到本版可用 `npm install -g @polyact/cli@0.177.5`。
+
+<details>
+<summary>离线包升级与回滚</summary>
+
+使用带 Pi 的本地 npm 包时，保留上一版安装包。升级或回退时，用目标版本重新校验并运行同一条 npm 安装命令，保持 `--prefix` 不变，再检查 `pa --version` 和 `pa pi list`。
+
+使用原生包时，用新压缩包再次执行安装命令，保持安装目录一致。要切回上一个包，Linux 执行 `sh scripts/install/install.sh --rollback`，PowerShell 执行 `.\scripts\install\install.ps1 -Rollback`。旧版本可能无法读取新版会话记录。自定义路径和校验压缩包的方法见[安装器说明](../../scripts/install/README.md)。
+
+</details>
+
+## 从 Codex 或 pi 实验版迁移
+
+<details>
+<summary>迁移设置与选择主目录</summary>
+
+- **Codex** — 可以保留原有安装。单独登录 PolyAct，再从 `~/.codex/config.toml` 中挑选需要的设置迁入 `~/.polyact/config.toml`。想先用熟悉的单会话模式（**S**），运行 `pa --no-scheduler`。恢复 PolyAct 会话时会沿用原来的模式。
+- **pi 实验版** — 如果 `~/.polyact` 同时含有 `settings.json` 和 `models-store.json`，PolyAct 默认改用 `~/.polyact-cli`。旧的 `auth.json` 不兼容，请重新登录。
+- **自定义位置** — 登录前将 `POLYACT_HOME` 指向已有的私有目录，可以覆盖上述两种默认位置。这里可能保存凭据、对话和命令输出。
+
+</details>
 
 ## 离线安装
 
@@ -86,57 +161,3 @@ pa.cmd pi list google
 ```
 
 如果 PowerShell 阻止运行 npm 生成的脚本，后续命令也可用 `pa.cmd`。目录查询离线执行，显示模型 ID、协议、上下文窗口及密钥变量名。实际使用托管模型需要联网，并可能产生费用。
-
-## 使用 Pi 模型
-
-在启动终端通过密钥管理工具设置服务商要求的变量，例如 `GEMINI_API_KEY`。进入信任的项目目录，用账号有权访问的模型启动。
-
-```sh
-pa --model pi/google/gemini-2.5-flash
-```
-
-仅用 Gemini API 时可跳过原生登录，直接[试着提问](#连着问两个问题)。服务商可能收到项目指令、对话历史和工具结果。请先确认可以共享这些资料。其他模型、OpenRouter 登录和自定义接口见[模型配置](configuration.md#使用-pi-模型)。
-
-## 原生登录
-
-在自己的项目目录打开终端，执行第一条命令，在浏览器中完成登录后再检查状态。
-
-```sh
-pa login
-pa login status
-```
-
-浏览器登录成功后会显示 `Logged in using ChatGPT`。本机没有浏览器时，可用 `pa login --device-auth` 在另一台设备上登录。如果想改用 API 密钥，可从已有的环境变量经标准输入传入。
-
-- Bash — `printenv OPENAI_API_KEY | pa login --with-api-key`
-- PowerShell — `$env:OPENAI_API_KEY | pa login --with-api-key`
-
-如果使用访问令牌，在 Bash 运行 `printenv POLYACT_ACCESS_TOKEN | pa login --with-access-token`，在 PowerShell 运行 `$env:POLYACT_ACCESS_TOKEN | pa login --with-access-token`。用 `pa login status` 确认当前登录方式。
-
-这里的 `OPENAI_API_KEY` 只是管道输入的来源。无人值守时，[`pa exec`](automation.md) 可直接读取 `POLYACT_API_KEY`。如果看到 `Not logged in`，先检查两次执行时的 `POLYACT_HOME` 是否一致。退出登录用 `pa logout`。
-
-## 连着问两个问题
-
-如果选择了原生登录，在信任的仓库中运行 `pa`。进入会话后，按提示确认项目信任和操作权限。在会话中输入第一个问题。
-
-> 找到这个项目解析命令行参数的位置。遇到未知选项时，程序会怎么处理？请给出文件路径，保持代码不变。
-
-默认的 **P** 模式下，`S1` 表示调度器第一次处理任务。如果它分派了工作，你可能会看到 `A #1`，表示第 1 个问题交给了线程 A。输入 `/threads`，选中线程后按 Enter 查看进度。按 **q** 回到主对话，线程会继续运行。等拿到答案后继续问。
-
-> 哪个现有测试覆盖了这种情况？如果没有，参照已有风格给个测试方案。不要修改文件。
-
-对照参数解析代码，看看它给出的测试或建议的断言是否合适。调度器可以让原线程继续，也可以新开线程查阅之前的结论。输入 `/exit` 退出，再在同一目录的终端执行 `pa resume --last`，就能重新看到这次对话。
-
-## 从 Codex 或 pi 实验版迁移
-
-- **Codex** — 可以保留原有安装。单独登录 PolyAct，再从 `~/.codex/config.toml` 中挑选需要的设置迁入 `~/.polyact/config.toml`。想先用熟悉的单会话模式（**S**），运行 `pa --no-scheduler`。恢复 PolyAct 会话时会沿用原来的模式。
-- **pi 实验版** — 如果 `~/.polyact` 同时含有 `settings.json` 和 `models-store.json`，PolyAct 默认改用 `~/.polyact-cli`。旧的 `auth.json` 不兼容，请重新登录。
-- **自定义位置** — 登录前将 `POLYACT_HOME` 指向已有的私有目录，可以覆盖上述两种默认位置。这里可能保存凭据、对话和命令输出。
-
-## 更新与回滚
-
-通过 npm 仓库安装时，用 `npm install -g @polyact/cli@latest` 更新，或指定已发布的完整版本号回退。再用 `pa --version` 核实。运行 `npm uninstall -g @polyact/cli` 卸载全局命令，个人配置和会话仍保存在 PolyAct 主目录中。
-
-使用带 Pi 的本地 npm 包时，保留上一版安装包。升级或回退时，用目标版本重新校验并运行同一条 npm 安装命令，保持 `--prefix` 不变，再检查 `pa --version` 和 `pa pi list`。
-
-使用原生包时，用新压缩包再次执行安装命令，保持安装目录一致。要切回上一个包，Linux 执行 `sh scripts/install/install.sh --rollback`，PowerShell 执行 `.\scripts\install\install.ps1 -Rollback`。旧版本可能无法读取新版会话记录。自定义路径和校验压缩包的方法见[安装器说明](../../scripts/install/README.md)。

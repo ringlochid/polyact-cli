@@ -158,6 +158,8 @@ For HTTP `add`, `--oauth-client-id <ID>` selects a pre-registered client. `--oau
 
 Every operation under `pa plugin` and `pa plugin marketplace` accepts `--json`. For add and remove, use `PLUGIN@MARKETPLACE` or `PLUGIN` with `-m`, `--marketplace <NAME>`.
 
+OpenAI provides the default remote marketplace (`openai-curated-remote`). Sign in with ChatGPT to access it.
+
 | Command | Effect |
 | --- | --- |
 | `pa plugin list` | List plugins. Filter by `-m`, `--marketplace <NAME>`. `--available --json` includes uninstalled plugins. |

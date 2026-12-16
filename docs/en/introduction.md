@@ -28,7 +28,7 @@ with `/threads`.
 
 In this diagram from the experiment, yellow marks the current task and blue
 marks the shared log. The sizes are illustrative. The middle panel shows the
-particular subagent tool used in the study.
+single agent with a subagent tool (+Subagent) used in the study.
 
 ## Who decides?
 

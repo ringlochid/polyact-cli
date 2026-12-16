@@ -6,6 +6,8 @@ param(
     [string]$Package,
     [Parameter(ParameterSetName = 'Install')]
     [string]$Sha256,
+    [Parameter(Mandatory, ParameterSetName = 'Release')]
+    [switch]$Release,
     [Parameter(Mandatory, ParameterSetName = 'Rollback')]
     [switch]$Rollback,
     [string]$Prefix,
@@ -19,13 +21,15 @@ if ($Help) {
     $arguments += '--help'
 } else {
     if ($Prefix) { $arguments += @('--prefix', $Prefix) }
-    if ($Rollback) {
+    if ($Release) {
+        $arguments += '--release'
+    } elseif ($Rollback) {
         $arguments += '--rollback'
     } elseif ($Package) {
         if ($PSBoundParameters.ContainsKey('Sha256')) { $arguments += "--sha256=$Sha256" }
         $arguments += @('--', $Package)
     } else {
-        throw 'Supply -Package <directory or archive>, -Rollback, or -Help.'
+        throw 'Supply -Package <directory or archive>, -Release, -Rollback, or -Help.'
     }
 }
 

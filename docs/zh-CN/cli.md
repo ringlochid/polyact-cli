@@ -158,6 +158,8 @@ HTTP 的 `add` 可用 `--oauth-client-id <ID>` 指定预注册客户端。`--oau
 
 `pa plugin` 和 `pa plugin marketplace` 下的每项操作均可加 `--json`。安装和卸载插件时，用 `PLUGIN@MARKETPLACE`，或传入 `PLUGIN` 并用 `-m`、`--marketplace <NAME>` 指定市场。
 
+默认远程插件市场（`openai-curated-remote`）由 OpenAI 提供，需要使用 ChatGPT 登录才能访问。
+
 | 命令 | 作用 |
 | --- | --- |
 | `pa plugin list` | 列出插件，用 `-m`、`--marketplace <NAME>` 筛选市场。`--available --json` 同时显示未安装的插件。 |

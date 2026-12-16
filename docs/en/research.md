@@ -8,21 +8,21 @@ only a task description and whoever writes it may omit a requirement.
 and answers. Each thread keeps its own tool history. Other threads can retrieve
 the steps behind an answer when they need them.
 
-The experiments below used the **pi research prototype**. The current Rust CLI
+The experiments below used the **pi research implementation**. The current Rust CLI
 implements the same idea on a different base. Its performance can differ.
 
-[Interactive replay](https://ringlochid.github.io/polyact-research/polyact_stepper.html) · [HF Space](https://huggingface.co/spaces/ringlochid/polyact) · [Blog](https://ringlochid.github.io/polyact-research/blog/)
+[Interactive replay](https://ringlochid.me/polyact-research/polyact_stepper.html) · [HF Space](https://huggingface.co/spaces/ringlochid/polyact) · [Blog](https://ringlochid.me/posts/how-should-agents-share-context/)
 
 ## What was compared?
 
-The single agent works in one context and compacts its history as needed.
-The second setup gives that agent a subagent tool. It decides whether to delegate
+The **single agent (Single)** works in one context and compacts its history as needed.
+The **single agent with a subagent tool (+Subagent)** decides whether to delegate
 and what to tell the subagent. In PolyAct the scheduler assigns work to threads
 that can consult the shared log.
 
 The standard benchmark sessions group independent tasks from one repository.
 Each task has its own container and score. To test whether earlier work carries
-over, the authors also wrote seven sessions with ten tasks each. In each of
+over, the authors also wrote seven **sessions with dependencies**, each with ten tasks. In each of
 these sessions the tasks share a container and later tasks depend on earlier results.
 
 ## Replay a change of requirements
@@ -59,8 +59,8 @@ results without inheriting all nine investigations.
 </details>
 
 PolyAct solved 9 of 10 tasks here. This session had the largest gap against
-the single agent among seven hand-written sessions. Across all seven,
-PolyAct solved **49/70**, the agent with a subagent tool **38/70** and the
+the single agent among the seven sessions with dependencies. Across all seven,
+PolyAct solved **49/70**, +Subagent **38/70** and the
 single agent **22/70**. Of 42 dependencies on state in the container, the
 scheduler got the order right in 41. Of 42 dependencies on information held
 in an earlier context, 29 stayed on the same thread. The other 13 crossed
@@ -68,48 +68,52 @@ threads and relied on the log.
 
 ## What changed across benchmarks?
 
-Each comparison held the underlying agent loop, working tools and model settings
+Each comparison held the base harness, tools and model settings
 constant. The study used GPT-6.1 Sol and GPT-6 Luna at medium reasoning effort,
-with one scored run per task per setup. The main experiments used a 60,000-token window
+with one run per task per structure. The main experiments used a 60,000-token window
 per context to test how each system handled limited space.
 
-The table gives tasks solved. **+Sub** is the single agent with a subagent
-tool. Cost and elapsed time are ratios for PolyAct relative to the single agent.
+The table gives tasks solved. Cost and elapsed time are ratios for PolyAct relative to Single.
 Costs use recorded model list prices and exclude grading. Timing runs from
 the start of the first model call to the end of the last. For benchmarks,
 the analysis splits session cost and time evenly among tasks before exclusions
 and sums the retained shares. A dash means the
-paper reports no comparison. Batch sizes are tasks per session.
+paper reports no comparison. For sessions, **together** means all tasks in one
+message. **One-by-one** means the harness sends tasks one by one without
+waiting for answers. Task counts under Delivery are per session.
 
-| Task set | Delivery | Tasks | Single | +Sub | PolyAct | Cost | Time |
+| Task set | Delivery | Tasks | Single | +Subagent | PolyAct | Cost | Time |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| SWE-Atlas QnA · Sol | Single | 66 | 35 | — | 41 | 1.63× | 1.31× |
-| QnA · Luna | Single | 75 | 15 | — | 21 | 2.52× | 2.56× |
-| SWE-bench Pro · Luna | Single | 240 | 188 | — | 215 | 2.89× | 2.10× |
-| Terminal-Bench-Science · Sol | Single | 59 | 21 | 23 | 18 | 1.05× | 1.15× |
-| QnA · Sol | Together | 66 | 13 | 29 | 34 | 2.65× | 0.54× |
-| QnA · Sol, 272k | Together | 66 | 33 | — | 35 | 3.13× | 0.55× |
-| SWE-bench Pro · Luna | 5 together | 240 | 119 | 121 | 207 | 3.73× | 1.77× |
-| SWE-bench Pro · Luna | 10 together | 240 | 78 | 89 | 206 | 6.57× | 2.38× |
-| QnA · Sol | One by one | 66 | 39 | 35 | 39 | 0.53× | 0.15× |
-| SWE-bench Pro · Luna | 20 one by one | 240 | 192 | 181 | 206 | 1.87× | 0.36× |
-| SWE-bench Pro · Luna | 40 one by one | 240 | 196 | 200 | 206 | 2.07× | 0.21× |
-| Dependent tasks · Sol | 10 together | 70 | 22 | 38 | 49 | 1.30× | 0.67× |
+| SWE-Atlas Codebase QnA · Sol | Single tasks | 66 | 35 | — | 41 | 1.63× | 1.31× |
+| QnA · Luna | Single tasks | 75 | 15 | — | 21 | 2.52× | 2.56× |
+| SWE-bench Pro · Luna | Single tasks | 240 | 188 | — | 215 | 2.89× | 2.10× |
+| Terminal-Bench-Science · Sol | Single tasks | 59 | 21 | 23 | 18 | 1.05× | 1.15× |
+| QnA · Sol | 7 sessions, together | 66 | 13 | 29 | 34 | 2.65× | 0.54× |
+| QnA · Sol, 272k | 7 sessions, together | 66 | 33 | — | 35 | 3.13× | 0.55× |
+| SWE-bench Pro · Luna | 5 tasks, together | 240 | 119 | 121 | 207 | 3.73× | 1.77× |
+| SWE-bench Pro · Luna | 10 tasks, together | 240 | 78 | 89 | 206 | 6.57× | 2.38× |
+| QnA · Sol | 7 sessions, one-by-one | 66 | 39 | 35 | 39 | 0.53× | 0.15× |
+| SWE-bench Pro · Luna | 20 tasks, one-by-one | 240 | 192 | 181 | 206 | 1.87× | 0.36× |
+| SWE-bench Pro · Luna | 40 tasks, one-by-one | 240 | 196 | 200 | 206 | 2.07× | 0.21× |
+| Sessions with dependencies · Sol | 10 tasks, together | 70 | 22 | 38 | 49 | 1.30× | 0.67× |
 
-**How tasks arrive matters.** With ten SWE-bench Pro tasks in one message,
+**How tasks arrive matters.** With ten SWE-bench Pro tasks together,
 PolyAct solved 128 more tasks across the 24 sessions but took 2.38 times as
-long. When tasks arrived 30 seconds apart without waiting for replies,
-elapsed time was 15–36% of the single agent's across the three settings.
-Concurrency varied between systems. On long single science tasks the result was inconclusive.
+long. In the three one-by-one settings, the harness scheduled
+messages for 0, 30, 60 seconds and so on from the start of each session,
+without waiting for replies. The single agent queued later tasks while busy.
+Each incoming message notified the PolyAct scheduler. Across these settings,
+PolyAct took 15–36% as long as the single agent.
+The study did not control for concurrency. On Terminal-Bench-Science the result was inconclusive.
 
-![Difference in solve rates with 95% paired bootstrap intervals. The largest gain was 53.3 percentage points on SWE-bench Pro with ten tasks per message.](../assets/results.png)
+![Difference in solve rates with 95% paired bootstrap intervals. The largest gain was 53.3 percentage points on SWE-bench Pro with ten tasks together.](../assets/results.png)
 
 The chart shows the difference in solve rates in percentage points. Each bar
 spans a 95% paired bootstrap interval from 10,000 resamples, keeping tasks in
 a session together. An interval crossing zero leaves the direction uncertain.
 The intervals have no correction for the number of comparisons.
 
-**Did the first instructions stick?** In a separate QnA test, the user asked
+**Did the opening instructions stick?** In a separate QnA test, the user asked
 once for a `Summary:` line first, a `Files:` line last and no Markdown headings.
 With tasks arriving one by one, PolyAct followed all three rules in all 67
 answers. The single agent followed each rule in 35, 29 and 54 answers,

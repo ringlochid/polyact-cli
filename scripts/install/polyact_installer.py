@@ -1,4 +1,4 @@
-"""Install a local PolyAct package with the same checks on every platform."""
+"""Install a PolyAct release or local package with the same checks on every platform."""
 
 from __future__ import annotations
 
@@ -11,6 +11,7 @@ import platform
 import re
 import shutil
 import stat
+import subprocess
 import sys
 import tarfile
 import tempfile
@@ -339,6 +340,57 @@ def default_prefix() -> Path:
     return Path.home() / ".local/share/polyact"
 
 
+RELEASE = "0.177.5"
+DIGESTS = {
+    "x86_64-pc-windows-msvc": "7d9a8dbee5aaf2edb6214d829a6c31b805508d128c245b074182e17d57a50c8e",
+    "x86_64-unknown-linux-gnu": "ec5e843539521cdd32b08ab45b227d2a33ce7e6c8a8bc4c76c2e80c5a03241c0",
+}
+
+
+def install_release(prefix: Path) -> str:
+    targets = host_targets().intersection(DIGESTS)
+    if not targets:
+        raise ValueError("This release supports Windows x64 and Linux x64 (glibc)")
+    target = targets.pop()
+    filename = f"polyact-{RELEASE}-{target}-pi.tgz"
+    with tempfile.TemporaryDirectory(prefix="polyact-download-") as tmp:
+        archive = Path(tmp) / filename
+        subprocess.run(
+            ["gh", "release", "download", f"v{RELEASE}", "--repo",
+             "github.com/ringlochid/polyact-cli", "--pattern", filename,
+             "--dir", tmp],
+            check=True,
+        )
+        native = Path(tmp) / "native"
+        native.mkdir()
+        with archive.open("rb") as stream:
+            digest = hashlib.sha256()
+            for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+                digest.update(chunk)
+            if digest.hexdigest() != DIGESTS[target]:
+                raise ValueError("Release SHA-256 mismatch")
+            stream.seek(0)
+            # Keep the native runtime only. Never extract arbitrary archive paths.
+            remaining = {f"package/vendor/{target}/{name}": name
+                         for name in runtime_files() | MATERIALS | {MANIFEST}}
+            with tarfile.open(fileobj=stream, mode="r|gz") as package:
+                for member in package:
+                    name = remaining.pop(member.name, None)
+                    if name is None:
+                        continue
+                    if not member.isfile():
+                        raise ValueError(f"Invalid native file: {name}")
+                    path = native / name
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    with package.extractfile(member) as src, path.open("xb") as dst:
+                        shutil.copyfileobj(src, dst)
+                    if not remaining:
+                        break
+        if remaining or validate(native) != RELEASE:
+            raise ValueError("Incomplete or mismatched PolyAct release")
+        return install(prefix, native, None)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -356,16 +408,22 @@ def main() -> int:
         action="store_true",
         help="switch to the previous installed release",
     )
+    parser.add_argument("--release", action="store_true",
+                        help=f"download the native CLI from v{RELEASE} with GitHub CLI")
     args = parser.parse_args()
-    if args.rollback == (args.package is not None) or (
-        args.rollback and args.sha256 is not None
-    ):
-        parser.error("provide either a local package or --rollback")
+    if sum((args.release, args.rollback, args.package is not None)) != 1:
+        parser.error("provide a local package, --release or --rollback")
+    if args.sha256 is not None and args.package is None:
+        parser.error("--sha256 requires a local package")
     prefix = args.prefix.expanduser().absolute()
     try:
-        version = install(prefix, args.package, args.sha256)
+        if args.release:
+            version = install_release(prefix)
+        else:
+            version = install(prefix, args.package, args.sha256)
     except (
         ValueError,
+        subprocess.CalledProcessError,
         OSError,
         tarfile.TarError,
         zipfile.BadZipFile,
