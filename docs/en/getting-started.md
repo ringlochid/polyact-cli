@@ -19,7 +19,7 @@ pa --version
 pa pi list google
 ```
 
-Both `pa` and `polyact` launch the same application. Pin this candidate with `npm install -g @polyact/cli@0.177.5-rc.2` to reproduce the examples. On PowerShell, use `npm.cmd` and `pa.cmd` if script execution is restricted. If you have an earlier installation, [check which command the shell runs](troubleshooting.md#startup-and-configuration).
+Both `pa` and `polyact` launch the same application. Pin this version with `npm install -g @polyact/cli@0.177.5` to reproduce the examples. On PowerShell, use `npm.cmd` and `pa.cmd` if script execution is restricted. If you have an earlier installation, [check which command the shell runs](troubleshooting.md#startup-and-configuration).
 
 **Next step** — [Sign in with ChatGPT or an OpenAI API key](#native-sign-in), or [start with another provider](#start-with-a-pi-model). After sign-in, [try a read-only task](#ask-two-connected-questions).
 

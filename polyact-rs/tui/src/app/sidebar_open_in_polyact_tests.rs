@@ -145,7 +145,7 @@ async fn open_in_polyact_scenario() -> Result<()> {
     let output = requests[1].function_call_output("open-plan")["output"].to_string();
     assert!(output.contains(&caller_id.to_string()), "{output}");
     insta::assert_snapshot!(
-        "open_in_codex_model",
+        "open_in_polyact_model",
         context_snapshot::format_request_history_snapshot(
             "The model opens a workspace file and receives a queued result while the calling thread is in the background.",
             &requests,

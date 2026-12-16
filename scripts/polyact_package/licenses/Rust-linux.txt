@@ -1,0 +1,29 @@
+Additional Linux Cargo build components
+
+PolyAct selects the Apache-2.0 option for the following components.
+See LICENSE for the complete terms. These components may include build tools.
+
+crc-catalog 2.4.0
+https://static.crates.io/crates/crc-catalog/crc-catalog-2.4.0.crate
+SHA-256 19d374276b40fb8bbdee95aef7c7fa6b5316ec764510eb64b8dd0e2ed0d7e7f5
+Cargo authors: Akhil Velagapudi <akhilvelagapudi@gmail.com>
+
+etherparse 0.21.1
+https://static.crates.io/crates/etherparse/etherparse-0.21.1.crate
+SHA-256 c78ea1640fbca18d7d2c7459be6db63705ca8cce8a18be4045f4ad7a1e7c4311
+Cargo authors: Julian Schmid <info@julianschmid.name>
+
+linux-keyutils 0.2.4
+https://static.crates.io/crates/linux-keyutils/linux-keyutils-0.2.4.crate
+SHA-256 761e49ec5fd8a5a463f9b84e877c373d888935b71c6be78f3767fe2ae6bed18e
+Cargo authors: landhb <landhb@users.noreply.github.com>
+
+rama-unix 0.3.0-alpha.4
+https://static.crates.io/crates/rama-unix/rama-unix-0.3.0-alpha.4.crate
+SHA-256 91acb16d571428ba4cece072dfab90d2667cdfa910a7b3cb4530c3f31542d708
+Cargo authors: Glen De Cauwsemaecker <glen@plabayo.tech>
+
+socks5-protocol 0.3.5
+https://static.crates.io/crates/socks5-protocol/socks5-protocol-0.3.5.crate
+SHA-256 24b4925e3858bd0a1ac69668653234b4bebb0d4cd32a111c31057837d3d99117
+Cargo authors: spacemeowx2 <spacemeowx2@gmail.com>

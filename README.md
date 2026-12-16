@@ -34,15 +34,15 @@ npm install -g @polyact/cli
 
 The [npm package](https://www.npmjs.com/package/@polyact/cli) includes the native
 CLI, ripgrep and the Pi model bridge. Use Node.js 22.19+ and npm on **Windows x64**
-or **Linux x64** with glibc 2.39+ and OpenSSL 3. This release is a candidate
-(`0.177.5-rc.2`). See the [installation guide](docs/en/getting-started.md)
-for sandbox requirements, offline packages and updates.
+or **Linux x64** with glibc 2.39+ and OpenSSL 3. Read the [0.177.5 release notes](RELEASE-NOTES.md) or the
+[installation guide](docs/en/getting-started.md) for sandbox requirements,
+offline packages and updates.
 
 Before building or testing from source, run `python prepare_source.py` once at the repository root with Python 3.11+. See [source preparation](UPSTREAM.md#source-preparation).
 
-The [rc.2 changes](UPSTREAM.md#changes-since-the-npm-candidate)
+The [changes in 0.177.5](UPSTREAM.md#changes-since-the-npm-candidate)
 include squash-aware cleanup, MCP response limits and confirmation for Ctrl+C during a running process.
-Check `pa --version` after installing. Versions before rc.2 predate these changes.
+Run `pa --version` after installing to check which build your shell starts.
 
 After installing, open a trusted project directory. Run these commands to sign in with ChatGPT and start a session.
 

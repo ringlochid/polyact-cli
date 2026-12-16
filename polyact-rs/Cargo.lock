@@ -296,7 +296,7 @@ checksum = "2a4385e2e34eb35d6b3efe798b9eb88096925d87726c0798709bf56d9ed84af3"
 
 [[package]]
 name = "app_test_support"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "base64 0.22.1",
@@ -1980,7 +1980,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-agent-graph-store"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "polyact-protocol",
  "polyact-state",
@@ -1995,7 +1995,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-agent-identity"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "base64 0.22.1",
@@ -2015,7 +2015,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-agent-message-board-client"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "chrono",
@@ -2038,7 +2038,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-agent-message-board-extension"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "polyact-agent-message-board-client",
  "polyact-config",
@@ -2057,7 +2057,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-agent-message-board-host"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "chrono",
  "polyact-agent-message-board-client",
@@ -2074,7 +2074,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-agent-roles"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "polyact-config",
  "polyact-file-system",
@@ -2087,7 +2087,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-analytics"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "polyact-app-server-protocol",
  "polyact-features",
@@ -2116,7 +2116,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-ansi-escape"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "ansi-to-tui",
  "pretty_assertions",
@@ -2127,7 +2127,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-api"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "assert_matches",
@@ -2168,7 +2168,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-app-server"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "app_test_support",
@@ -2293,7 +2293,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-app-server-client"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "polyact-api",
  "polyact-app-server",
@@ -2333,7 +2333,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-app-server-daemon"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "blake3",
@@ -2366,7 +2366,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-app-server-protocol"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "base64 0.22.1",
@@ -2401,11 +2401,11 @@ dependencies = [
 
 [[package]]
 name = "polyact-app-server-protocol-noop-macros"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 
 [[package]]
 name = "polyact-app-server-remote-client"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "polyact-app-server-protocol",
  "polyact-uds",
@@ -2425,7 +2425,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-app-server-test-client"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "clap",
@@ -2448,7 +2448,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-app-server-transport"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "axum",
@@ -2499,7 +2499,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-apply-patch"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "assert_cmd",
@@ -2520,7 +2520,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-arg0"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "polyact-apply-patch",
@@ -2545,7 +2545,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-async-utils"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "pretty_assertions",
  "rand 0.9.3",
@@ -2555,7 +2555,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-attachment-store"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "pretty_assertions",
  "serde",
@@ -2565,7 +2565,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-aws-auth"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "aws-config",
  "aws-credential-types",
@@ -2591,7 +2591,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-backend-client"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "base64 0.22.1",
@@ -2618,7 +2618,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-backend-openapi-models"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "serde",
  "serde_json",
@@ -2627,7 +2627,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-build-info"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "polyact-install-context",
  "pretty_assertions",
@@ -2640,7 +2640,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-bwrap"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "cc",
  "libc",
@@ -2649,7 +2649,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-chatgpt"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "base64 0.22.1",
@@ -2673,7 +2673,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-cli"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "app_test_support",
@@ -2777,7 +2777,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-client"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "polyact-http-client",
  "eventsource-stream",
@@ -2791,7 +2791,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-cloud-client"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "async-stream",
@@ -2822,7 +2822,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-cloud-config"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "base64 0.22.1",
  "chrono",
@@ -2852,7 +2852,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-code-mode"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "polyact-code-mode-protocol",
  "polyact-http-client",
@@ -2876,7 +2876,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-code-mode-host"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "axum",
@@ -2908,7 +2908,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-code-mode-protocol"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "polyact-protocol",
  "glob",
@@ -2927,7 +2927,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-code-mode-runtime"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "base64 0.22.1",
  "polyact-code-mode-protocol",
@@ -2951,11 +2951,11 @@ dependencies = [
 
 [[package]]
 name = "polyact-collaboration-mode-templates"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 
 [[package]]
 name = "polyact-config"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "base64 0.22.1",
@@ -3010,7 +3010,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-config-schema"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "clap",
@@ -3019,7 +3019,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-connectors"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "polyact-config",
@@ -3041,7 +3041,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-connectors-extension"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "polyact-connectors",
  "polyact-core-plugins",
@@ -3055,7 +3055,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-context-fragments"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "polyact-protocol",
  "polyact-protocol-test-support",
@@ -3066,7 +3066,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-core"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "arc-swap",
@@ -3233,7 +3233,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-core-api"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "polyact-analytics",
  "polyact-app-server-protocol",
@@ -3257,7 +3257,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-core-plugin-common"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "polyact-utils-absolute-path",
  "semver",
@@ -3268,7 +3268,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-core-plugins"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "base64 0.22.1",
@@ -3330,7 +3330,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-diagnostics"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "libc",
  "pretty_assertions",
@@ -3338,7 +3338,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-direct-tool-timing"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "polyact-utils-critical-path",
  "pretty_assertions",
@@ -3349,7 +3349,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-environment-id"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "polyact-protocol",
@@ -3363,7 +3363,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-exec"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "assert_cmd",
@@ -3419,7 +3419,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-exec-server"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "arc-swap",
@@ -3494,7 +3494,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-exec-server-cli"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "assert_matches",
@@ -3538,7 +3538,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-exec-server-protocol"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "base64 0.22.1",
  "polyact-file-system",
@@ -3556,7 +3556,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-exec-server-test-support"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "polyact-exec-server",
@@ -3571,7 +3571,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-execpolicy"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "clap",
@@ -3590,7 +3590,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-execpolicy-rules"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "caseless",
  "polyact-utils-absolute-path",
@@ -3603,7 +3603,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-experimental-api-macros"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -3612,7 +3612,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-extension-api"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "polyact-api",
  "polyact-config",
@@ -3635,7 +3635,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-extension-items"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "polyact-utils-absolute-path",
  "polyact-utils-path-uri",
@@ -3649,7 +3649,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-external-agent-migration"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "chrono",
  "polyact-analytics",
@@ -3680,7 +3680,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-features"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "polyact-network-policy-types",
  "polyact-protocol",
@@ -3694,7 +3694,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-feedback"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "bytes",
@@ -3722,7 +3722,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-file-search"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "clap",
@@ -3739,7 +3739,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-file-system"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "bytes",
  "polyact-protocol",
@@ -3753,7 +3753,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-file-watcher"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "notify",
  "pretty_assertions",
@@ -3764,7 +3764,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-git-attribution"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "polyact-backend-client",
  "polyact-extension-api",
@@ -3781,7 +3781,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-git-utils"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "chrono",
@@ -3809,7 +3809,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-goal-extension"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "chrono",
@@ -3834,7 +3834,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-guardian-context"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "polyact-context-fragments",
  "polyact-history",
@@ -3850,7 +3850,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-guardian-reviewer"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "polyact-analytics",
@@ -3888,7 +3888,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-guardian-v2"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "base64 0.22.1",
@@ -3933,7 +3933,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-guardian-v3"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "chrono",
@@ -3975,7 +3975,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-history"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "polyact-protocol",
@@ -3991,7 +3991,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-history-notes-extension"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "polyact-analytics",
  "polyact-client",
@@ -4019,7 +4019,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-home"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "polyact-extension-api",
  "polyact-utils-absolute-path",
@@ -4031,7 +4031,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-hooks"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "async-channel",
@@ -4061,7 +4061,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-http-client"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "bytes",
  "polyact-utils-cargo-bin",
@@ -4102,7 +4102,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-http-headers-helper"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "polyact-utils-process",
@@ -4115,7 +4115,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-image-generation-extension"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "base64 0.22.1",
  "polyact-api",
@@ -4146,7 +4146,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-install-context"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "polyact-utils-absolute-path",
  "polyact-utils-home-dir",
@@ -4159,7 +4159,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-keyring-store"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "keyring",
  "pretty_assertions",
@@ -4170,7 +4170,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-linux-sandbox"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "async-lock",
  "clap",
@@ -4206,7 +4206,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-lmstudio"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "polyact-core",
  "polyact-http-client",
@@ -4221,7 +4221,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-login"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "base64 0.22.1",
@@ -4270,7 +4270,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-mcp"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "arc-swap",
@@ -4326,7 +4326,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-mcp-extension"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "axum",
@@ -4359,7 +4359,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-memories-extension"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "polyact-core",
  "polyact-extension-api",
@@ -4381,7 +4381,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-memories-read"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "polyact-protocol",
  "polyact-shell-command",
@@ -4391,7 +4391,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-memories-write"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "base64 0.22.1",
@@ -4431,7 +4431,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-mermaid"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "insta",
  "pretty_assertions",
@@ -4440,7 +4440,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-message-board"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "base64 0.22.1",
  "caseless",
@@ -4466,7 +4466,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-message-board-mcp"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "axum",
@@ -4499,7 +4499,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-message-history"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "polyact-config",
  "memchr",
@@ -4513,7 +4513,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-model-provider"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "base64 0.22.1",
@@ -4553,7 +4553,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-model-provider-info"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "polyact-client",
  "polyact-http-client",
@@ -4571,7 +4571,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-models-manager"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "chrono",
  "polyact-http-client",
@@ -4592,7 +4592,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-multi-env-copy-file"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "polyact-config",
@@ -4618,7 +4618,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-mxc-sandbox"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "polyact-network-proxy",
@@ -4638,7 +4638,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-network-policy-types"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "schemars 0.8.22",
  "serde",
@@ -4646,7 +4646,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-network-proxy"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "aws-credential-types",
@@ -4700,7 +4700,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-ollama"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "assert_matches",
  "async-stream",
@@ -4721,7 +4721,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-otel"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "arc-swap",
  "bytes",
@@ -4765,7 +4765,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-otel-trace-websocket"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "axum",
@@ -4776,7 +4776,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-plugin"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "polyact-config",
  "polyact-core-plugin-common",
@@ -4791,7 +4791,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-plugin-archive-verification"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "app_test_support",
@@ -4820,7 +4820,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-plugin-host"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "polyact-utils-cargo-bin",
  "polyact-utils-process",
@@ -4837,7 +4837,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-process-hardening"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "libc",
  "pretty_assertions",
@@ -4845,7 +4845,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-prompts"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "polyact-collaboration-mode-templates",
@@ -4865,7 +4865,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-protocol"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "chardetng",
@@ -4913,14 +4913,14 @@ dependencies = [
 
 [[package]]
 name = "polyact-protocol-test-support"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "polyact-protocol",
 ]
 
 [[package]]
 name = "polyact-queue-extension"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "polyact-core",
@@ -4942,7 +4942,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-realtime-webrtc"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "polyact-build-info",
@@ -4961,7 +4961,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-response-debug-context"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "base64 0.22.1",
  "polyact-api",
@@ -4973,7 +4973,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-responses-api-proxy"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "bytes",
@@ -4997,7 +4997,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-rmcp-client"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "axum",
@@ -5050,7 +5050,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-rollout"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "chrono",
@@ -5084,7 +5084,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-rollout-trace"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "polyact-code-mode",
@@ -5103,7 +5103,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-runtime-agent-instance"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "base64 0.22.1",
  "bytes",
@@ -5132,7 +5132,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-sandboxing"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "polyact-mxc-sandbox",
@@ -5160,7 +5160,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-secrets"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "age",
  "anyhow",
@@ -5181,7 +5181,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-shell-command"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "base64 0.22.1",
@@ -5205,7 +5205,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-skills"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "polyact-protocol",
  "polyact-shell-command",
@@ -5222,7 +5222,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-skills-extension"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "assert_matches",
  "blake3",
@@ -5261,7 +5261,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-state"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "chrono",
@@ -5292,7 +5292,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-statsig"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "bytes",
@@ -5316,7 +5316,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-tcp-tunnel"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "bytes",
@@ -5342,7 +5342,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-terminal-detection"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "pretty_assertions",
  "supports-color 3.0.2",
@@ -5351,7 +5351,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-test-binary-support"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "polyact-arg0",
  "tempfile",
@@ -5359,7 +5359,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-thread-context-ids"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "polyact-protocol",
  "polyact-thread-context-ids-test-support",
@@ -5369,14 +5369,14 @@ dependencies = [
 
 [[package]]
 name = "polyact-thread-context-ids-test-support"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "polyact-thread-context-ids",
 ]
 
 [[package]]
 name = "polyact-thread-manager-sample"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "clap",
@@ -5387,7 +5387,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-thread-store"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "caseless",
  "chrono",
@@ -5420,14 +5420,14 @@ dependencies = [
 
 [[package]]
 name = "polyact-tool-call-id"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "serde",
 ]
 
 [[package]]
 name = "polyact-tools"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "bitflags 2.13.1",
  "polyact-attachment-store",
@@ -5453,7 +5453,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-tui"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "app_test_support",
@@ -5599,7 +5599,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-turn-milestones"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "polyact-protocol",
  "pretty_assertions",
@@ -5607,7 +5607,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-uds"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "async-io",
  "libc",
@@ -5621,7 +5621,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-user-input"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "polyact-protocol",
@@ -5635,7 +5635,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-user-verification"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "base64 0.22.1",
  "block2",
@@ -5656,7 +5656,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-utils-absolute-path"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "dirs",
  "dunce",
@@ -5670,14 +5670,14 @@ dependencies = [
 
 [[package]]
 name = "polyact-utils-approval-presets"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "polyact-protocol",
 ]
 
 [[package]]
 name = "polyact-utils-audio"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "base64 0.22.1",
  "polyact-protocol",
@@ -5692,7 +5692,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-utils-cache"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "lru",
  "sha1 0.10.6",
@@ -5701,7 +5701,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-utils-cached-str"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "schemars 0.8.22",
  "serde",
@@ -5712,7 +5712,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-utils-cargo-bin"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "assert_cmd",
  "runfiles",
@@ -5721,7 +5721,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-utils-cli"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "clap",
  "polyact-protocol",
@@ -5733,25 +5733,25 @@ dependencies = [
 
 [[package]]
 name = "polyact-utils-critical-path"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "pretty_assertions",
 ]
 
 [[package]]
 name = "polyact-utils-elapsed"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 
 [[package]]
 name = "polyact-utils-fuzzy-match"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "nucleo",
 ]
 
 [[package]]
 name = "polyact-utils-git-discovery"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "polyact-git-utils",
  "polyact-utils-absolute-path",
@@ -5764,14 +5764,14 @@ dependencies = [
 
 [[package]]
 name = "polyact-utils-head-tail-buffer"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "pretty_assertions",
 ]
 
 [[package]]
 name = "polyact-utils-home-dir"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "polyact-utils-absolute-path",
  "dirs",
@@ -5781,7 +5781,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-utils-image"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "base64 0.22.1",
  "blake3",
@@ -5797,7 +5797,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-utils-json-to-toml"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "pretty_assertions",
  "serde_json",
@@ -5806,7 +5806,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-utils-model-facing-id"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "blake3",
  "pretty_assertions",
@@ -5819,7 +5819,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-utils-oss"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "polyact-http-client",
  "polyact-lmstudio",
@@ -5831,7 +5831,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-utils-output-truncation"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "polyact-protocol",
  "polyact-utils-string",
@@ -5841,7 +5841,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-utils-path"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "polyact-utils-absolute-path",
  "dunce",
@@ -5852,7 +5852,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-utils-path-uri"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "base64 0.22.1",
  "polyact-utils-absolute-path",
@@ -5868,7 +5868,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-utils-plugins"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "polyact-exec-server-protocol",
  "polyact-utils-absolute-path",
@@ -5878,7 +5878,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-utils-process"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "pretty_assertions",
  "tokio",
@@ -5886,7 +5886,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-utils-pty"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "polyact-utils-cargo-bin",
@@ -5906,7 +5906,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-utils-redacted-string"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "schemars 0.8.22",
  "serde",
@@ -5914,14 +5914,14 @@ dependencies = [
 
 [[package]]
 name = "polyact-utils-rustls-provider"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "rustls",
 ]
 
 [[package]]
 name = "polyact-utils-sandbox-summary"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "polyact-protocol",
  "polyact-utils-absolute-path",
@@ -5931,7 +5931,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-utils-sleep-inhibitor"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "core-foundation 0.9.4",
  "libc",
@@ -5941,14 +5941,14 @@ dependencies = [
 
 [[package]]
 name = "polyact-utils-stream-parser"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "pretty_assertions",
 ]
 
 [[package]]
 name = "polyact-utils-string"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "pretty_assertions",
  "regex-lite",
@@ -5958,14 +5958,14 @@ dependencies = [
 
 [[package]]
 name = "polyact-utils-template"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "pretty_assertions",
 ]
 
 [[package]]
 name = "polyact-v8-poc"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "pretty_assertions",
  "v8",
@@ -5973,7 +5973,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-voice-host"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "polyact-install-context",
@@ -6002,7 +6002,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-web-search-extension"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "polyact-api",
  "polyact-core",
@@ -6026,7 +6026,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-websocket-auth"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "base64 0.22.1",
@@ -6045,7 +6045,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-websocket-client"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "polyact-http-client",
  "polyact-utils-rustls-provider",
@@ -6062,7 +6062,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-windows-sandbox"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "base64 0.22.1",
@@ -6092,7 +6092,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-windows-sandbox-service"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "polyact-cloud-config",
@@ -6110,14 +6110,14 @@ dependencies = [
 
 [[package]]
 name = "polyact-windows-sandbox-test-support"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "dirs",
 ]
 
 [[package]]
 name = "polyact-workload-identity"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "base64 0.22.1",
  "polyact-http-client",
@@ -6139,7 +6139,7 @@ dependencies = [
 
 [[package]]
 name = "polyact-worktree"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "polyact-git-utils",
@@ -6414,7 +6414,7 @@ dependencies = [
 
 [[package]]
 name = "core_test_support"
-version = "0.177.5-rc.2"
+version = "0.177.5"
 dependencies = [
  "anyhow",
  "assert_cmd",

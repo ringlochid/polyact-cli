@@ -21,17 +21,17 @@ Some generators compare files byte for byte. Some formats reject comments. 114 i
 
 The published npm release `0.177.5-rc.1` predates this snapshot.
 
-This candidate uses `0.177.5-rc.2`. In a running process, Ctrl+C and Esc open the same confirmation menu. Changes also include the
+In the main prompt during a running scheduler turn in `0.177.5`, Ctrl+C and Esc open the same confirmation menu. Changes also include the
 [worktree cleanup checks](docs/en/usage.md#after-a-squash-merge), local
 branch archives after squash merges, and response limits for legacy MCP
 HTTP clients. Standard JSON responses are limited to 16 MiB and diagnostics
 to 64 KiB where the protocol has no configured limit. This standalone snapshot excludes private Git history.
 
-Release candidate builds pin [rmcp and rmcp-macros 3.9.0](https://github.com/modelcontextprotocol/rust-sdk/tree/5596a8a0bba2a1ec5519cc855cdadf23e4dcecdc),
+The workspace pins [rmcp and rmcp-macros 3.9.0](https://github.com/modelcontextprotocol/rust-sdk/tree/5596a8a0bba2a1ec5519cc855cdadf23e4dcecdc),
 [aws-config 1.8.18](https://crates.io/crates/aws-config/1.8.18) and
 [aws-smithy-json 0.62.7](https://crates.io/crates/aws-smithy-json/0.62.7).
 See [Cargo.lock](polyact-rs/Cargo.lock) for the resolved dependency graph.
-The source notices refer to this candidate.
+The source notices refer to version `0.177.5`.
 
 ## Redistribution materials
 

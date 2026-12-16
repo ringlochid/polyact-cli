@@ -19,3 +19,6 @@ and normalized whitespace at line endings.
   and [FP16](https://github.com/Maratyszcza/FP16/blob/782eea126dc5c755827be751a099eb01826175cf/LICENSE).
   The build uses [Abseil](../../../third_party/v8/abseil_repository.bzl)
   under Apache-2.0, included as the root LICENSE.
+* [Rust dependencies](Rust-crates.txt) supplies additional upstream notices
+  for pinned crates. [Linux components](Rust-linux.txt) records five further
+  Apache-2.0 selections. These supplement the generated dependency list.

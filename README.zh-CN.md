@@ -31,11 +31,11 @@ npm install -g @polyact/cli
 
 [npm 包](https://www.npmjs.com/package/@polyact/cli)包含原生 CLI、ripgrep 和 Pi 模型桥接程序。
 需要 Node.js 22.19+ 和 npm，支持 **Windows x64** 和 **Linux x64**（glibc 2.39+、OpenSSL 3）。
-当前为候选版 `0.177.5-rc.2`。沙箱要求、离线安装和升级方法见[安装指南](docs/zh-CN/getting-started.md)。
+查看 [0.177.5 发行说明](RELEASE-NOTES.md)。沙箱要求、离线安装和升级方法见[安装指南](docs/zh-CN/getting-started.md)。
 
 从源码构建或测试前，请在仓库根目录用 Python 3.11+ 运行一次 `python prepare_source.py`。详见[源码准备说明](UPSTREAM.md#source-preparation)。
 
-rc.2 增加 squash 合并后的工作树回收、MCP 响应大小限制和运行时 Ctrl+C 确认。
+0.177.5 增加 squash 合并后的工作树回收、MCP 响应大小限制和运行时 Ctrl+C 确认。
 安装后可用 `pa --version` 确认是否已更新，详见[版本差异](UPSTREAM.md#changes-since-the-npm-candidate)。
 
 安装后进入你信任的项目目录。使用 ChatGPT 时，在终端执行以下命令。
