@@ -6,12 +6,17 @@ on:
     branches: [main]
     tags: ['v*']
   workflow_dispatch:
+    inputs:
+      npm_only:
+        type: boolean
+        description: Check just the published npm installation and bundled search
+        default: false
 
 permissions:
   contents: read
 
 concurrency:
-  group: polyact-${{ github.workflow }}-${{ github.ref }}
+  group: ${{ inputs.npm_only && 'npm' || 'polyact' }}-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
@@ -48,7 +53,7 @@ jobs:
           node-version: '22.19.0'
           package-manager-cache: false
       - name: Test the public Linux installer
-        if: runner.os == 'Linux'
+        if: runner.os == 'Linux' && !inputs.npm_only
         shell: bash
         run: |
           export SHELL=/bin/bash
@@ -63,7 +68,7 @@ jobs:
           "$root/polyact-path/rg" --version | grep -F 'ripgrep 16.0.0'
           "$root/polyact-path/rg" -F 'PolyAct' README.md
       - name: Test the public PowerShell installer
-        if: runner.os == 'Windows'
+        if: runner.os == 'Windows' && !inputs.npm_only
         shell: pwsh
         run: |
           irm https://raw.githubusercontent.com/ringlochid/polyact-cli/main/install.ps1 | iex
@@ -87,6 +92,7 @@ jobs:
           from registry_smoke import check_rg, WIN
           with tempfile.TemporaryDirectory(dir=Path.home()) as home:
               root = Path(home)
+              (root / "pa").mkdir()
               prefix = root / "npm"
               env = dict(os.environ, npm_config_prefix=str(prefix),
                          npm_config_cache=str(root / "cache"), POLYACT_HOME=str(root / "pa"))
@@ -102,6 +108,7 @@ jobs:
           PY
 
   plan:
+    if: ${{ !inputs.npm_only }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     outputs:
@@ -132,6 +139,7 @@ jobs:
           compression-level: 0
 
   test:
+    if: ${{ !inputs.npm_only }}
     needs: plan
     strategy:
       fail-fast: false
@@ -161,7 +169,7 @@ jobs:
         run: python .github/ci/rust.py
 
   native:
-    if: github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && !inputs.npm_only
     needs: plan
     strategy:
       fail-fast: false
@@ -213,6 +221,7 @@ jobs:
           compression-level: 0
 
   install:
+    if: ${{ !inputs.npm_only }}
     needs: [plan, native]
     strategy:
       fail-fast: false
@@ -251,7 +260,7 @@ jobs:
 
   result:
     name: PolyAct checks
-    if: always()
+    if: always() && !inputs.npm_only
     needs: [plan, test, native, install, published]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
