@@ -14,6 +14,10 @@ on:
         description: Choose the checks to run
         options: [full, npm, regressions]
         default: full
+      resume:
+        type: boolean
+        description: Resume regression-only jobs at Pi on Linux and core on Windows and macOS
+        default: false
 
 permissions:
   contents: read
@@ -170,6 +174,8 @@ jobs:
             core/src/polyact/workspace{,/git,/tests}.rs \
             tui/src/chatwidget/{interaction,tests/composer_submission}.rs
       - name: Run product regressions
+        env:
+          RESUME_REGRESSIONS: ${{ inputs.scope == 'regressions' && inputs.resume }}
         run: python .github/ci/rust.py
 
   native:

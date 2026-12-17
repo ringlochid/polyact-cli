@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 import tomllib
 
 from platforms import ROOT, TARGET_SPECS
@@ -59,17 +60,22 @@ def configure(target):
 
 def test():
     cargo = ("cargo", "test", "--locked")
-    run(*cargo, "-p", "polyact-git-utils", "-p", "polyact-worktree",
-        "--features", "futures/std,futures/async-await", "--lib", "--test", "settings", "--test", "worktree")
-    run(*cargo, "-p", "polyact-core", "--lib", "--", "polyact::", "polyact_")
-    run(*cargo, "-p", "polyact-tui", "--lib", "--", "polyact_", "polyact::", "ctrl_c",
-        "activation_key_guard", "pets::picker::tests")
+    resume = os.environ.get("RESUME_REGRESSIONS") == "true"
+    if not resume:
+        run(*cargo, "-p", "polyact-git-utils", "-p", "polyact-worktree",
+            "--features", "futures/std,futures/async-await", "--lib", "--test", "settings", "--test", "worktree")
+    if not (resume and sys.platform == "linux"):
+        run(*cargo, "-p", "polyact-core", "--lib", "--", "polyact::", "polyact_")
+        run(*cargo, "-p", "polyact-tui", "--lib", "--", "polyact_", "polyact::", "ctrl_c",
+            "activation_key_guard", "pets::picker::tests")
+        if os.environ["GITHUB_EVENT_NAME"] != "pull_request":
+            run(*cargo, "-p", "polyact-aws-auth", "-p", "polyact-rmcp-client", "--lib")
+            run(*cargo, "-p", "polyact-rmcp-client", "--test", "mcp_2026_message_limits",
+                "--test", "mcp_2026_oauth_discovery", "--test", "streamable_http_oauth_startup",
+                "--test", "streamable_http_oauth_store_pinning", "--test", "streamable_http_oauth_tool_call")
     if os.environ["GITHUB_EVENT_NAME"] != "pull_request":
-        run(*cargo, "-p", "polyact-aws-auth", "-p", "polyact-rmcp-client", "--lib")
-        run(*cargo, "-p", "polyact-rmcp-client", "--test", "mcp_2026_message_limits",
-            "--test", "mcp_2026_oauth_discovery", "--test", "streamable_http_oauth_startup",
-            "--test", "streamable_http_oauth_store_pinning", "--test", "streamable_http_oauth_tool_call")
-        run("cargo", "build", "--locked", "--bin", "polyact-exec")
+        # Pi's signed tool-call fixtures execute JavaScript in the sibling Rust host.
+        run("cargo", "build", "--locked", "--bin", "polyact-exec", "--bin", "polyact-code-mode-host")
         exe = RS / "target/debug" / ("polyact-exec.exe" if os.name == "nt" else "polyact-exec")
         os.environ["POLYACT_PI_TEST_EXEC"] = str(exe)
         run("node", "--test", "polyact-cli/pi/test/bridge.test.mjs", cwd=ROOT)
@@ -79,4 +85,9 @@ if __name__ == "__main__":
     if len(sys.argv) == 2:
         configure(sys.argv[1])
     else:
-        test()
+        # Avoid macOS /var symlinks and Windows short names in process fixtures.
+        # The production checks require a stable absolute path for saved outputs.
+        with tempfile.TemporaryDirectory(prefix="pa-", dir=Path.home().resolve()) as folder:
+            path = str(Path(folder).resolve(strict=True))
+            os.environ.update(TMPDIR=path, TEMP=path, TMP=path)
+            test()
