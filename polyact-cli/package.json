@@ -2,7 +2,7 @@
   "polyactModification": "Modified by PolyAct contributors from OpenAI Codex rust-v0.177.4.",
   "name": "@polyact/cli",
   "private": true,
-  "version": "0.177.5",
+  "version": "0.177.6",
   "description": "PolyAct command-line interface and terminal workspace.",
   "license": "Apache-2.0",
   "bin": {

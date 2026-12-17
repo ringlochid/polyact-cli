@@ -2,10 +2,9 @@
 
 Use the **PolyAct checks** job as the required status after the first successful
 run. A pull request runs the package and Pi checks, a focused formatting
-check and the x64 GNU worktree, Git, scheduler and TUI regressions. Pushes to
-main, a manual **Run workflow** on the default branch and v-prefixed tags
-run the full matrix. A tag must exactly match v + the version in both Cargo
-and npm. The workflow never creates a release, signs artifacts or publishes
+check and the x64 GNU worktree, Git, scheduler and TUI regressions. Product pushes to main and manual **full** runs use the full matrix.
+Tags are attached to the reviewed commit without starting another build.
+A manual run on a tag checks its name against both Cargo and npm. The workflow never creates a release, signs artifacts or publishes
 packages. It needs read-only repository access and no secrets.
 
 | Hosted runner | Rust tests | Optimized CLI and helpers |
@@ -70,6 +69,26 @@ and [release matrix](https://github.com/openai/codex/blob/rust-v0.178.0/.github/
 informed this setup. The job list describes test targets. Announce support
 only after successful hosted execution and installation on each target.
 
-On pushes and manual runs, two independent x64 jobs also install the
-published CLI from npm and the public shell and PowerShell installers.
-Update the expected version alongside the installers on a new release.
+## Publishing a new version
+
+Ordinary product pushes also test both public x64 installers and the current
+npm version. The expected version comes from the checked-in shell installer.
+Bump the workspace, local Cargo.lock entries and polyact-cli/package.json in
+the release commit. Keep the installer pins at the previous version until
+the new archives are public.
+
+When regression checks already cover the runtime sources, use a release
+commit with `[skip ci]` and manually dispatch `scope=release` on that commit.
+This mode packages and tests all six targets, without repeating the separate
+Rust regression jobs or checking the previous public installers. Require
+successful regression evidence and successful candidate checks before
+publishing. Use a full run if the runtime sources have changed.
+
+After publishing the release and all seven npm packages, update both public
+installers, documentation and the website. If using `[skip ci]` again,
+dispatch Pages separately. On the updated main branch, run PolyAct CI with
+`scope=online` and `release_run` set to the successful candidate run ID
+before the artifacts expire. This compares the release commit with the
+lightweight tag, verifies the registry against the original packages, tests
+npm on all targets (including Alpine on Linux), and runs each native
+installer twice to check initial and repeat installation. No Rust build runs.

@@ -1,0 +1,96 @@
+Additional Rust components used in macOS builds
+
+These source links identify the revisions in the published Cargo archives.
+The hashes refer to https://static.crates.io/crates/NAME/NAME-VERSION.crate.
+See the Rust build dependency index for the contents of a given build.
+
+MIT
+---
+
+block2 0.6.2
+https://github.com/madsmtm/objc2/tree/b4167b582b2f75f9a1be75495c41b765344fd03c
+SHA-256 cdeb9d870516001442e364c5220d3574d2da8dc765554b4a617230d33fa58ef5
+
+objc2 0.6.3
+https://github.com/madsmtm/objc2/tree/b4167b582b2f75f9a1be75495c41b765344fd03c
+SHA-256 b7c2599ce0ec54857b29ce62166b0ed9b4f6f1a70ccc9a71165b6154caca8c05
+
+objc2-encode 4.1.0
+https://github.com/madsmtm/objc2/tree/8d214f5477365ffcbcbb7de058c86ed9a518efb7
+SHA-256 ef25abbcd74fb2609453eb695bd2f860d389e457f67dc17cafc8b8cbc89d0c33
+
+objc2-foundation 0.3.2
+https://github.com/madsmtm/objc2/tree/7b1abfd750a2cacaea71d6a56ecfb83cb7de560b
+SHA-256 e3e0adef53c21f888deb4fa59fc59f7eb17404926ee8a6f59f5df0fd7f9f3272
+
+Earlier MIT attribution and subsequent MIT license text from upstream
+https://github.com/madsmtm/objc2/blob/9961247c1a82027d6edbe6c516011b1363b9354c/LICENSE.txt
+https://github.com/madsmtm/objc2/blob/ee9a7ada2131f5944b8750428e265c15632f2a19/LICENSE-MIT.txt
+
+Copyright (c) Steven Sheldon
+Copyright 2026 Mads Marquart
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+
+Apache-2.0
+----------
+PolyAct selects the Apache-2.0 option for these eight packages. See the
+accompanying LICENSE for the complete terms.
+
+dispatch2 0.3.0
+https://github.com/madsmtm/objc2/tree/e68410e22a2d29d5f37a0b4c1b7e8e194808eade
+SHA-256 89a09f22a6c6069a18470eb92d2298acf25463f14256d24778e1230d789a2aec
+
+objc2-app-kit 0.3.2
+https://github.com/madsmtm/objc2/tree/7b1abfd750a2cacaea71d6a56ecfb83cb7de560b
+SHA-256 d49e936b501e5c5bf01fda3a9452ff86dc3ea98ad5f283e1455153142d97518c
+
+objc2-core-foundation 0.3.2
+https://github.com/madsmtm/objc2/tree/7b1abfd750a2cacaea71d6a56ecfb83cb7de560b
+SHA-256 2a180dd8642fa45cdb7dd721cd4c11b1cadd4929ce112ebd8b9f5803cc79d536
+
+objc2-core-graphics 0.3.2
+https://github.com/madsmtm/objc2/tree/7b1abfd750a2cacaea71d6a56ecfb83cb7de560b
+SHA-256 e022c9d066895efa1345f8e33e584b9f958da2fd4cd116792e15e07e4720a807
+
+objc2-local-authentication 0.3.2
+https://github.com/madsmtm/objc2/tree/7b1abfd750a2cacaea71d6a56ecfb83cb7de560b
+SHA-256 e48e0b8b339e0d9d2ed4416b7f93f9d4daadff7d4dd797f89867cde11aeac607
+
+objc2-security 0.3.2
+https://github.com/madsmtm/objc2/tree/7b1abfd750a2cacaea71d6a56ecfb83cb7de560b
+SHA-256 709fe137109bd1e8b5a99390f77a7d8b2961dafc1a1c5db8f2e60329ad6d895a
+
+zune-core 0.4.12
+https://github.com/etemesi254/zune-image/tree/f8fbb123d5ed04441e8324a555bfcda0cb1bd28f
+SHA-256 3f423a2c17029964870cfaabb1f13dfab7d092a62a29a89264f4d36990ca414a
+
+zune-jpeg 0.4.21
+https://github.com/etemesi254/zune-image/tree/fa2c767a01d7d9373911d0bf63e0588553d67e0e
+SHA-256 29ce2c8a9384ad323cf564b67da86e21d3cfdff87908bc1223ed5c99bc792713
+
+zune-core and zune-jpeg source notices
+Copyright (c) 2023.
+Copyright (c) 2025.

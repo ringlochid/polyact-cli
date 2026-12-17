@@ -4,7 +4,7 @@ PolyAct is a terminal coding assistant. A scheduler coordinates agents with
 separate contexts and a shared log. Start in a project directory, describe
 a task, then follow the work or ask a follow-up in the same session.
 
-[Source and guides](https://github.com/ringlochid/polyact-cli) · [Research](https://github.com/ringlochid/polyact-research)
+[Quickstart](https://polyact.ringlochid.me/docs/getting-started/) · [Source](https://github.com/ringlochid/polyact-cli) · [Research](https://github.com/ringlochid/polyact-research)
 
 ## Install PolyAct
 
@@ -27,10 +27,11 @@ Keep credentials out of prompts and source control.
 
 | Platform | Requirements |
 | --- | --- |
-| Windows x64 | MSVC runtime. This build is unsigned. |
-| Linux x64 | glibc 2.39+, OpenSSL 3. The sandbox needs libcap.so.2 and unprivileged user namespaces. |
+| Windows x64 / ARM64 | Native MSVC build. The Windows executables are unsigned. |
+| macOS Intel / Apple silicon | Use a native Node.js installation for your Mac. |
+| Linux x64 / ARM64 | Static musl build. The sandbox needs unprivileged user namespaces. |
 
-This build does not support macOS, ARM or musl Linux. If npm skipped the
+If npm skipped the
 native package, reinstall with `npm install -g --include=optional @polyact/cli`.
 Use the same command to update. Remove with `npm uninstall -g @polyact/cli`.
 
@@ -39,7 +40,7 @@ Use the same command to update. Remove with `npm uninstall -g @polyact/cli`.
 PolyAct 在终端中协调多个智能体。各智能体使用独立上下文，共享任务记录。
 按上方说明安装后，在项目目录运行 `pa` 或 `polyact`，按提示登录 ChatGPT。
 运行 `pa pi list` 可查看其他模型和所需的密钥环境变量。请在本机配置密钥。
-本版支持 Windows x64 和使用 glibc 2.39 以上的 Linux x64，自带 `rg`。
+本版支持 Windows、macOS 和 Linux 的 x64 与 ARM64 架构，自带 `rg`。
 请保留 npm 的可选依赖。
 
 ## License

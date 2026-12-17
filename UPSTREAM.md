@@ -31,12 +31,12 @@ The workspace pins [rmcp and rmcp-macros 3.9.0](https://github.com/modelcontextp
 [aws-config 1.8.18](https://crates.io/crates/aws-config/1.8.18) and
 [aws-smithy-json 0.62.7](https://crates.io/crates/aws-smithy-json/0.62.7).
 See [Cargo.lock](polyact-rs/Cargo.lock) for the resolved dependency graph.
-The source notices refer to version `0.177.5`.
+The source notices refer to version `0.177.6`.
 
 ## Redistribution materials
 
 - [LICENSE](LICENSE) and [NOTICE](NOTICE) contain the project licence, attribution and modification notice.
-- [Additional notices](NOTICE.addendum.txt) identify sources for native dependencies and include further MIT attributions. Distribute these notices alongside the release files.
+- [Additional notices](NOTICE.addendum.txt) identify sources for native dependencies and include further MIT attributions. These notices are included verbatim in the root NOTICE and the distributed packages.
 - The optional Pi model bridge uses [Pi](https://github.com/earendil-works/pi). See its [notices](polyact-cli/pi/NOTICE), [pinned dependency graph](polyact-cli/pi/package-lock.json) and the licence files included with bundled modules.
 - Native packages include their own assembled NOTICE and the ripgrep binary from the [release manifest](scripts/polyact_package/rg). Linux packages include `bwrap-source.zip` with the bubblewrap sources, wrapper and rebuild instructions.
 - The study uses a [separate pi research implementation](https://github.com/ringlochid/polyact-research). Its experiments measure that implementation. The CLI in this repository uses Rust and the Codex codebase.

@@ -94,6 +94,7 @@ def native(archive, key, directory):
             assert (ROOT / name).read_bytes().replace(b"\r\n", b"\n").strip() in text
             if name == "NOTICE":
                 assert b"ripgrep" in text and b"Rust build dependencies" in text
+                assert (ROOT / "NOTICE.addendum.txt").read_bytes().replace(b"\r\n", b"\n").strip() in text
                 for license_file in (ROOT / "scripts/polyact_package/licenses").glob("*.txt"):
                     assert license_file.read_bytes().replace(b"\r\n", b"\n").strip() in text, license_file
             add(archive, name, text)

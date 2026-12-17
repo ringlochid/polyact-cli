@@ -6,14 +6,17 @@ on:
   push:
     paths-ignore: ['website/**', '.github/workflows/pages.yml', 'docs/**']
     branches: [main]
-    tags: ['v*']
   workflow_dispatch:
     inputs:
       scope:
         type: choice
         description: Choose the checks to run
-        options: [full, npm, regressions]
+        options: [full, npm, regressions, release, online]
         default: full
+      release_run:
+        type: string
+        description: For online only, ID of the successful release run
+        default: ''
       resume:
         type: boolean
         description: Resume regression-only jobs at Pi on Linux and core on Windows and macOS
@@ -40,7 +43,7 @@ env:
 jobs:
   published:
     name: Published installers (${{ matrix.runner }})
-    if: github.event_name != 'pull_request' && inputs.scope != 'regressions'
+    if: github.event_name != 'pull_request' && !contains(fromJSON('["regressions","release","online"]'), inputs.scope)
     strategy:
       fail-fast: false
       matrix:
@@ -59,6 +62,12 @@ jobs:
         with:
           node-version: '22.19.0'
           package-manager-cache: false
+      - name: Read the currently published installer version
+        shell: bash
+        run: |
+          version=$(sed -n 's/^version=//p' install.sh)
+          [[ "$version" =~ ^[0-9]+[.][0-9]+[.][0-9]+$ ]]
+          echo "PUBLISHED_VERSION=$version" >> "$GITHUB_ENV"
       - name: Test the public Linux installer
         if: runner.os == 'Linux' && inputs.scope != 'npm'
         shell: bash
@@ -68,10 +77,10 @@ jobs:
           for file in "$HOME/.bash_profile" "$HOME/.bash_login" "$HOME/.profile"; do
             if [[ -f "$file" ]]; then source "$file"; break; fi
           done
-          root="$HOME/.local/share/polyact-native/0.177.5"
+          root="$HOME/.local/share/polyact-native/$PUBLISHED_VERSION"
           test "$(command -v pa)" = "$root/bin/pa"
-          pa --version | grep -F 0.177.5
-          polyact --version | grep -F 0.177.5
+          pa --version | grep -F "$PUBLISHED_VERSION"
+          polyact --version | grep -F "$PUBLISHED_VERSION"
           "$root/polyact-path/rg" --version | grep -F 'ripgrep 16.0.0'
           "$root/polyact-path/rg" -F 'PolyAct' README.md
       - name: Test the public PowerShell installer
@@ -79,11 +88,11 @@ jobs:
         shell: pwsh
         run: |
           irm https://raw.githubusercontent.com/ringlochid/polyact-cli/main/install.ps1 | iex
-          $root = Join-Path $env:LOCALAPPDATA 'Programs\PolyActNative\0.177.5'
+          $root = Join-Path $env:LOCALAPPDATA "Programs\PolyActNative\$env:PUBLISHED_VERSION"
           if ((Get-Command pa.cmd).Source -ne "$root\bin\pa.cmd") { throw 'Unexpected installation path' }
           foreach ($exe in 'pa.cmd','polyact.exe') {
             $output = & $exe --version
-            if ($LASTEXITCODE -or $output -notmatch '0\.177\.5') { throw "$exe failed" }
+            if ($LASTEXITCODE -or $output -notmatch [regex]::Escape($env:PUBLISHED_VERSION)) { throw "$exe failed" }
             Write-Output $output
           }
           & "$root\polyact-path\rg.exe" --version
@@ -109,13 +118,13 @@ jobs:
                   exe = prefix / (cmd + ".cmd") if WIN else prefix / "bin" / cmd
                   version = subprocess.check_output([exe, "--version"], env=env, text=True)
                   print(cmd, version)
-                  assert "0.177.5" in version
+                  assert os.environ["PUBLISHED_VERSION"] in version
               modules = (prefix if WIN else prefix / "lib") / "node_modules"
               check_rg(modules / "@polyact/cli/bin/polyact.js", root, env)
           PY
 
   plan:
-    if: ${{ inputs.scope != 'npm' }}
+    if: ${{ inputs.scope != 'npm' && inputs.scope != 'online' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     outputs:
@@ -147,7 +156,7 @@ jobs:
           compression-level: 0
 
   test:
-    if: ${{ inputs.scope != 'npm' }}
+    if: ${{ inputs.scope != 'npm' && inputs.scope != 'release' && inputs.scope != 'online' }}
     needs: plan
     strategy:
       fail-fast: false
@@ -179,7 +188,7 @@ jobs:
         run: python .github/ci/rust.py
 
   native:
-    if: github.event_name != 'pull_request' && inputs.scope != 'regressions' && inputs.scope != 'npm'
+    if: github.event_name != 'pull_request' && inputs.scope != 'regressions' && inputs.scope != 'npm' && inputs.scope != 'online'
     needs: plan
     strategy:
       fail-fast: false
@@ -231,7 +240,7 @@ jobs:
           compression-level: 0
 
   install:
-    if: inputs.scope != 'regressions' && inputs.scope != 'npm'
+    if: inputs.scope != 'regressions' && inputs.scope != 'npm' && inputs.scope != 'online'
     needs: [plan, native]
     strategy:
       fail-fast: false
@@ -268,9 +277,99 @@ jobs:
           if-no-files-found: error
           retention-days: 3
 
+  online:
+    if: inputs.scope == 'online'
+    name: Check published packages (${{ matrix.runner }})
+    permissions:
+      actions: read
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {runner: ubuntu-24.04, arch: x64}
+          - {runner: ubuntu-24.04-arm, arch: arm64}
+          - {runner: windows-2025, arch: x64}
+          - {runner: windows-11-arm, arch: arm64}
+          - {runner: macos-15-intel, arch: x64}
+          - {runner: macos-15, arch: arm64}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 35
+    steps:
+      - *long-paths
+      - uses: *checkout
+        with: *checkout-options
+      - uses: ./.github/actions/product-setup
+        with:
+          arch: ${{ matrix.arch }}
+      - name: Verify the release run against the tag
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_RUN: ${{ inputs.release_run }}
+        run: |
+          set -euo pipefail
+          [[ "$RELEASE_RUN" =~ ^[0-9]+$ ]]
+          version=$(node -p "require('./polyact-cli/package.json').version")
+          tag_sha=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v$version" --jq .object.sha)
+          run_sha=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RELEASE_RUN" --jq 'select(.conclusion=="success" and .path==".github/workflows/polyact.yml") | .head_sha')
+          [[ "$tag_sha" =~ ^[a-f0-9]{40}$ && "$run_sha" == "$tag_sha" ]]
+          echo "PUBLISHED_VERSION=$version" >> "$GITHUB_ENV"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.release_run }}
+          pattern: npm-*
+          merge-multiple: true
+          path: ci-out
+      - name: Verify registry integrity, install, upgrade, search and uninstall
+        run: |
+          python .github/ci/stage.py verify
+          python polyact-cli/tests/registry_smoke.py ci-out --six-platforms --online
+      - name: Check npm in Alpine
+        if: runner.os == 'Linux'
+        run: |
+          docker run --rm -v "$PWD:/repo:ro" -w /repo node:22-alpine \
+            sh -ec 'apk add --no-cache python3 git && python3 polyact-cli/tests/registry_smoke.py ci-out --six-platforms --online'
+      - name: Test the public Unix installer
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          export SHELL=/bin/bash
+          for attempt in 1 2; do
+            echo "Installation $attempt"
+            curl -fsSL https://raw.githubusercontent.com/ringlochid/polyact-cli/main/install.sh | sh
+          done
+          for file in "$HOME/.bash_profile" "$HOME/.bash_login" "$HOME/.profile"; do
+            if [[ -f "$file" ]]; then source "$file"; break; fi
+          done
+          root="$HOME/.local/share/polyact-native/$PUBLISHED_VERSION"
+          test "$(command -v pa)" = "$root/bin/pa"
+          pa --version | grep -F "$PUBLISHED_VERSION"
+          polyact --version | grep -F "$PUBLISHED_VERSION"
+          "$root/polyact-path/rg" --version | grep -F 'ripgrep 16.0.0'
+          "$root/polyact-path/rg" -F 'PolyAct' README.md
+      - name: Test the public PowerShell installer
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          foreach ($attempt in 1, 2) {
+            irm https://raw.githubusercontent.com/ringlochid/polyact-cli/main/install.ps1 | iex
+          }
+          $root = Join-Path $env:LOCALAPPDATA "Programs\PolyActNative\$env:PUBLISHED_VERSION"
+          if ((Get-Command pa.cmd).Source -ne "$root\bin\pa.cmd") { throw 'Unexpected installation path' }
+          foreach ($exe in 'pa.cmd','polyact.exe') {
+            $output = & $exe --version
+            if ($LASTEXITCODE -or $output -notmatch [regex]::Escape($env:PUBLISHED_VERSION)) { throw "$exe failed" }
+            Write-Output $output
+          }
+          & "$root\polyact-path\rg.exe" --version
+          if ($LASTEXITCODE) { throw 'Bundled ripgrep failed' }
+          & "$root\polyact-path\rg.exe" -F 'PolyAct' README.md
+
   result:
     name: PolyAct checks
-    if: always() && inputs.scope != 'regressions' && inputs.scope != 'npm'
+    if: always() && inputs.scope != 'regressions' && inputs.scope != 'npm' && inputs.scope != 'online'
     needs: [plan, test, native, install, published]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -283,6 +382,11 @@ jobs:
           NATIVE: ${{ needs.native.result }}
           INSTALL: ${{ needs.install.result }}
         run: |
+          if [[ "${{ inputs.scope == 'release' }}" == true ]]; then
+            [[ "$PLAN" == success && "$NATIVE" == success && "$INSTALL" == success ]]
+            [[ "$TEST" == skipped && "$PUBLISHED" == skipped ]]
+            exit
+          fi
           required=success
           if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then required=skipped; fi
           [[ "$PLAN" == success && "$TEST" == success ]]
