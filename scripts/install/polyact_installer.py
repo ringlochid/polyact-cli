@@ -340,19 +340,24 @@ def default_prefix() -> Path:
     return Path.home() / ".local/share/polyact"
 
 
-RELEASE = "0.177.5"
+RELEASE = "0.177.6"
 DIGESTS = {
-    "x86_64-pc-windows-msvc": "7d9a8dbee5aaf2edb6214d829a6c31b805508d128c245b074182e17d57a50c8e",
-    "x86_64-unknown-linux-gnu": "ec5e843539521cdd32b08ab45b227d2a33ce7e6c8a8bc4c76c2e80c5a03241c0",
+    "x86_64-pc-windows-msvc": "da7d2b489edda36c565b1bf6043b133fa105ffb3ebc9a7a04d1a3a1dba9f3e5f",
+    "aarch64-pc-windows-msvc": "56ad7718559a5d04c70ba5f1ee183a6947530be53def8009320fafc6d9b35203",
+    "x86_64-unknown-linux-musl": "65fd771e8e9b4cbd6337314c80f4b2ffb81490a0cddf30060bd8f7600c4121f0",
+    "aarch64-unknown-linux-musl": "84507daf384e7e221e3091d4decc182249cc342900c9380873021f4af412faa7",
+    "x86_64-apple-darwin": "62871190c7ba14cf7ab48949b7f754e8088e27564f6ffd76453ec6d8b859e36b",
+    "aarch64-apple-darwin": "971888138222e18e10147f46f17132003d13ad475ed1ab96f5246097ef1dd716",
 }
 
 
 def install_release(prefix: Path) -> str:
     targets = host_targets().intersection(DIGESTS)
-    if not targets:
-        raise ValueError("This release supports Windows x64 and Linux x64 (glibc)")
+    if len(targets) != 1:
+        raise ValueError("Expected Linux, macOS or Windows on x64 or ARM64")
     target = targets.pop()
-    filename = f"polyact-{RELEASE}-{target}-pi.tgz"
+    suffix = ".zip" if WINDOWS else ".tar.gz"
+    filename = f"polyact-{target}{suffix}"
     with tempfile.TemporaryDirectory(prefix="polyact-download-") as tmp:
         archive = Path(tmp) / filename
         subprocess.run(
@@ -361,34 +366,14 @@ def install_release(prefix: Path) -> str:
              "--dir", tmp],
             check=True,
         )
-        native = Path(tmp) / "native"
-        native.mkdir()
-        with archive.open("rb") as stream:
-            digest = hashlib.sha256()
-            for chunk in iter(lambda: stream.read(1024 * 1024), b""):
-                digest.update(chunk)
-            if digest.hexdigest() != DIGESTS[target]:
-                raise ValueError("Release SHA-256 mismatch")
-            stream.seek(0)
-            # Keep the native runtime only. Never extract arbitrary archive paths.
-            remaining = {f"package/vendor/{target}/{name}": name
-                         for name in runtime_files() | MATERIALS | {MANIFEST}}
-            with tarfile.open(fileobj=stream, mode="r|gz") as package:
-                for member in package:
-                    name = remaining.pop(member.name, None)
-                    if name is None:
-                        continue
-                    if not member.isfile():
-                        raise ValueError(f"Invalid native file: {name}")
-                    path = native / name
-                    path.parent.mkdir(parents=True, exist_ok=True)
-                    with package.extractfile(member) as src, path.open("xb") as dst:
-                        shutil.copyfileobj(src, dst)
-                    if not remaining:
-                        break
-        if remaining or validate(native) != RELEASE:
+        stage = Path(tmp) / "native"
+        stage.mkdir()
+        copy_package(archive, stage, DIGESTS[target])
+        if validate(stage) != RELEASE or any(
+            not (stage / name).stat().st_size for name in MATERIALS
+        ):
             raise ValueError("Incomplete or mismatched PolyAct release")
-        return install(prefix, native, None)
+        return install(prefix, stage, None)
 
 
 def main() -> int:

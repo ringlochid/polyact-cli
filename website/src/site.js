@@ -10,7 +10,7 @@ export const research='https://github.com/ringlochid/polyact-research'
 export const dataset='https://huggingface.co/datasets/ringlochid/polyact-run-metrics'
 export const space='https://huggingface.co/spaces/ringlochid/polyact'
 export const docs=[
-['getting-started','Quickstart','快速上手','Install PolyAct CLI on Windows or Linux, sign in and start working in a repository.','在 Windows 或 Linux 上安装 PolyAct CLI，完成登录并开始第一次对话。'],
+['getting-started','Quickstart','快速上手','Install PolyAct CLI on Windows, macOS or Linux, sign in and start working in a repository.','在 Windows、macOS 或 Linux 上安装 PolyAct CLI，完成登录并开始第一次对话。'],
 ['usage','Working with threads','线程与会话','Follow parallel tasks, interrupt a thread, resume a saved Process or fork a conversation.','查看并行任务、中断线程、恢复会话或从已有记录分叉。'],
 ['models','Models and providers','模型与服务商','Choose models for the scheduler and worker threads. Connect a Pi provider or local model.','分别为调度器和工作线程选择模型，使用 Pi 接入其他服务商或本地模型。'],
 ['configuration','Configuration','配置与权限','Set response detail, investigation depth, concurrency and permissions.','调整回答详略、追查深度、并发数和权限。'],
@@ -37,10 +37,10 @@ export function article(slug,lang,url){
  if(slug==='getting-started'){
    const en=lang==='en'
    const scripts=[
-    '<details>', '<summary>'+(en?'Linux and Windows install scripts':'Linux 和 Windows 安装脚本')+'</summary>', '',
+    '<details>', '<summary>'+(en?'Linux, macOS and Windows install scripts':'Linux、macOS 和 Windows 安装脚本')+'</summary>', '',
     en?'The scripts install the native CLI only. For Pi models, use the npm package.':'脚本仅安装原生 CLI。使用 Pi 模型请安装 npm 版。','',
-    '**Linux x64**','','~~~sh','curl -fsSL https://raw.githubusercontent.com/ringlochid/polyact-cli/main/install.sh | sh','~~~','',
-    '**Windows x64 · PowerShell**','','~~~powershell','irm https://raw.githubusercontent.com/ringlochid/polyact-cli/main/install.ps1 | iex','~~~','',
+    '**Linux / macOS**','','~~~sh','curl -fsSL https://raw.githubusercontent.com/ringlochid/polyact-cli/main/install.sh | sh','~~~','',
+    '**Windows · PowerShell**','','~~~powershell','irm https://raw.githubusercontent.com/ringlochid/polyact-cli/main/install.ps1 | iex','~~~','',
     en?'Open a new terminal, then [sign in and start PolyAct](#native-sign-in).':'打开新终端，然后[登录并启动 PolyAct](#原生登录)。','',
     '</details>','', '### npm',''
    ].join('\n')

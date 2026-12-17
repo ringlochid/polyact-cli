@@ -9,7 +9,7 @@
 
 <p align="center">
   <a href="https://www.npmjs.com/package/@polyact/cli"><img src="https://img.shields.io/npm/v/@polyact/cli/latest?style=flat-square&amp;label=npm&amp;color=1677bd&amp;logo=npm&amp;logoColor=white" alt="npm @polyact/cli"></a>
-  <a href="https://github.com/ringlochid/polyact-cli/releases/tag/v0.177.5"><img src="https://img.shields.io/badge/release-v0.177.5-18805c?style=flat-square&amp;logo=github&amp;logoColor=white" alt="GitHub Release v0.177.5"></a>
+  <a href="https://github.com/ringlochid/polyact-cli/releases/tag/v0.177.6"><img src="https://img.shields.io/badge/release-v0.177.6-18805c?style=flat-square&amp;logo=github&amp;logoColor=white" alt="GitHub Release v0.177.6"></a>
 </p>
 
 <p align="center">
@@ -30,13 +30,13 @@
 
 ## 快速上手
 
-**Linux x64**
+**Linux / macOS**
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/ringlochid/polyact-cli/main/install.sh | sh
 ```
 
-**Windows x64 · PowerShell**
+**Windows · PowerShell**
 
 ```powershell
 irm https://raw.githubusercontent.com/ringlochid/polyact-cli/main/install.ps1 | iex

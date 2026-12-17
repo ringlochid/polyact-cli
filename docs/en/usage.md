@@ -135,7 +135,7 @@ Use `git worktree list` to locate a separate checkout and `git status --short` i
 
 ### After a squash merge
 
-In `0.177.5`, the scheduler checks idle worktrees belonging to the current process. Commit the squash first. If every path changed by the worker matches the committed result, PolyAct can reclaim the clean checkout. It keeps the original commits on a local `polyact-archive/…` branch. Pending work, local edits, ignored files and unfinished Git operations block removal.
+The scheduler checks idle worktrees belonging to the current process. Commit the squash first. If every path changed by the worker matches the committed result, PolyAct can reclaim the clean checkout. It keeps the original commits on a local `polyact-archive/…` branch. Pending work, local edits, ignored files and unfinished Git operations block removal.
 
 <details>
 <summary>Confirm a rewritten squash merge manually</summary>

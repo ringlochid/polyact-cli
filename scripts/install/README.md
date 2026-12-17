@@ -5,17 +5,17 @@ For source builds, sign-in and a first session, see the getting started guide
 
 ## Standalone install
 
-The [Linux](../../install.sh) and [Windows](../../install.ps1) scripts at the
-repository root fetch the v0.177.5 GitHub Release over HTTPS and check the
+The [Linux and macOS](../../install.sh) and [Windows](../../install.ps1) scripts at the
+repository root fetch the v0.177.6 GitHub Release over HTTPS and check the
 archive against the SHA-256 pinned in each script. They extract only the
 native runtime, ripgrep, sandbox helpers and licence materials. For Pi use npm.
 These URLs require a public repository and public release assets.
 
-- Linux x64 requires glibc 2.39+, OpenSSL 3, curl, GNU tar and coreutils.
-  The installer uses `~/.local/share/polyact-native/0.177.5/bin` and updates
+- Linux and macOS (x64 and ARM64) require curl, tar and sha256sum or shasum.
+  The installer uses `~/.local/share/polyact-native/0.177.6/bin` and updates
   your shell startup file. Open a new terminal or run the printed PATH command.
-- Windows x64 requires 64-bit PowerShell and Windows tar.exe. The installer uses
-  `%LOCALAPPDATA%\Programs\PolyActNative\0.177.5\bin`, updates the user PATH
+- Windows x64 and ARM64 require 64-bit PowerShell and Windows tar.exe. The installer uses
+  `%LOCALAPPDATA%\Programs\PolyActNative\0.177.6\bin`, updates the user PATH
   and activates the commands in the current PowerShell session. Sign out and
   back in if another terminal still uses the previous PATH.
 
@@ -33,11 +33,11 @@ local machine. The installed launchers do not require Python.
 
 ### Download with GitHub CLI
 
-From the repository root, run `sh scripts/install/install.sh --release` on Linux
+From the repository root, run `sh scripts/install/install.sh --release` on Linux or macOS
 or `.\scripts\install\install.ps1 -Release` in Windows PowerShell.
 
 Use Python 3.9+ and GitHub CLI (`gh`) with access to this repository.
-The installer downloads the matching v0.177.5 archive, verifies its pinned
+The installer downloads the matching v0.177.6 archive, verifies its pinned
 SHA-256 and installs only the native runtime, including ripgrep and sandbox
 helpers. For Pi models use [npm](../../README.md#quickstart).
 The [platform requirements](../../docs/en/getting-started.md#install-the-cli)

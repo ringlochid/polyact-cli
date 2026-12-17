@@ -8,8 +8,9 @@
 
 | 支持的平台 | 本版要求 |
 | --- | --- |
-| Windows x64 | MSVC 构建，程序尚未签名。 |
-| Linux x64 | glibc 2.39+、OpenSSL 3。沙箱需要 `libcap.so.2` 和非特权用户命名空间。沙箱启动失败时请核对主机策略。 |
+| Windows x64 / ARM64 | MSVC 构建，程序尚未签名。 |
+| macOS Intel / Apple 芯片 | 使用与处理器架构匹配的 Node.js。原生程序未经 Apple 公证。 |
+| Linux x64 / ARM64 | 静态 musl 构建。沙箱需要非特权用户命名空间。沙箱启动失败时请核对主机策略。 |
 
 ```sh
 npm install -g @polyact/cli
@@ -76,14 +77,14 @@ Gemini API 无需原生登录。启动后可[直接提问](#连着问两个问�
 
 通过 npm 仓库安装时，用 `npm install -g @polyact/cli@latest` 更新，或指定已发布的完整版本号回退。再用 `pa --version` 核实。运行 `npm uninstall -g @polyact/cli` 卸载全局命令，个人配置和会话仍保存在 PolyAct 主目录中。
 
-固定到本版可用 `npm install -g @polyact/cli@0.177.5`。
+固定到本版可用 `npm install -g @polyact/cli@0.177.6`。
 
 <details>
 <summary>离线包升级与回滚</summary>
 
 使用带 Pi 的本地 npm 包时，保留上一版安装包。升级或回退时，用目标版本重新校验并运行同一条 npm 安装命令，保持 `--prefix` 不变，再检查 `pa --version` 和 `pa pi list`。
 
-使用原生包时，用新压缩包再次执行安装命令，保持安装目录一致。要切回上一个包，Linux 执行 `sh scripts/install/install.sh --rollback`，PowerShell 执行 `.\scripts\install\install.ps1 -Rollback`。旧版本可能无法读取新版会话记录。自定义路径和校验压缩包的方法见[安装器说明](../../scripts/install/README.md)。
+使用原生包时，用新压缩包再次执行安装命令，保持安装目录一致。要切回上一个包，Linux 或 macOS 执行 `sh scripts/install/install.sh --rollback`，PowerShell 执行 `.\scripts\install\install.ps1 -Rollback`。旧版本可能无法读取新版会话记录。自定义路径和校验压缩包的方法见[安装器说明](../../scripts/install/README.md)。
 
 </details>
 
@@ -100,12 +101,12 @@ Gemini API 无需原生登录。启动后可[直接提问](#连着问两个问�
 
 ## 离线安装
 
-选择 Linux x64（glibc）或 Windows x64 对应的本地包。下文使用示例文件名，请换成实际路径。只有源码时，先[构建原生包](development.md)，需要 Pi 时继续[制作带 Pi 的包](../../polyact-cli/scripts/README.md#pi-models)。
+从 [GitHub Release](https://github.com/ringlochid/polyact-cli/releases/latest) 下载对应的原生包。x64 对应 `x86_64`，ARM64 对应 `aarch64`。Linux 选 `linux-musl`，macOS 选 `apple-darwin`，Windows 选 `windows-msvc`。下文使用示例文件名，请换成实际路径。只有源码时，先[构建原生包](development.md)，需要 Pi 时继续[制作带 Pi 的包](../../polyact-cli/scripts/README.md#pi-models)。
 
 | 选择 | 适用场景 | 安装要求 |
 | --- | --- | --- |
-| [原生包](#原生包) | 使用 ChatGPT、OpenAI API 或其他原生服务商 | Linux 用 `.tar.gz`，Windows 用 `.zip`。安装脚本需要 Python 3.9+，可离线运行 |
-| [带 Pi 的本地 npm 包](#带-pi-的本地-npm-包) | 保留原生功能，同时可选 Claude、Gemini 等模型 | 对应平台的 `.tgz`、Node.js 22.19+、npm 和已下载的安装包 |
+| [原生包](#原生包) | 使用 ChatGPT、OpenAI API 或其他原生服务商 | Linux 和 macOS 用 `.tar.gz`，Windows 用 `.zip`。安装脚本需要 Python 3.9+，可离线运行 |
+| [带 Pi 的本地 npm 包](#带-pi-的本地-npm-包) | 保留原生功能，同时可选 Claude、Gemini 等模型 | 自行制作的带 Pi 完整 `.tgz`、Node.js 22.19+、npm 和已下载的安装包 |
 
 安装前核对来源。对收到的压缩包，从可信渠道取得对应文件的 SHA-256。若校验不一致，请停止安装。两种包都提供 `pa` 和 `polyact`，只需选择一种。下文的 PATH 设置只影响当前终端，新终端需在用户 PATH 中添加对应目录。
 
@@ -113,7 +114,7 @@ Gemini API 无需原生登录。启动后可[直接提问](#连着问两个问�
 
 从仓库根目录运行，保留 `scripts/install` 下的配套文件。将 `HEX` 换成可信的 64 位十六进制校验值。自己从源码构建时，可省略校验参数。
 
-**Linux**
+**Linux / macOS**
 
 ```sh
 sh scripts/install/install.sh ./dist/polyact.tar.gz --sha256 HEX
@@ -129,7 +130,7 @@ $env:Path = "$env:LOCALAPPDATA\Programs\PolyAct\bin;$env:Path"
 pa --version
 ```
 
-没有 Python 时，可参考下节用 `sha256sum` 或 `Get-FileHash` 校验原生包，完整解压后从包根目录运行 `./bin/polyact` 或 `.\bin\polyact.exe`。保留辅助程序和清单的位置。在项目目录中使用时，将后文的 `pa` 换成程序的完整路径。
+没有 Python 时，可参考下节用 `sha256sum`、`shasum -a 256` 或 `Get-FileHash` 校验原生包，完整解压后从包根目录运行 `./bin/polyact` 或 `.\bin\polyact.exe`。保留辅助程序和清单的位置。在项目目录中使用时，将后文的 `pa` 换成程序的完整路径。
 
 确认版本号后，继续[原生登录](#原生登录)。如需自定义安装位置、直接使用已解压的包或回退版本，请看[安装器说明](../../scripts/install/README.md)。
 
@@ -140,9 +141,10 @@ pa --version
 | 系统 | 核对校验值 |
 | --- | --- |
 | Linux | `sha256sum ./polyact-pi.tgz` |
+| macOS | `shasum -a 256 ./polyact-pi.tgz` |
 | Windows PowerShell | `Get-FileHash -Algorithm SHA256 .\polyact-pi.tgz` |
 
-**Linux**
+**Linux / macOS**
 
 ```sh
 npm install --offline --no-audit --ignore-scripts --prefix "$HOME/.local/share/polyact-npm" ./polyact-pi.tgz

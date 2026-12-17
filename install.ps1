@@ -2,20 +2,29 @@
 & {
     $ErrorActionPreference = 'Stop'
     $ProgressPreference = 'SilentlyContinue'
-    if ($env:OS -ne 'Windows_NT' -or [Environment]::Is64BitProcess -eq $false -or $env:PROCESSOR_ARCHITECTURE -ne 'AMD64') {
-        throw 'Run in 64-bit PowerShell on Windows x64.'
+    if ($env:OS -ne 'Windows_NT' -or [Environment]::Is64BitProcess -eq $false) {
+        throw 'Run in 64-bit PowerShell on Windows x64 or ARM64.'
     }
     $tar = Join-Path ([Environment]::SystemDirectory) 'tar.exe'
     if (!(Test-Path -LiteralPath $tar -PathType Leaf)) { throw 'Windows tar.exe is required.' }
-    $version = '0.177.5'
-    $target = 'x86_64-pc-windows-msvc'
-    $expected = '7d9a8dbee5aaf2edb6214d829a6c31b805508d128c245b074182e17d57a50c8e'
-    $url = "https://github.com/ringlochid/polyact-cli/releases/download/v$version/polyact-$version-$target-pi.tgz"
+    $version = '0.177.6'
+    switch ($env:PROCESSOR_ARCHITECTURE) {
+        'AMD64' {
+            $target = 'x86_64-pc-windows-msvc'
+            $expected = 'da7d2b489edda36c565b1bf6043b133fa105ffb3ebc9a7a04d1a3a1dba9f3e5f'
+        }
+        'ARM64' {
+            $target = 'aarch64-pc-windows-msvc'
+            $expected = '56ad7718559a5d04c70ba5f1ee183a6947530be53def8009320fafc6d9b35203'
+        }
+        default { throw 'Expected Windows x64 or ARM64.' }
+    }
+    $url = "https://github.com/ringlochid/polyact-cli/releases/download/v$version/polyact-$target.zip"
     $root = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'Programs\PolyActNative'
     $dest = Join-Path $root $version
     $bin = Join-Path $dest 'bin'
     $tmp = Join-Path $root ('.download.' + [Guid]::NewGuid().ToString('N'))
-    $archive = Join-Path $tmp 'release.tgz'
+    $archive = Join-Path $tmp 'release.zip'
     $stage = Join-Path $tmp 'native'
     $files = @(
         'bin/polyact.exe', 'bin/polyact-exec-server.exe', 'bin/polyact-code-mode-host.exe',
@@ -37,8 +46,7 @@
         if ((Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash -ne $expected) {
             throw 'Release SHA-256 mismatch.'
         }
-        $members = foreach ($file in $files) { "package/vendor/$target/$file" }
-        & $tar -xzf $archive -C $stage --strip-components 3 @members
+        & $tar -xf $archive -C $stage @files
         if ($LASTEXITCODE -ne 0) { throw 'Failed to extract the release.' }
         $launcher = "@echo off`r`n`"%~dp0polyact.exe`" %*`r`nexit /b %errorlevel%`r`n"
         [IO.File]::WriteAllText((Join-Path $stage 'bin\pa.cmd'), $launcher, [Text.Encoding]::ASCII)

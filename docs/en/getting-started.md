@@ -9,8 +9,9 @@ Keep optional dependencies enabled so npm can select the native package for your
 
 | Supported host | Requirements for this release |
 | --- | --- |
-| Windows x64 | MSVC build. The Windows executables are unsigned. |
-| Linux x64 | glibc 2.39+ and OpenSSL 3. The sandbox needs `libcap.so.2` and unprivileged user namespaces. Check your host policy if sandbox startup fails. |
+| Windows x64 / ARM64 | MSVC build. The Windows executables are unsigned. |
+| macOS Intel / Apple silicon | Use a native Node.js build for your processor. The CLI is not notarized by Apple. |
+| Linux x64 / ARM64 | Static musl build. The sandbox needs unprivileged user namespaces. Check your host policy if sandbox startup fails. |
 
 ```sh
 npm install -g @polyact/cli
@@ -77,14 +78,14 @@ For the Gemini API, skip native sign-in and [ask a question](#ask-two-connected-
 
 For a registry installation, run `npm install -g @polyact/cli@latest` to update or specify the exact published version to roll back. Confirm with `pa --version`. Run `npm uninstall -g @polyact/cli` to remove the global commands. The profile and session files in your PolyAct home are separate.
 
-To pin this release, use `npm install -g @polyact/cli@0.177.5`.
+To pin this release, use `npm install -g @polyact/cli@0.177.6`.
 
 <details>
 <summary>Update or roll back an offline package</summary>
 
 For the local npm package, keep the previous tarball. To upgrade or roll back, verify the desired version and rerun the npm install command with that file and the same `--prefix`. Check `pa --version` and `pa pi list`.
 
-For native archives, run the installer again with a new archive and the same installation directory. To switch back to the previous package, run `sh scripts/install/install.sh --rollback` on Linux or `.\scripts\install\install.ps1 -Rollback` in PowerShell. Older builds may be unable to read newer session records. See the [installer guide](../../scripts/install/README.md) for custom paths and checksum verification.
+For native archives, run the installer again with a new archive and the same installation directory. To switch back to the previous package, run `sh scripts/install/install.sh --rollback` on Linux or macOS, or `.\scripts\install\install.ps1 -Rollback` in PowerShell. Older builds may be unable to read newer session records. See the [installer guide](../../scripts/install/README.md) for custom paths and checksum verification.
 
 </details>
 
@@ -101,12 +102,12 @@ For native archives, run the installer again with a new archive and the same ins
 
 ## Offline alternatives
 
-Choose a local package for Linux x64 (glibc) or Windows x64. Replace the example filenames with your actual paths. If you have only the source, [build the native package](development.md) first, then optionally [pack it with Pi](../../polyact-cli/scripts/README.md#pi-models).
+Download a native archive from the [GitHub release](https://github.com/ringlochid/polyact-cli/releases/latest). Choose `x86_64` for x64 or `aarch64` for ARM64, then `linux-musl`, `apple-darwin` or `windows-msvc` for your system. Replace the example filenames with your actual paths. If you have only the source, [build the native package](development.md) first, then optionally [pack it with Pi](../../polyact-cli/scripts/README.md#pi-models).
 
 | Choose one | Use it for | Requirements |
 | --- | --- | --- |
-| [Native archive](#native-archive) | ChatGPT, OpenAI API or other native providers | Linux `.tar.gz` or Windows `.zip`. The offline installer uses Python 3.9+ |
-| [Local npm package with Pi](#local-npm-package-with-pi) | Native features plus providers such as Claude and Gemini | Platform-specific `.tgz`, Node.js 22.19+, npm and the downloaded tarball |
+| [Native archive](#native-archive) | ChatGPT, OpenAI API or other native providers | Linux or macOS `.tar.gz` or Windows `.zip`. The offline installer uses Python 3.9+ |
+| [Local npm package with Pi](#local-npm-package-with-pi) | Native features plus providers such as Claude and Gemini | Locally built all-in-one Pi `.tgz`, Node.js 22.19+, npm and the downloaded tarball |
 
 For an archive you receive, get the SHA-256 digest for that exact file from a trusted source. Stop if it differs. Both packages provide `pa` and `polyact`. The PATH examples apply to the current shell. Add the same directory to your user PATH for future shells.
 
@@ -114,7 +115,7 @@ For an archive you receive, get the SHA-256 digest for that exact file from a tr
 
 Run from the repository root with the files in `scripts/install` together. Replace `HEX` with the trusted 64-digit hexadecimal digest. For your own build you can omit the digest option.
 
-**Linux**
+**Linux / macOS**
 
 ```sh
 sh scripts/install/install.sh ./dist/polyact.tar.gz --sha256 HEX
@@ -130,7 +131,7 @@ $env:Path = "$env:LOCALAPPDATA\Programs\PolyAct\bin;$env:Path"
 pa --version
 ```
 
-Without Python, verify the digest with `sha256sum` or `Get-FileHash` as shown below, unpack the entire archive and run `./bin/polyact` or `.\bin\polyact.exe` from its root. Keep the helpers and manifest in place. Use the full executable path in place of `pa` when working in another directory.
+Without Python, verify the digest with `sha256sum`, `shasum -a 256` or `Get-FileHash` as shown below, unpack the entire archive and run `./bin/polyact` or `.\bin\polyact.exe` from its root. Keep the helpers and manifest in place. Use the full executable path in place of `pa` when working in another directory.
 
 Check the version and proceed to [native sign-in](#native-sign-in). See the [installer guide](../../scripts/install/README.md) for custom locations, unpacked directories and rollback.
 
@@ -141,9 +142,10 @@ In the directory containing your package, compare the SHA-256 output below with 
 | Platform | Check the digest |
 | --- | --- |
 | Linux | `sha256sum ./polyact-pi.tgz` |
+| macOS | `shasum -a 256 ./polyact-pi.tgz` |
 | Windows PowerShell | `Get-FileHash -Algorithm SHA256 .\polyact-pi.tgz` |
 
-**Linux**
+**Linux / macOS**
 
 ```sh
 npm install --offline --no-audit --ignore-scripts --prefix "$HOME/.local/share/polyact-npm" ./polyact-pi.tgz

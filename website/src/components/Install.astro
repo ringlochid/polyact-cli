@@ -4,10 +4,10 @@ const {zh}=Astro.props
 ---
 <div class="install" id="install">
 <div class="choose" role="group" aria-label={zh?'选择安装方式':'Installation method'}>
-{['npm','Linux','Windows'].map((name,i)=><button aria-pressed={i===0?'true':'false'}>{name}</button>)}
+{['npm','Linux / macOS','Windows'].map((name,i)=><button aria-pressed={i===0?'true':'false'}>{name}</button>)}
 </div>
 <div class="command"><code>npm install -g @polyact/cli</code><button class="copy" aria-label={zh?'复制安装命令':'Copy install command'}><Icon name="copy"/><Icon name="ok"/></button></div>
-<div class="caption" aria-live="polite">{zh?'Windows / Linux x64 · Node.js 22.19+ · 支持 Pi':'Windows / Linux x64 · Node.js 22.19+ · Includes Pi'}</div>
+<div class="caption" aria-live="polite">{zh?'x64 / ARM64 · Node.js 22.19+ · 支持 Pi':'x64 / ARM64 · Node.js 22.19+ · Includes Pi'}</div>
 </div>
 <script>
 const zh=document.documentElement.lang==='zh-CN'
@@ -17,7 +17,7 @@ for(const box of document.querySelectorAll('.install')){
  const commands=[cmd.textContent!, 'curl -fsSL '+root+'install.sh | sh','irm '+root+'install.ps1 | iex']
  const native=zh?' · 仅原生功能，Pi 需 npm 版':' · Native only. Pi requires npm.'
  const quick=document.querySelector<HTMLAnchorElement>('a.start')!
- const notes=[info.textContent!, 'Linux x64 · glibc 2.39+ · OpenSSL 3'+native,'Windows x64 · PowerShell'+native]
+ const notes=[info.textContent!, 'Linux / macOS · x64 / ARM64'+native,'Windows x64 / ARM64 · PowerShell'+native]
  let index=0,timer=0
  function reset(){clearTimeout(timer);copy.classList.remove('success');info.textContent=notes[index]}
  buttons.forEach((button,i)=>button.addEventListener('click',()=>{
